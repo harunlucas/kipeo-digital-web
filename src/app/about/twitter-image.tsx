@@ -6,6 +6,6 @@ export const contentType = ogImageContentType;
 export default function Image() {
   return renderOgImage({
     eyebrow: "About Kipeo",
-    heading: "Meet the people behind the systems.",
+    heading: "Software and digital systems, built for the way you work.",
   });
 }

@@ -1,34 +1,80 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Headline } from "@/components/ui/headline";
 import { AnimatedLink } from "@/components/sections/home/animated-link";
-import { teamMembers, collaborationExample } from "@/content/about";
+import {
+  aboutCta,
+  aboutHero,
+  aboutLocation,
+  aboutProcess,
+  aboutPurpose,
+  aboutReasons,
+  aboutStory,
+  aboutValues,
+} from "@/content/about";
+import { serviceGroups } from "@/content/service-groups";
 import { siteConfig } from "@/content/site-config";
 import { buildMetadata } from "@/lib/metadata";
 import { organizationSchema, aboutPageSchema } from "@/lib/schema";
 
-const title = "About Kipeo Digital | The People Behind the Systems";
+const title = "About Kipeo Digital | Software Development Company in Nairobi";
 const description =
-  "Kipeo Digital is a Nairobi-based design and engineering studio. Meet the people who map your workflow, design the interface and build the software.";
+  "Kipeo Digital is a Nairobi-based software development and digital solutions company building websites, web applications and business systems for organisations locally and internationally.";
 
 export const metadata: Metadata = buildMetadata({
   title: { absolute: title },
   description,
-  keywords: ["about Kipeo Digital", "software studio Nairobi", "design and engineering studio", "custom software team"],
+  keywords: [
+    "about Kipeo Digital",
+    "software development company Nairobi",
+    "digital solutions company Kenya",
+    "custom software development",
+    "business systems",
+  ],
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title, description },
   twitter: { title, description },
 });
 
 /**
- * One grid for the whole page: a narrower left column for each section's
- * heading and a wider right column for its content, so the team names in
- * the hero, the profiles below and their case-study links share one edge.
- * There are no genuine team photos in the repository, so the hero's right
- * column introduces the team in type rather than an image.
+ * /about introduces Kipeo Digital as a company. Copy lives in
+ * `src/content/about.ts`; services come from `serviceGroups` so the list
+ * matches the menus, footer and /services anchors.
+ *
+ * Most sections share one grid — a narrower heading column and a wider
+ * content column — so their content starts on a common edge. Mission and
+ * vision sit on the ink band, as the /studio feature sections do, to break
+ * up the ivory without adding dividers. Values, reasons and process each use
+ * a different arrangement (two-column list, lead-in sentences, numbered
+ * track) so the page doesn't read as a stack of identical cards.
  */
-const grid = "grid gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-20";
+const grid = "grid gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-20";
+const sectionY = "py-14 sm:py-16 lg:py-20";
+
+function SectionTitle({
+  id,
+  lead,
+  accent,
+  stacked = false,
+}: {
+  id: string;
+  lead: string;
+  accent: string;
+  /** Put the accent on its own line, for headings long enough to wrap mid-phrase on mobile. */
+  stacked?: boolean;
+}) {
+  return (
+    <Reveal>
+      <h2 id={id} className="section-headline">
+        <Headline lead={lead} accent={accent} stacked={stacked} />
+      </h2>
+    </Reveal>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -36,152 +82,246 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema()) }} />
 
-      <section aria-labelledby="about-title" className="pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-14">
+      {/* 1. Hero */}
+      <section aria-labelledby="about-title" className="pb-12 pt-8 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-14">
+        <Container>
+          <div className="max-w-3xl">
+            <Reveal immediate>
+              <Eyebrow>About Kipeo</Eyebrow>
+            </Reveal>
+            <Reveal immediate delay={0.06}>
+              <h1 id="about-title" className="hero-headline mt-5">
+                <Headline stacked lead={aboutHero.lead} accent={aboutHero.accent} />
+              </h1>
+            </Reveal>
+            <Reveal immediate delay={0.12}>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">{aboutHero.intro}</p>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* 2. Our story */}
+      <section aria-labelledby="about-story" className={sectionY}>
         <Container>
           <div className={grid}>
-            <div className="lg:self-end">
-              <Eyebrow>About Kipeo</Eyebrow>
-              <h1 id="about-title" className="hero-headline mt-5">
-                <span className="font-display font-semibold text-paper-foreground">Meet the people</span>{" "}
-                <span className="pb-[0.08em] font-serif-display italic text-teal-strong">behind the systems.</span>
-              </h1>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-slate sm:text-lg">
-                Kipeo Digital is a Nairobi-based design and engineering studio. You work directly with the people who
-                map your workflow, design the interface and build the software.
-              </p>
+            <div>
+              <Reveal>
+                <Eyebrow>Our story</Eyebrow>
+              </Reveal>
+              <div className="mt-4">
+                <SectionTitle id="about-story" lead="Built for the work" accent="between the tools" stacked />
+              </div>
             </div>
+            <div>
+              <Reveal delay={0.06}>
+                <div className="max-w-2xl space-y-5 text-base leading-relaxed text-slate sm:text-lg">
+                  {aboutStory.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <div className="mt-8 max-w-2xl border-l border-teal-strong/40 pl-5 sm:pl-7">
+                  <p className="font-serif-display text-2xl italic text-teal-strong sm:text-3xl">Kipeo</p>
+                  <p className="mt-2 text-base leading-relaxed text-paper-foreground">{siteConfig.originStory}</p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </Container>
+      </section>
 
-            <div className="lg:self-end">
-              <h2 className="text-sm font-medium text-slate-muted">The team</h2>
-              <ul className="mt-4 border-b border-neutral-300">
-                {teamMembers.map((member) => (
-                  <li key={member.id} className="border-t border-neutral-300 py-5 sm:py-6">
-                    <a
-                      href={`#${member.id}`}
-                      className="group block rounded-sm focus-visible:outline-offset-4"
+      {/* 3. Mission and vision */}
+      <section
+        aria-labelledby="about-purpose"
+        className="bg-grid-ink relative overflow-hidden bg-ink text-ink-foreground"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_20%_0%,color-mix(in_srgb,var(--color-teal)_12%,transparent),transparent)]"
+        />
+        <Container className={`relative ${sectionY}`}>
+          <Reveal>
+            <h2 id="about-purpose" className="section-headline">
+              <Headline tone="ink" lead="Our mission" accent="and vision" />
+            </h2>
+          </Reveal>
+          <dl className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14 lg:mt-12">
+            {[
+              { label: "Mission", text: aboutPurpose.mission },
+              { label: "Vision", text: aboutPurpose.vision },
+            ].map((item, index) => (
+              <Reveal key={item.label} delay={0.06 + index * 0.06}>
+                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-teal">{item.label}</dt>
+                <dd className="mt-4 text-xl leading-snug text-ink-foreground sm:text-2xl">{item.text}</dd>
+              </Reveal>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      {/* 4. What we do */}
+      <section aria-labelledby="about-services" className={sectionY}>
+        <Container>
+          <div className={grid}>
+            <div>
+              <SectionTitle id="about-services" lead="What" accent="we do" />
+              <Reveal delay={0.06}>
+                <p className="mt-5 max-w-sm text-base leading-relaxed text-slate">
+                  Five areas of work, often combined in a single project.
+                </p>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <AnimatedLink href="/services" className="mt-4">
+                  Explore our services
+                </AnimatedLink>
+              </Reveal>
+            </div>
+            <Reveal delay={0.08}>
+              <ul className="border-b border-neutral-300">
+                {serviceGroups.map((group) => (
+                  <li key={group.id} className="border-t border-neutral-300">
+                    <Link
+                      href={group.href}
+                      className="group flex items-baseline gap-4 rounded-sm py-5 focus-visible:outline-offset-4 sm:gap-6"
                     >
-                      <span className="block break-words font-display text-[clamp(1.75rem,1.35rem+1.4vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.015em] text-paper-foreground transition-colors group-hover:text-teal-strong">
-                        {member.name}
+                      <span aria-hidden className="w-6 shrink-0 font-mono text-sm text-teal-strong/70">
+                        {group.number}
                       </span>
-                      <span className="mt-1.5 block text-sm text-slate sm:text-base">{member.role}</span>
-                    </a>
+                      <span>
+                        <span className="block text-lg font-semibold leading-snug text-paper-foreground transition-colors group-hover:text-teal-strong sm:text-xl">
+                          {group.title}
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed text-slate sm:text-base">
+                          {group.description}
+                        </span>
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm text-slate-muted">
-                {siteConfig.location} · {siteConfig.serviceArea}
-              </p>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="about-decisions" className="py-16 sm:py-20 lg:py-24">
-        <Container>
+      {/* 5. Our values */}
+      <section aria-labelledby="about-values" className="bg-paper-elevated">
+        <Container className={sectionY}>
           <div className={grid}>
             <div>
-              <h2 id="about-decisions" className="section-headline">
-                <span className="font-display font-semibold text-paper-foreground">How we think</span>{" "}
-                <span className="font-serif-display italic text-teal-strong">through a problem</span>
-              </h2>
-              <p className="mt-5 max-w-sm text-base leading-relaxed text-slate">
-                One decision from each of us, taken from work you can read in full.
-              </p>
+              <SectionTitle id="about-values" lead="What we" accent="stand by" />
             </div>
-
-            <div className="divide-y divide-neutral-300">
-              {teamMembers.map((member) => (
-                <article
-                  key={member.id}
-                  id={member.id}
-                  aria-labelledby={`${member.id}-name`}
-                  className="py-8 sm:py-10"
-                >
-                  <h3
-                    id={`${member.id}-name`}
-                    className="break-words font-display text-2xl font-semibold leading-tight tracking-[-0.01em] text-paper-foreground sm:text-[1.75rem]"
-                  >
-                    {member.name}
-                  </h3>
-                  <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-muted">
-                    <span>{member.project.title}</span>
-                    <span aria-hidden className="text-neutral-300">
-                      ·
-                    </span>
-                    <span className="font-medium text-slate">{member.project.status}</span>
-                  </p>
-                  <p className="mt-5 text-lg font-medium leading-snug text-paper-foreground sm:text-xl">
-                    {member.decision}
-                  </p>
-                  <p className="mt-3 max-w-xl text-base leading-relaxed text-slate">{member.detail}</p>
-                  <p className="mt-4 text-sm text-slate-muted">{member.project.credit}</p>
-                  <AnimatedLink href={member.project.href} className="mt-3">
-                    {member.project.linkLabel}
-                  </AnimatedLink>
-                </article>
+            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {aboutValues.map((value, index) => (
+                <Reveal key={value.title} delay={Math.min(index * 0.04, 0.16)}>
+                  <dt className="font-display text-lg font-semibold text-paper-foreground">{value.title}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-slate">{value.text}</dd>
+                </Reveal>
               ))}
-            </div>
+            </dl>
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="about-collaboration" className="pb-16 sm:pb-20 lg:pb-24">
+      {/* 6. Why Kipeo */}
+      <section aria-labelledby="about-why" className={sectionY}>
         <Container>
           <div className={grid}>
             <div>
-              <h2 id="about-collaboration" className="section-headline">
-                <span className="font-display font-semibold text-paper-foreground">What working with us</span>{" "}
-                <span className="font-serif-display italic text-teal-strong">looks like</span>
-              </h2>
-              <AnimatedLink href="/studio" className="mt-5">
-                See how we work
-              </AnimatedLink>
+              <SectionTitle id="about-why" lead="Why work" accent="with Kipeo" />
             </div>
-
-            <figure className="border-l border-teal-strong/40 pl-5 sm:pl-7">
-              <figcaption className="font-mono text-xs uppercase tracking-[0.2em] text-teal-strong">
-                For example
-              </figcaption>
-              <p className="mt-4 text-lg leading-relaxed text-paper-foreground sm:text-xl">
-                {collaborationExample.lead}
-              </p>
-              <ol className="mt-5 space-y-2.5">
-                {collaborationExample.questions.map((question, index) => (
-                  <li key={question} className="flex items-baseline gap-4 text-base text-paper-foreground sm:text-lg">
-                    <span aria-hidden className="font-mono text-sm text-teal-strong/70">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {question}
+            <Reveal delay={0.06}>
+              <ul className="max-w-2xl space-y-5">
+                {aboutReasons.map((reason) => (
+                  <li key={reason.title} className="text-base leading-relaxed text-slate sm:text-lg">
+                    <span className="font-semibold text-paper-foreground">{reason.title}.</span> {reason.text}
                   </li>
                 ))}
-              </ol>
-              <p className="mt-5 text-base leading-relaxed text-slate sm:text-lg">{collaborationExample.close}</p>
-            </figure>
+              </ul>
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="about-next" className="pb-24 pt-16 sm:pb-28 sm:pt-20">
+      {/* 7. How we work */}
+      <section aria-labelledby="about-process" className="pb-14 sm:pb-16 lg:pb-20">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <SectionTitle id="about-process" lead="How we" accent="work" />
+            <Reveal delay={0.06}>
+              <AnimatedLink href="/studio">See the full process</AnimatedLink>
+            </Reveal>
+          </div>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+            {aboutProcess.map((step, index) => (
+              <li key={step.title}>
+                <Reveal delay={Math.min(index * 0.05, 0.15)} className="h-full border-t border-neutral-300 pt-5">
+                  <span aria-hidden className="font-mono text-sm text-teal-strong/70">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-lg font-semibold text-paper-foreground">{step.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-slate">{step.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* 8. Where we work */}
+      <section aria-labelledby="about-location" className="bg-paper-elevated">
+        <Container className={sectionY}>
+          <div className={grid}>
+            <div>
+              <SectionTitle id="about-location" lead="Where" accent="we work" />
+            </div>
+            <Reveal delay={0.06}>
+              <div className="max-w-2xl">
+                <p className="text-lg leading-snug text-paper-foreground sm:text-xl">{aboutLocation.statement}</p>
+                <p className="mt-4 text-base leading-relaxed text-slate">{aboutLocation.detail}</p>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* 9. Contact */}
+      <section aria-labelledby="about-next" className={sectionY}>
         <Container>
           <div className="max-w-2xl">
-            <h2 id="about-next" className="section-headline">
-              <span className="font-display font-semibold text-paper-foreground">What does your team need</span>{" "}
-              <span className="font-serif-display italic text-teal-strong">to do better?</span>
-            </h2>
-            <div className="mt-8">
-              <Button enquiry variant="primary" size="lg">
-                Start a project
-              </Button>
-            </div>
-            <p className="mt-8 text-sm text-slate-muted">
-              Or email{" "}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="font-medium text-paper-foreground underline decoration-paper-foreground/30 underline-offset-4 transition-colors hover:text-teal-strong hover:decoration-teal-strong/50"
-              >
-                {siteConfig.email}
-              </a>
-            </p>
+            <SectionTitle id="about-next" lead={aboutCta.lead} accent={aboutCta.accent} />
+            <Reveal delay={0.06}>
+              <p className="mt-5 text-base leading-relaxed text-slate sm:text-lg">{aboutCta.text}</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="mt-8">
+                <Button enquiry variant="primary" size="lg">
+                  Start a project
+                </Button>
+              </div>
+              <p className="mt-8 text-sm text-slate-muted">
+                Or email{" "}
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="font-medium text-paper-foreground underline decoration-paper-foreground/30 underline-offset-4 transition-colors hover:text-teal-strong hover:decoration-teal-strong/50"
+                >
+                  {siteConfig.email}
+                </a>{" "}
+                or{" "}
+                <a
+                  href={siteConfig.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-paper-foreground underline decoration-paper-foreground/30 underline-offset-4 transition-colors hover:text-teal-strong hover:decoration-teal-strong/50"
+                >
+                  message us on WhatsApp
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </p>
+            </Reveal>
           </div>
         </Container>
       </section>
