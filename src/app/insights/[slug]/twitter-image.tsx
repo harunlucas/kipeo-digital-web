@@ -1,15 +1,11 @@
-import { ogImageContentType, ogImageSize, renderOgImage } from "@/lib/og-image";
-import { getInsightBySlug } from "@/lib/insights";
+import { ogImageContentType, ogImageSize } from "@/lib/og-image";
+import { renderInsightShareImage } from "@/lib/insight-og";
 
 export const size = ogImageSize;
 export const contentType = ogImageContentType;
+export const alt = "Kipeo Digital Insights article";
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const result = await getInsightBySlug(slug);
-
-  return renderOgImage({
-    eyebrow: result?.insight.category ?? "Insights",
-    heading: result?.insight.title ?? "Kipeo Digital",
-  });
+  return renderInsightShareImage(slug);
 }

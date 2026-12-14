@@ -1,11 +1,20 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site-config";
-import { getAllInsights } from "@/lib/insights";
+import { getPublicArchivePageCount, getPublicInsights } from "@/lib/insights";
+import { insightsPageHref } from "@/lib/insight-paths";
 import { impactBuildConfig } from "@/content/impact-build";
 import { caseStudies } from "@/content/case-studies";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const insights = await getAllInsights();
+  // Public articles only: drafts and future-dated articles never appear,
+  // even on a preview deployment. Article dates come from their own
+  // metadata, so a rebuild never changes them.
+  const insights = await getPublicInsights();
+  const archivePages = await getPublicArchivePageCount();
+  const latestInsightDate = insights.reduce<string | undefined>((latest, insight) => {
+    const date = insight.updatedAt ?? insight.publishedAt;
+    return !latest || date > latest ? date : latest;
+  }, undefined);
 
   // Only listed once the programme is publicly visible — excluded entirely
   // while status is "draft". The apply form is additionally excluded unless
@@ -71,10 +80,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteConfig.url}/insights`,
-      lastModified: new Date(),
+      lastModified: latestInsightDate ? new Date(latestInsightDate) : new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...Array.from({ length: archivePages - 1 }, (_, index) => ({
+      url: `${siteConfig.url}${insightsPageHref(index + 2)}`,
+      lastModified: latestInsightDate ? new Date(latestInsightDate) : new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.4,
+    })),
     {
       url: `${siteConfig.url}/studio`,
       lastModified: new Date(),

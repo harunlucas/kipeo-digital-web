@@ -6,6 +6,37 @@ licence name or "representative photo" badges. See `docs/asset-sources.md`
 for the fuller project history; this file covers the redesign, the
 subsequent refinement pass, and the new /insights section.
 
+## Insights article covers (2026-12-14)
+
+Supplied by the Kipeo team through the image inbox; copied unchanged (already
+lossy WebP, 1484×1060, 7:5) so there is no second compression. Originals
+remain in `public/images/draft images/`.
+
+| Web asset (`public/images/insights/`) | Inbox original | Size | Used as |
+|---|---|---|---|
+| `custom-vs-off-the-shelf-blocks.webp` | `Off-the-Shelf vs Custom-Built.webp` | 81,168 B | Cover of `custom-software-vs-off-the-shelf` (featured block, cards, article header) |
+| `business-workflow-mapping.webp` | `Mapping a business workflow by hand.webp` | 74,282 B | Cover of `how-to-plan-a-business-system` |
+
+Placement rules (cover vs `imageVariants`, focal points, frames) are in
+`docs/insights/ARTICLE_TEMPLATE.md` §5.
+
+## Image inbox and unused images (2026-12-14)
+
+`public/images/draft images/` is the upload inbox: new images arrive there
+and are converted and moved into their real folder when used. The folder is
+gitignored, so nothing in it is committed or deployed.
+
+The 33 files no page referenced were moved out of the site into
+`draft images/unused-from-site/` at their original relative paths: the 15
+source PNGs that sat loose in `public/images/` (each has a pixel-identical
+lossless WebP in use), the other unused source PNGs in `automation/` and
+`services/`, unused `services/` WebP variants (`automation-ai*`,
+`business-systems*.webp`, `websites-ecommerce*.webp` except the laptop and
+phone images, `_rect.webp`), three unused BushLite screenshots, the SafetyOS
+create-account screenshot and the isometric studio stack PNG. They remain in
+git history. Where this file names a source PNG "in `public/images/`", that
+original is now in the inbox.
+
 ## /insights (new section)
 
 Same approach as /services and /work: every visual is an original hand-built
@@ -43,6 +74,19 @@ the row image is 14 KB at 384w (desktop).
 The SafetyOS field-inspection photo briefly used as the featured article's
 image in an uncommitted pass was removed: the featured article mentions
 inspection steps only in passing, so it is now text-led.
+
+### /insights editorial redesign (2026-12-14)
+
+Article metadata now uses `image` (a genuine raster image, formerly
+`listingImage`) and `visual` / `visualAlt` (the hand-built `InsightVisual`
+key and its description, formerly `featuredImage` / `featuredImageAlt`).
+`InsightMedia` (`src/components/sections/insights/insight-media.tsx`) picks,
+in order: `image` → `visual` (Ink panel) → a neutral category fallback, so
+the featured section, archive cards, article header and "Continue reading"
+cards all share one rule. No new images were added. `fieldwork-verification-sketch.webp`
+is still unpublished: it appears only in the draft test fixture
+`component-reference.mdx` and remains reserved for the first operational /
+engineering article.
 
 Each article's `featuredImage` frontmatter field is a visual-variant key
 (e.g. `"custom-vs-off-the-shelf"`), not a file path — `InsightVisual`

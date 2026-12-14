@@ -2,10 +2,14 @@ import { siteConfig } from "@/content/site-config";
 
 type FaqItem = { question: string; answer: string };
 
+/** Stable node id, so other JSON-LD (articles, the blog) can reference the organisation. */
+export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
+
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
@@ -83,31 +87,104 @@ export function faqSchema(items: FaqItem[]) {
   };
 }
 
-type ArticleInput = {
-  slug: string;
+const BLOG_ID = `${siteConfig.url}/insights#blog`;
+
+const publisherRef = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: { "@type": "ImageObject", url: `${siteConfig.url}/apple-icon`, width: 180, height: 180 },
+};
+
+type PersonOrOrg = { type: "Organization" | "Person"; name: string; url: string };
+
+function personOrOrg(entity: PersonOrOrg) {
+  if (entity.type === "Organization" && entity.name === siteConfig.name) {
+    return { "@type": "Organization", "@id": ORGANIZATION_ID, name: entity.name, url: `${siteConfig.url}${entity.url}` };
+  }
+  return { "@type": entity.type, name: entity.name, url: `${siteConfig.url}${entity.url}` };
+}
+
+type BlogPostingInput = {
+  url: string;
   title: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
-  category: string;
+  category: { label: string };
+  tags: string[];
+  wordCount: number;
+  author: PersonOrOrg;
+  reviewer?: PersonOrOrg;
+  image?: { src: string; width: number; height: number };
+  /** Absolute URL of the 1200×630 share image. */
+  shareImage: string;
 };
 
-export function articleSchema(insight: ArticleInput) {
-  const publisher = { "@type": "Organization", name: siteConfig.name, url: siteConfig.url };
-  const url = `${siteConfig.url}/insights/${insight.slug}`;
+/**
+ * BlogPosting for one article. Every value is visible on the page: the H1,
+ * the introduction, the dates, the byline, the category. Dates are the
+ * calendar days shown (ISO 8601 date form; no invented time of day).
+ */
+export function blogPostingSchema(insight: BlogPostingInput) {
+  const url = `${siteConfig.url}${insight.url}`;
+  const images = [
+    ...(insight.image
+      ? [{ "@type": "ImageObject", url: `${siteConfig.url}${insight.image.src}`, width: insight.image.width, height: insight.image.height }]
+      : []),
+    { "@type": "ImageObject", url: insight.shareImage, width: 1200, height: 630 },
+  ];
 
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: insight.title,
     description: insight.description,
-    image: `${url}/opengraph-image`,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: images,
     datePublished: insight.publishedAt,
     dateModified: insight.updatedAt ?? insight.publishedAt,
-    articleSection: insight.category,
-    author: publisher,
-    publisher,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    articleSection: insight.category.label,
+    keywords: insight.tags.join(", "),
+    wordCount: insight.wordCount,
+    inLanguage: "en",
+    author: personOrOrg(insight.author),
+    ...(insight.reviewer ? { reviewedBy: personOrOrg(insight.reviewer) } : {}),
+    publisher: publisherRef,
+    isPartOf: { "@type": "Blog", "@id": BLOG_ID },
+  };
+}
+
+/** The Insights publication, listing the articles shown on this archive page. */
+export function blogSchema({
+  url,
+  description,
+  posts,
+}: {
+  url: string;
+  description: string;
+  posts: { url: string; title: string; publishedAt: string; updatedAt?: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": BLOG_ID,
+    name: `${siteConfig.name} Insights`,
+    url,
+    description,
+    inLanguage: "en",
+    publisher: publisherRef,
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      "@id": `${siteConfig.url}${post.url}#article`,
+      headline: post.title,
+      url: `${siteConfig.url}${post.url}`,
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt ?? post.publishedAt,
+    })),
   };
 }
 

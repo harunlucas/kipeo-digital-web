@@ -1,9 +1,6 @@
 import { Cpu, Layers, Package, Scale, Users, Workflow, Database, ShieldCheck, BarChart3, Globe2, ShoppingCart, LayoutGrid, KeyRound } from "lucide-react";
 
-export type InsightVisualVariant =
-  | "custom-vs-off-the-shelf"
-  | "plan-business-system"
-  | "website-vs-web-application";
+import type { InsightVisualVariant } from "@/content/insights";
 
 /**
  * One hand-built SVG/CSS composition per launch article — distinct from
@@ -12,8 +9,8 @@ export type InsightVisualVariant =
  * scale and at grid-card scale by the same component; the container decides
  * size via its own aspect ratio.
  */
-export function InsightVisual({ variant }: { variant: string }) {
-  switch (variant as InsightVisualVariant) {
+export function InsightVisual({ variant }: { variant: InsightVisualVariant }) {
+  switch (variant) {
     // Custom vs off-the-shelf: a balance scale weighing an off-the-shelf
     // package against a custom-built stack — no numbers, just the metaphor.
     case "custom-vs-off-the-shelf":

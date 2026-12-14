@@ -9,6 +9,7 @@ import { enquiryCopy, enquiryServiceOptions, isEnquiryServiceId, type EnquirySer
 import { siteConfig } from "@/content/site-config";
 import { contactFormSchema, enquiryFieldOrder, type EnquiryDraft } from "@/lib/contact-schema";
 import { cn } from "@/lib/cn";
+import { trackEvent } from "@/lib/analytics";
 import { useEnquiry } from "./enquiry-provider";
 
 type FieldKey = (typeof enquiryFieldOrder)[number];
@@ -124,6 +125,11 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
       } | null;
 
       if (response.ok && result?.ok) {
+        // Only a server-accepted submission counts; identifiers only, no form contents.
+        trackEvent("enquiry_submitted", {
+          service_id: candidate.service ? String(candidate.service) : undefined,
+          page_path: window.location.pathname,
+        });
         clearDraft();
         setTurnstileToken("");
         setStatus({ kind: "success", confirmationSent: Boolean(result.confirmationSent) });

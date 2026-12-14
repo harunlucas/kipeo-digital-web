@@ -1,58 +1,71 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock } from "lucide-react";
-import { InsightVisual } from "@/components/motion/insight-visual";
-import { formatInsightDate } from "@/lib/format-date";
-import type { Insight } from "@/content/insights";
+import { ArrowUpRight } from "lucide-react";
+import { formatInsightDateShort } from "@/lib/format-date";
+import type { InsightSummary } from "@/content/insights";
+import { InsightMedia } from "./insight-media";
+import { cueClass, titleLinkClass } from "./editorial-styles";
 
-export function InsightCard({ insight, size = "small" }: { insight: Insight; size?: "large" | "small" }) {
-  const isLarge = size === "large";
+/**
+ * Archive and "Continue reading" card.
+ *
+ * Order: image (3:2, gentle zoom on hover) → category → title → excerpt →
+ * date · reading time and "Read article". The card is a full-height flex
+ * column and the excerpt flexes, so in any grid row the metadata line and
+ * "Read article" sit on the same baseline whatever the title length.
+ *
+ * The excerpt is the article's dedicated short `excerpt` (complete
+ * sentences, ~18–28 words), shown in full: no clamping, no ellipsis.
+ *
+ * The title is the only link; its stretched overlay makes the whole card
+ * clickable with one tab stop named by the title.
+ */
+export function InsightCard({
+  insight,
+  headingLevel = "h3",
+  linkProps,
+}: {
+  insight: InsightSummary;
+  headingLevel?: "h2" | "h3";
+  /** Extra attributes for the link (e.g. analytics data attributes). */
+  linkProps?: Record<string, string>;
+}) {
+  const Heading = headingLevel;
 
   return (
-    <Link
-      href={`/insights/${insight.slug}`}
-      className={`group flex h-full overflow-hidden rounded-2xl border border-neutral-200 bg-paper shadow-card transition-shadow duration-200 hover:shadow-panel ${
-        isLarge ? "flex-col lg:flex-row" : "flex-col"
-      }`}
-    >
-      <div
-        className={`relative shrink-0 overflow-hidden bg-ink ${
-          isLarge ? "aspect-[16/9] lg:aspect-auto lg:w-[42%]" : "aspect-[16/10]"
-        }`}
-      >
-        <div aria-hidden className="bg-grid-ink pointer-events-none absolute inset-0 opacity-40" />
-        <div role="img" aria-label={insight.featuredImageAlt} className="h-full w-full">
-          <InsightVisual variant={insight.featuredImage} />
-        </div>
-      </div>
+    <article className="group relative flex h-full flex-col">
+      <InsightMedia
+        insight={insight}
+        placement="card"
+        decorative
+        sizes="(min-width: 1280px) 362px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 640px) calc((100vw - 88px) / 2), calc(100vw - 48px)"
+      />
 
-      <div className={`flex flex-1 flex-col ${isLarge ? "p-6 sm:p-7" : "p-5"}`}>
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-strong">{insight.category}</span>
-        <h3 className={`mt-2 font-semibold text-paper-foreground ${isLarge ? "text-xl sm:text-2xl" : "text-base"}`}>
-          {insight.title}
-        </h3>
-        <p className={`mt-2 flex-1 leading-relaxed text-slate ${isLarge ? "text-sm sm:text-base" : "text-sm"}`}>
-          {insight.description}
+      <div className="flex flex-1 flex-col pt-5">
+        <p className="text-[0.8125rem] font-medium text-teal-strong">
+          {insight.category.label}
+          {insight.unpublished ? <span className="ml-2 text-error-fg">· Unpublished preview</span> : null}
         </p>
+        <Heading className="mt-2.5 font-display text-[1.25rem] font-semibold leading-[1.3] tracking-[-0.008em] text-paper-foreground [text-wrap:pretty]">
+          <Link href={insight.url} className={titleLinkClass} {...linkProps}>
+            {insight.title}
+          </Link>
+        </Heading>
+        <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate">{insight.excerpt}</p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-            <time dateTime={insight.publishedAt}>{formatInsightDate(insight.publishedAt)}</time>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5" aria-hidden />
-            {insight.readingTime}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-neutral-200 pt-4">
+          <p className="text-[0.8125rem] text-slate">
+            <time dateTime={insight.publishedAt}>{formatInsightDateShort(insight.publishedAt)}</time>
+            <span aria-hidden className="mx-2">
+              ·
+            </span>
+            {insight.readingMinutes} min read
+          </p>
+          <span aria-hidden className={`inline-flex items-center gap-1 text-sm font-medium text-paper-foreground ${cueClass}`}>
+            Read article
+            <ArrowUpRight className="link-arrow h-4 w-4" />
           </span>
         </div>
-
-        <span className="group/cta mt-4 inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium text-teal-strong group-hover:text-link-hover">
-          Read insight
-          <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden
-          />
-        </span>
       </div>
-    </Link>
+    </article>
   );
 }
