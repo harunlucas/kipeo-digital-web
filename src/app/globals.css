@@ -379,6 +379,35 @@ select option {
   }
 }
 
+/* Stretched links (Insights cards, featured article, related projects): the
+   link's `::after` overlay draws the focus ring around the whole block, so
+   the link text itself must not get the global per-line outline too. Lives
+   here, unlayered, because the global `:focus-visible` rule above outranks
+   layered Tailwind utilities. */
+.stretched-link:focus-visible {
+  outline: none;
+}
+
+/* Thin, theme-coloured scrollbar for the article table of contents. It only
+   appears when the list is taller than its box (overflow-y: auto). */
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-300) transparent;
+}
+
+.toc-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toc-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border-radius: 999px;
+}
+
 /* On the Ink footer the deep teal ring is too dark to read well; use the
    brighter teal there. */
 .site-footer :focus-visible {
@@ -447,7 +476,8 @@ select option {
 }
 
 .group:hover .headline-underline,
-.group:focus-visible .headline-underline {
+.group:focus-visible .headline-underline,
+.group:has(:focus-visible) .headline-underline {
   background-size: 100% 1px;
 }
 
@@ -456,7 +486,8 @@ select option {
 }
 
 .group:hover .link-arrow,
-.group:focus-visible .link-arrow {
+.group:focus-visible .link-arrow,
+.group:has(:focus-visible) .link-arrow {
   transform: translate(2px, -2px);
 }
 

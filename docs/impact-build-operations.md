@@ -20,14 +20,14 @@ Everything public — the announcement bar, the homepage teaser, `/impact-build`
 
 The `/api/impact-build` route also independently checks `impactBuildConfig.status === "open"` server-side and rejects any submission otherwise — the apply page's form isn't the only gate, so status changes take effect immediately even against a direct POST.
 
-### Testing "open" without changing Production
+### Testing another status without changing Production
 
-`status` is committed as `"draft"` — that's what ships to Production. To exercise the real application flow (form, Turnstile, emails) without touching that default or opening the programme publicly:
+`status` is currently committed as `"open"` (applications launched in commit `3402f34`) — that's what ships to Production. To exercise a different state (e.g. preparing next cycle's `"reviewing"` or `"closed"` pages) without touching that default or changing what the public sees:
 
-- **Locally**: set `NEXT_PUBLIC_IMPACT_BUILD_STATUS_OVERRIDE=open` in `.env.local`.
-- **On a Vercel Preview deployment**: set `NEXT_PUBLIC_IMPACT_BUILD_STATUS_OVERRIDE=open` as an environment variable scoped to the **Preview** environment only (Vercel Project Settings → Environment Variables → uncheck Production).
+- **Locally**: set `NEXT_PUBLIC_IMPACT_BUILD_STATUS_OVERRIDE=<status>` in `.env.local`.
+- **On a Vercel Preview deployment**: set `NEXT_PUBLIC_IMPACT_BUILD_STATUS_OVERRIDE=<status>` as an environment variable scoped to the **Preview** environment only (Vercel Project Settings → Environment Variables → uncheck Production).
 
-`src/content/impact-build.ts` reads this override at module load and falls back to the committed `"draft"` default whenever it's unset — which is always true for Production, since the variable is never set there. Remove/leave unset once testing is done; there's nothing to revert in source. This same mechanism means the sitemap, banner and homepage teaser also reflect the override automatically wherever you've set it, and revert automatically wherever you haven't.
+`src/content/impact-build.ts` reads this override at module load and falls back to the committed default whenever it's unset — which is always true for Production, since the variable is never set there. Remove/leave unset once testing is done; there's nothing to revert in source. This same mechanism means the sitemap, banner and homepage teaser also reflect the override automatically wherever you've set it, and revert automatically wherever you haven't.
 
 Being `NEXT_PUBLIC_`, Next.js inlines this value at build time (not read live per-request) — after adding or changing it in Vercel's Preview environment variables, trigger a new Preview deployment (push a commit, or redeploy) for it to take effect. Locally, restart `next dev` after editing `.env.local`.
 

@@ -42,3 +42,7 @@ yarn-error.log*
 next-env.d.ts
 /reference-old-site/
 .env.local
+
+# Image inbox: uploads awaiting use, and images no page uses.
+# Local only, never committed, so never deployed. See docs/insights/PUBLISHING_GUIDE.md.
+/public/images/draft images/

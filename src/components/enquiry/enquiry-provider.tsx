@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import type { EnquiryServiceId } from "@/content/enquiry";
 import { emptyEnquiryDraft, type EnquiryDraft } from "@/lib/contact-schema";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Site-wide state for the project enquiry: the in-memory draft shared by the
@@ -69,6 +70,8 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
       applyCtaService(service);
       if (openRef.current) return;
       openRef.current = true;
+      // An enquiry *start* (panel opened), never a lead. See src/lib/analytics.ts.
+      trackEvent("enquiry_start", { service_id: service, page_path: window.location.pathname });
       setPanelSession((n) => n + 1);
       setIsPanelOpen(true);
     },

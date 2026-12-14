@@ -1,0 +1,157 @@
+export const meta = {
+  id: "INS-0000-001",
+  title: "Component reference: every Insights building block (draft fixture)",
+  description:
+    "Internal test fixture showing every heading level, list, table, code block and article component. It is a draft and must never be published.",
+  excerpt:
+    "Internal test fixture that renders every heading level, list, table, code block and article component, so the template can be checked before real articles are published.",
+  category: "studio-insights",
+  tags: ["fixture", "component reference", "testing"],
+  primaryService: "software-and-business-systems",
+  secondaryServices: ["operational-and-technical-software"],
+  relatedProjects: ["hse-management-system"],
+  publishedAt: "2099-01-01",
+  status: "draft",
+  intro:
+    "A standfirst set through the optional intro field, so the article introduction can differ from the meta description.",
+  toc: { labels: { "formatting-in-a-heading-with-emphasis": "Formatted heading" } },
+};
+
+{/*
+  TEST FIXTURE — NOT AN ARTICLE. Keep `status: "draft"` and the 2099 date.
+  It exists so the article template, table of contents and every MDX
+  component can be checked in preview mode (INSIGHTS_PREVIEW_DRAFTS=true),
+  and so automated checks can confirm drafts stay out of every public
+  surface. See docs/insights/PUBLISHING_GUIDE.md.
+*/}
+
+This paragraph opens the article. It has **bold text**, *italic text*, `inline code`, an [internal link to Services](/services) and an [external link to the MDN Web Docs](https://developer.mozilla.org/).
+
+<KeyTakeaways>
+- Key takeaways summarise the article in three to five points.
+- Each point should stand on its own.
+- They sit near the start of a long article.
+</KeyTakeaways>
+
+## Headings and lists
+
+### A nested heading
+
+#### A fourth-level heading (not listed in the contents)
+
+1. An ordered step
+2. A second step with a nested list:
+   - nested point one
+   - nested point two
+     1. a deeper ordered item
+3. A third step
+
+- [x] A completed task-list item
+- [ ] An open task-list item
+
+## Repeated heading
+
+The next section uses the same heading text, so its anchor must be unique.
+
+## Repeated heading
+
+### Formatting in a `heading` with *emphasis*
+
+> A blockquote for a short, attributed quotation. Keep quotations accurate and credited.
+
+## Tables and code
+
+| Option | Set-up time | Ongoing cost | Fits unusual workflows |
+| --- | --- | --- | --- |
+| Off-the-shelf | Days | Per-user licence | Rarely |
+| Custom | Weeks to months | Hosting and maintenance | Yes |
+| Hybrid | Varies | Both | Partly |
+
+<ComparisonTable
+  caption="Comparison table component (stacks into cards on phones)"
+  columns={["Approach", "Strength", "Trade-off"]}
+  rows={[
+    ["Spreadsheet", "Familiar and flexible", "No permissions or audit trail"],
+    ["Off-the-shelf tool", "Fast to adopt", "Fits the average process"],
+    ["Custom system", "Shaped around your workflow", "Needs discovery and maintenance"],
+  ]}
+/>
+
+```ts
+// A code block keeps its own horizontal scroll on narrow screens.
+export function readingMinutes(wordCount: number, wordsPerMinute = 225): number {
+  return Math.max(1, Math.ceil(wordCount / wordsPerMinute));
+}
+```
+
+## Callouts and examples
+
+<Callout type="note">
+A note adds useful context without interrupting the argument.
+</Callout>
+
+<Callout type="tip" title="A titled tip">
+Tips suggest a practical shortcut.
+</Callout>
+
+<Callout type="important">
+Important callouts flag something the reader must not miss.
+</Callout>
+
+<Callout type="warning">
+Warnings flag a real risk, such as data loss.
+</Callout>
+
+<PracticalExample title="Replacing an approval spreadsheet">
+A purchasing team tracks approvals in a shared spreadsheet. The example walks through who submits, who approves and what is recorded, in a few short paragraphs.
+
+The second paragraph continues the example.
+</PracticalExample>
+
+<Checklist
+  title="Before development starts"
+  items={[
+    "The problem is stated in one or two sentences",
+    "Each user type and its permissions are listed",
+    "The first release is agreed in writing",
+  ]}
+/>
+
+## Images and projects
+
+<ArticleImage
+  src="/images/insights/fieldwork-verification-sketch.webp"
+  width={1672}
+  height={941}
+  alt="Fixture image: an editorial pencil sketch from the Insights image set."
+  caption="A captioned article image with reserved dimensions."
+/>
+
+<ArticleImage
+  src="/images/insights/business-workflow-mapping.webp"
+  width={1484}
+  height={1060}
+  alt="Fixture image: the workflow mapping illustration shown as a wide, enlargeable diagram."
+  caption="A wide diagram with a full-size link."
+  variant="diagram"
+  size="wide"
+  enlarge
+/>
+
+<RelatedProject slug="hse-management-system" />
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Is this fixture ever public?">
+    No. It is a draft dated 2099, so it is excluded from every public page, the sitemap and the feed.
+  </FAQItem>
+  <FAQItem question="Why does it exist?">
+    To check the template and components in preview mode and in automated tests.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [MDN Web Docs: HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
+2. [Google Search Central: Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)
+</References>

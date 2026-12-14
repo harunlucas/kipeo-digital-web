@@ -6,6 +6,6 @@ export const contentType = ogImageContentType;
 export default function Image() {
   return renderOgImage({
     eyebrow: "Insights",
-    heading: "Practical thinking for better digital systems.",
+    heading: "Practical guides on software, websites and business systems.",
   });
 }
