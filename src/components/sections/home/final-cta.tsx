@@ -1,138 +1,120 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/cn";
-import { useEnterOnce } from "@/lib/use-enter-once";
-import { AnimatedLink } from "./animated-link";
-
-type SignalGeometry = {
-  /** Y of the grid line the signal rides, which passes through the
-   *  primary button's vertical centre. */
-  lineY: number;
-  /** Where the signal's head stops: just short of the button's left edge. */
-  stopX: number;
-};
 
 /**
- * The homepage's closing question.
+ * The homepage's closing question, on the Ink surface it shares with the
+ * footer. Left-aligned like every other homepage section header, with the
+ * headline one step above `.section-headline` so the close reads as the
+ * page's last word without outsizing the rest of the site.
  *
- * DECORATIVE LAYER. Everything behind the words — the engineering grid, the
- * ambient teal and violet light, and the one-off signal — sits in a single
- * `aria-hidden` layer (`.cta-decor`) whose mask fades it to transparent over
- * the bottom 112px. The section and the footer below are both `bg-ink`, so
- * once the layer has faded out the two meet on exactly the same colour with
- * no visible edge. The mask is on that layer only: the heading and actions
- * sit above it, unmasked and crisp. The bottom padding keeps the actions
- * clear of the fade band.
+ * Buttons are the site's own `Button`, tuned for the dark surface:
+ * "Start a project" (accent; opens the enquiry panel over a real
+ * `/contact#enquiry-form` link) brightens to mint and its arrow steps
+ * forward; "Get in touch" (outline, `/contact`) takes a mint edge and text.
+ * Colour and a 2px arrow move only, disabled under reduced motion. Contact
+ * details stay in the footer.
  *
- * The grid itself is masked a second time (`.cta-grid`): faint behind the
- * words, fuller towards the outer edges.
- *
- * SIGNAL. When the section first enters view, a short mint pulse runs along
- * one grid line from the left edge to the "Start a project" button, then the
- * button's edge lights briefly and settles. Played once. The grid is offset
- * so that one of its horizontal lines passes exactly through the button's
- * vertical centre (measured, and re-measured on resize), so the signal
- * genuinely rides an existing line and points straight at the button while
- * staying clear of the heading above it. Under reduced motion the sequence
- * is never armed, leaving the finished static design.
+ * From `lg`, `PeakSurvey` sits on the right; below `lg` it is left out so
+ * the section stays compact. Static: no client JavaScript, no animation.
  */
 export function FinalCta() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const buttonWrapRef = useRef<HTMLDivElement>(null);
-  const [geometry, setGeometry] = useState<SignalGeometry | null>(null);
-  const [hasEntered, setHasEntered] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const wrap = buttonWrapRef.current;
-    if (!section || !wrap) return;
-
-    const measure = () => {
-      const button = wrap.firstElementChild as HTMLElement | null;
-      if (!button) return;
-      const s = section.getBoundingClientRect();
-      const b = button.getBoundingClientRect();
-      setGeometry({
-        lineY: Math.round(b.top - s.top + b.height / 2),
-        stopX: Math.max(0, Math.round(b.left - s.left - 10)),
-      });
-    };
-
-    // Fires once on observe, then on any layout change of either element.
-    const observer = new ResizeObserver(measure);
-    observer.observe(section);
-    observer.observe(wrap);
-    return () => observer.disconnect();
-  }, []);
-
-  useEnterOnce(sectionRef, () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setHasEntered(true);
-  });
-
-  const play = hasEntered && geometry !== null;
-
   return (
-    <section
-      ref={sectionRef}
-      className={cn("relative overflow-hidden bg-ink text-ink-foreground", play && "cta-play")}
-      style={
-        geometry
-          ? ({
-              "--cta-line-y": `${geometry.lineY}px`,
-              "--cta-stop-x": `${geometry.stopX}px`,
-            } as React.CSSProperties)
-          : undefined
-      }
-    >
-      <div aria-hidden className="cta-decor pointer-events-none absolute inset-0">
-        <div className="cta-grid absolute inset-0" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_20%,color-mix(in_srgb,var(--color-teal)_14%,transparent),transparent)]" />
-        <div className="animate-spotlight absolute -bottom-32 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-highlight/10 blur-[120px]" />
-        {geometry ? (
-          <div className="cta-signal-track">
-            <span className="cta-signal" />
-          </div>
-        ) : null}
-      </div>
-
-      <Container className="relative pb-36 pt-20 sm:pb-40 sm:pt-24 lg:pt-28">
-        <div className="mx-auto max-w-4xl text-center">
-          {/* Deliberately not wrapped in `Reveal`: it server-renders its
-              start state (`opacity: 0`) and, once the browser reports reduced
-              motion, never animates to visible — the question vanished. */}
-          <h2 className="text-balance font-display text-[clamp(2.25rem,1.4rem+3.2vw,4rem)] leading-[1.05] tracking-[-0.02em] text-ink-foreground">
-            What would you like to
-            <br className="hidden lg:inline" />{" "}
-            <span className="font-serif-display text-[1.06em] italic tracking-normal text-teal-200">
-              build or improve?
-            </span>
-          </h2>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            <div ref={buttonWrapRef} className="flex">
+    <section aria-labelledby="final-cta-heading" className="final-cta bg-ink text-ink-foreground">
+      <Container>
+        <div className="grid items-center gap-12 border-b border-ink-muted/20 py-12 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:py-16">
+          <div className="max-w-3xl">
+            <h2
+              id="final-cta-heading"
+              className="text-balance font-display text-[clamp(2rem,1.35rem+2.4vw,3rem)] font-semibold leading-[1.1] tracking-[-0.015em]"
+            >
+              What would you like to
+              <br className="hidden sm:inline" />{" "}
+              <span className="font-serif-display font-normal italic tracking-normal text-teal-200">
+                build or improve?
+              </span>
+            </h2>
+            <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
+              Whether you&rsquo;re starting something new or improving an existing system, let&rsquo;s find the right
+              way forward.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button
                 enquiry
                 variant="accent"
                 size="lg"
                 tone="ink"
-                className="cta-primary relative"
+                className="group px-5 hover:bg-teal-200 hover:brightness-100 sm:px-7"
               >
                 Start a project
+                <ArrowRight
+                  aria-hidden
+                  className="-mr-1 h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-focus-visible:translate-x-0"
+                />
+              </Button>
+              <Button
+                href="/contact"
+                variant="outline"
+                size="lg"
+                tone="ink"
+                className="border-ink-muted/45 px-5 hover:border-teal-200 sm:px-7 hover:bg-ink-elevated hover:text-teal-200"
+              >
+                Get in touch
               </Button>
             </div>
-            <AnimatedLink
-              href="/work"
-              className="text-ink-foreground hover:text-teal-200 motion-reduce:decoration-ink-foreground/50"
-            >
-              See our work
-            </AnimatedLink>
           </div>
+
+          <PeakSurvey />
         </div>
       </Container>
     </section>
+  );
+}
+
+/* The brand mark's silhouette and opening (`brand-mark.tsx`, 32-unit
+   square) scaled ×10 and offset by (0, 5). */
+const PEAK = "M15 290 L110 145 L145 185 L195 40 L305 290 Z";
+const OPENING = "M195 145 L243 240 L147 240 Z";
+
+/**
+ * Decorative line drawing of the Kipeo peak, read like a survey sheet:
+ * the mark's own silhouette as a solid form, sliced by faint horizontal
+ * elevation lines, standing on a horizon that runs off both edges. The
+ * opening is cut through (Ink fill, so the lines stop at it) and outlined
+ * in mint, and a mint marker sits on the summit. Hidden from assistive
+ * technology.
+ */
+function PeakSurvey() {
+  const elevations = Array.from({ length: 12 }, (_, i) => 62 + i * 20);
+
+  return (
+    <svg
+      aria-hidden
+      focusable="false"
+      viewBox="0 0 320 300"
+      className="hidden h-auto w-[clamp(13rem,18vw,16.5rem)] lg:block"
+      fill="none"
+    >
+      <defs>
+        <clipPath id="final-cta-peak">
+          <path d={PEAK} />
+        </clipPath>
+      </defs>
+
+      <line x1="0" y1="290" x2="320" y2="290" className="stroke-ink-muted/25" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+
+      <path d={PEAK} className="fill-ink-elevated" />
+      <g clipPath="url(#final-cta-peak)">
+        {elevations.map((y) => (
+          <line key={y} x1="0" y1={y} x2="320" y2={y} className="stroke-ink-muted/15" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        ))}
+      </g>
+      <path d={PEAK} className="stroke-ink-muted/50" strokeWidth={1.25} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+
+      <path d={OPENING} className="fill-ink stroke-teal-200" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+
+      <circle cx="195" cy="40" r="10" className="stroke-teal-200/35" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+      <circle cx="195" cy="40" r="3.5" className="fill-teal-200" />
+    </svg>
   );
 }

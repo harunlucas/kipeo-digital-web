@@ -1,34 +1,32 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { CSSProperties, FocusEvent, KeyboardEvent } from "react";
+import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { cn } from "@/lib/cn";
+import { homeServices } from "@/content/home-services";
+import type { ServiceGroupId } from "@/content/service-groups";
 import { AnimatedLink } from "./animated-link";
-import { BusinessSystemsPreview } from "./business-systems-preview";
-import { EcommercePreview } from "./ecommerce-preview";
-import { AutomationPreview } from "./automation-preview";
 
 /**
- * "What we build" as an explorer: three services a visitor can open, each
- * with its own small working demo, rather than three static cards.
+ * "What we build": the five service groups as a showcase. A vertical
+ * tablist of compact rows on the left, and one shared preview panel on the
+ * right (illustrative 4:3 image, then title, summary and a link to that
+ * service's section on /services). Below `lg` the same two pieces stack, list
+ * first, so a phone shows all five names but only the selected preview.
  *
- * Layout is `.wwb-layout` (unchanged — heading, "Explore all services" and
- * this explorer reflow between breakpoints from one copy of each, see that
- * rule in globals.css) wrapping `.wwb-explorer`, which does the same job one
- * level down: on mobile each preview opens directly under its own selector
- * (an accordion); on desktop all three selectors move into a 35% left
- * column and whichever preview is active fills one shared 65% pane on the
- * right. See `.wwb-explorer` in globals.css for why that's CSS and not
- * Tailwind utilities.
+ * The panel never changes size between services: all five images sit stacked
+ * in one fixed 4:3 frame and all five text blocks share one grid cell, so the
+ * cell is always as tall as the longest summary. Only opacity changes, which
+ * is what keeps switching free of layout shift and blank frames (the outgoing
+ * image stays fully visible underneath until the incoming one has faded in).
+ * Inactive text is `invisible`, which also takes it out of the tab order and
+ * the accessibility tree.
  *
- * All three preview components stay mounted at every breakpoint — only
- * `.wwb-preview-inactive` toggles on the inactive ones (out of layout on
- * mobile; kept in layout but invisible on desktop so the shared pane never
- * changes height) — which is what keeps each preview's
- * own demo state (the selected record, the bag count, the approved invoice)
- * alive across both switching services and resizing the viewport, per "one
- * shared set of content and demo state across screen sizes."
+ * Copy, images and links come from `homeServices` (`src/content/home-services.ts`),
+ * which is keyed by the canonical `serviceGroups` ids.
  *
  * No `scroll-mt` here: `html` already carries `scroll-padding-top: 88px`,
  * which clears the 72px sticky header, and the section's own top padding
@@ -36,67 +34,42 @@ import { AutomationPreview } from "./automation-preview";
  * link jumps to `#what-we-build`.
  */
 
-type ServiceId = "business-systems" | "ecommerce" | "automation";
-
-type Service = {
-  id: ServiceId;
-  title: string;
-  description: string;
-  Preview: () => React.ReactElement;
-};
-
-const services: Service[] = [
-  {
-    id: "business-systems",
-    title: "Custom software & business systems",
-    description:
-      "Give inspectors and supervisors a shared record of what was checked, who owns the next step and what still needs attention.",
-    Preview: BusinessSystemsPreview,
-  },
-  {
-    id: "ecommerce",
-    title: "Websites & e-commerce",
-    description:
-      "Help a shopper discover a product, inspect the details and add it to their bag from a phone.",
-    Preview: EcommercePreview,
-  },
-  {
-    id: "automation",
-    title: "Automation, AI & integrations",
-    description:
-      "Explore how a CNC toolpath is built, or follow a workplace hazard from reporting to verification.",
-    Preview: AutomationPreview,
-  },
-];
-
 /*
  * AUTO-ROTATION. The services advance every `ROTATE_MS`, in list order,
- * looping, from the moment the page loads. Only the "Switch to manual"
- * control stops it; clicking a service jumps to it and the count restarts
- * from there, still in auto.
+ * looping. The "Switch to manual" control stops it; selecting a service jumps
+ * to it and its time restarts from there, still in auto.
+ *
+ * `ROTATE_MS` was 4s with three services. Each step now asks the reader to
+ * take in an image plus a title and a 11–16 word summary (about 4–5s of
+ * reading at an average pace before looking at the image), so 4s cut most
+ * readers off mid-sentence; 6s gives that reading time with a beat to spare.
  *
  * - `autoplay`: derived from `choice`. By default it is on for desktop
- *   without reduced motion. Mobile starts manual, because each change there
- *   opens a different accordion panel and would move the page under a
- *   reader; reduced motion starts manual too. Either can opt in with the
- *   control. Shrinking to mobile width ends an explicit auto.
- * - `inView` / `tabVisible`: the clock is suspended while the section is
- *   fully off-screen or the browser tab is hidden, so nobody returns to find
- *   it mid-way through a service they never saw.
+ *   without reduced motion. Mobile and reduced motion start manual; either
+ *   can opt in with the control.
+ * - The clock is suspended (not reset) while the section is fully off-screen,
+ *   the browser tab is hidden, the pointer is over the showcase, or keyboard
+ *   focus is inside it, so a visitor who is reading or choosing is never
+ *   switched away from, and nobody returns to find it mid-way through a
+ *   service they never saw.
  *
- * There is only ever one `setTimeout`, owned by one effect. Its cleanup
- * runs on every suspension, click and advance, so a stale timer can never
- * fire a late switch after a rapid click. On a suspension the cleanup banks
- * the time already served, so resuming finishes the same segment. The
- * selector's progress line is a CSS animation whose duration comes from
+ * There is only ever one `setTimeout`, owned by one effect. Its cleanup runs
+ * on every suspension, selection and advance, so a stale timer can never
+ * fire a late switch after a rapid selection. On a suspension the cleanup
+ * banks the time already served, so resuming finishes the same segment. The
+ * active row's progress line is a CSS animation whose duration comes from
  * `ROTATE_MS` (the `--wwb-rotate` custom property), paused and resumed with
  * the timer and restarted per segment by a key change. The timer only ever
  * changes `activeId`; it never moves focus.
  */
-const ROTATE_MS = 4000;
+const ROTATE_MS = 6000;
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+/** Rendered image width at each breakpoint: full container width below `lg`,
+ *  the 7/12 column beside the list above it (664px at the 1280px container). */
+const IMAGE_SIZES = "(min-width: 1280px) 664px, (min-width: 1024px) 52vw, calc(100vw - 3rem)";
 
 /** `null` during server render and hydration, so both start manual. */
 function useMediaQuery(query: string): boolean | null {
@@ -134,36 +107,30 @@ function useTabVisible(): boolean {
  */
 type RotationChoice = "default" | "play" | "stopped";
 
+const tabId = (id: ServiceGroupId) => `wwb-tab-${id}`;
+const PANEL_ID = "wwb-panel";
+
 export function WhatWeBuild() {
-  const [activeId, setActiveId] = useState<ServiceId>("business-systems");
+  const [activeId, setActiveId] = useState<ServiceGroupId>(homeServices[0].id);
 
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const prefersReducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
   const tabVisible = useTabVisible();
   const [choice, setChoice] = useState<RotationChoice>("default");
   const [inView, setInView] = useState(false);
-  /** Bumped by a click or a switch to auto, so the current service gets a
-   *  fresh, full segment. */
+  const [pointerInside, setPointerInside] = useState(false);
+  const [keyboardInside, setKeyboardInside] = useState(false);
+  /** Bumped by a selection or a switch to auto, so the current service gets
+   *  a fresh, full segment. */
   const [segmentKey, setSegmentKey] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const tabRefs = useRef(new Map<ServiceGroupId, HTMLButtonElement>());
   const segment = useRef({ id: activeId, key: segmentKey, remaining: ROTATE_MS });
 
   const autoplay =
     choice === "play" ||
     (choice === "default" && isDesktop === true && prefersReducedMotion === false);
-
-  // Dropping to the mobile accordion layout ends an explicit Play, so an
-  // expanded panel can't start switching under a reader. ("default" needs no
-  // handling: it only ever rotates on desktop.)
-  useEffect(() => {
-    const mql = window.matchMedia(DESKTOP_QUERY);
-    const onChange = () => {
-      if (!mql.matches) setChoice((current) => (current === "play" ? "stopped" : current));
-    };
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
-  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -173,7 +140,7 @@ export function WhatWeBuild() {
     return () => observer.disconnect();
   }, []);
 
-  const running = autoplay && inView && tabVisible;
+  const running = autoplay && inView && tabVisible && !pointerInside && !keyboardInside;
 
   useEffect(() => {
     if (segment.current.id !== activeId || segment.current.key !== segmentKey) {
@@ -185,8 +152,8 @@ export function WhatWeBuild() {
     const startedAt = performance.now();
     const timer = window.setTimeout(() => {
       setActiveId((id) => {
-        const index = services.findIndex((service) => service.id === id);
-        return services[(index + 1) % services.length].id;
+        const index = homeServices.findIndex((service) => service.id === id);
+        return homeServices[(index + 1) % homeServices.length].id;
       });
     }, current.remaining);
 
@@ -195,6 +162,11 @@ export function WhatWeBuild() {
       current.remaining = Math.max(0, current.remaining - (performance.now() - startedAt));
     };
   }, [running, activeId, segmentKey]);
+
+  function select(id: ServiceGroupId) {
+    setActiveId(id);
+    setSegmentKey((key) => key + 1);
+  }
 
   function toggleAutoplay() {
     if (autoplay) {
@@ -205,12 +177,45 @@ export function WhatWeBuild() {
     }
   }
 
+  /** Tabs pattern with automatic activation: arrows move and select,
+   *  Home/End jump to the ends. Up/down and left/right both work, since the
+   *  list is a column at every width. */
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = homeServices.length - 1;
+    const next =
+      event.key === "ArrowDown" || event.key === "ArrowRight"
+        ? (index + 1) % homeServices.length
+        : event.key === "ArrowUp" || event.key === "ArrowLeft"
+          ? (index - 1 + homeServices.length) % homeServices.length
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? last
+              : null;
+    if (next === null) return;
+    event.preventDefault();
+    const id = homeServices[next].id;
+    select(id);
+    tabRefs.current.get(id)?.focus();
+  }
+
+  /** Only keyboard focus suspends the rotation: a mouse click also focuses
+   *  the row it lands on, and that focus would otherwise hold the rotation
+   *  paused long after the pointer has left. */
+  function onShowcaseFocus(event: FocusEvent<HTMLDivElement>) {
+    setKeyboardInside(event.target.matches(":focus-visible"));
+  }
+
+  function onShowcaseBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setKeyboardInside(false);
+  }
+
   return (
     <section
       ref={sectionRef}
       id="what-we-build"
-      className="bg-ivory pb-20 pt-12 sm:pb-24 sm:pt-16 lg:pt-20"
-      style={{ "--wwb-rotate": `${ROTATE_MS}ms` } as React.CSSProperties}
+      className="bg-ivory py-8 sm:py-10 lg:py-12"
+      style={{ "--wwb-rotate": `${ROTATE_MS}ms` } as CSSProperties}
     >
       <Container>
         <div className="wwb-layout">
@@ -223,138 +228,178 @@ export function WhatWeBuild() {
             Explore all services
           </AnimatedLink>
 
-          <div className="wwb-grid">
-            {/* The one control that stops the rotation. While auto runs, its
-                light glows and pulses (`.wwb-mode-light`) so it's easy to
-                spot; in manual it goes still and grey. */}
-            <div className="mb-5 flex lg:mb-6">
-              <button
-                type="button"
-                onClick={toggleAutoplay}
-                className={cn(
-                  "inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border px-4 text-sm font-medium transition-colors",
-                  autoplay
-                    ? "border-teal-strong/40 bg-teal-tint/70 text-teal-foreground hover:border-teal-strong dark:text-fg"
-                    : "border-neutral-300 text-slate hover:border-teal-strong/50 hover:text-paper-foreground",
-                )}
+          <div
+            className="wwb-grid grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16"
+            onPointerEnter={() => setPointerInside(true)}
+            onPointerLeave={() => setPointerInside(false)}
+            onFocus={onShowcaseFocus}
+            onBlur={onShowcaseBlur}
+          >
+            <div>
+              {/* The one control that stops the rotation. While auto runs,
+                  its light glows and pulses (`.wwb-mode-light`) so it's easy
+                  to spot; in manual it goes still and grey. */}
+              <div className="mb-5 flex lg:mb-6">
+                <button
+                  type="button"
+                  onClick={toggleAutoplay}
+                  className={cn(
+                    "inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border px-4 text-sm font-medium transition-colors",
+                    autoplay
+                      ? "border-teal-strong/40 bg-teal-tint/70 text-teal-foreground hover:border-teal-strong dark:text-fg"
+                      : "border-neutral-300 text-slate hover:border-teal-strong/50 hover:text-paper-foreground",
+                  )}
+                >
+                  <span aria-hidden className={cn("wwb-mode-light", autoplay && "is-on")} />
+                  {autoplay ? (
+                    <>
+                      <span className="text-teal-strong">Auto</span>
+                      <span aria-hidden className="text-teal-strong/40">
+                        ·
+                      </span>
+                      Switch to manual
+                      <Pause className="h-3.5 w-3.5" aria-hidden />
+                    </>
+                  ) : (
+                    <>
+                      <span>Manual</span>
+                      <span aria-hidden className="text-neutral-300">
+                        ·
+                      </span>
+                      Switch to auto
+                      <Play className="h-3.5 w-3.5" aria-hidden />
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Services"
+                aria-orientation="vertical"
+                className="border-b border-neutral-300/70"
               >
-                <span aria-hidden className={cn("wwb-mode-light", autoplay && "is-on")} />
-                {autoplay ? (
-                  <>
-                    <span className="text-teal-strong">Auto</span>
-                    <span aria-hidden className="text-teal-strong/40">
-                      ·
-                    </span>
-                    Switch to manual
-                    <Pause className="h-3.5 w-3.5" aria-hidden />
-                  </>
-                ) : (
-                  <>
-                    <span>Manual</span>
-                    <span aria-hidden className="text-neutral-300">
-                      ·
-                    </span>
-                    Switch to auto
-                    <Play className="h-3.5 w-3.5" aria-hidden />
-                  </>
-                )}
-              </button>
+                {homeServices.map(({ id, number, title }, index) => {
+                  const isActive = id === activeId;
+                  return (
+                    <button
+                      key={id}
+                      ref={(el) => {
+                        if (el) tabRefs.current.set(id, el);
+                        else tabRefs.current.delete(id);
+                      }}
+                      type="button"
+                      role="tab"
+                      id={tabId(id)}
+                      aria-selected={isActive}
+                      aria-controls={PANEL_ID}
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => select(id)}
+                      onKeyDown={(event) => onTabKeyDown(event, index)}
+                      className="group relative flex min-h-14 w-full cursor-pointer items-center gap-4 border-t border-neutral-300/70 py-3 pl-4 pr-2 text-left sm:min-h-16"
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute inset-y-3 left-0 w-[3px] rounded-full transition-colors duration-200",
+                          isActive ? "bg-teal-strong" : "bg-transparent",
+                        )}
+                      />
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "w-6 shrink-0 text-sm font-medium tabular-nums transition-colors duration-200",
+                          isActive ? "text-teal-strong" : "text-slate",
+                        )}
+                      >
+                        {number}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-base font-semibold leading-snug transition-colors duration-200 sm:text-lg",
+                          isActive
+                            ? "text-paper-foreground"
+                            : "text-slate group-hover:text-paper-foreground",
+                        )}
+                      >
+                        {/* While rotating, the active underline is a progress
+                            line filling over the segment; otherwise it's the
+                            static drawn underline. */}
+                        <span
+                          key={isActive && autoplay ? `${id}-${segmentKey}` : id}
+                          className={cn(
+                            "home-underline",
+                            isActive && (autoplay ? "wwb-progress" : "is-active"),
+                          )}
+                          style={
+                            isActive && autoplay
+                              ? { animationPlayState: running ? "running" : "paused" }
+                              : undefined
+                          }
+                        >
+                          {title}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="wwb-explorer">
-              {services.map(({ id, title, description, Preview }, index) => {
-                const isActive = id === activeId;
-                const n = index + 1;
-                const previewId = `wwb-preview-${id}`;
-
-                // `.wwb-explorer`'s grid-area placement only works on its
-                // *direct* children, so the selector and its preview are
-                // siblings here (via Fragment), not parent/child — nesting
-                // the preview inside the selector's own div would trap it
-                // there, and `grid-area` on a non-grid-child is a no-op,
-                // silently breaking the desktop split-pane reflow.
-                return (
-                  <Fragment key={id}>
-                    <div
+            <div id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(activeId)}>
+              {/* All five images stacked in one fixed 4:3 frame. The active
+                  one fades in on top; the one it replaces drops beneath it but
+                  stays opaque until that fade has finished, so there is never
+                  an empty frame. They all sit at the same position, so lazy
+                  loading fetches all five together as the section nears the
+                  viewport, before any switch. */}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-300 bg-paper">
+                {homeServices.map(({ id, image }) => {
+                  const isActive = id === activeId;
+                  return (
+                    <Image
+                      key={id}
+                      src={image.src}
+                      alt={isActive ? image.alt : ""}
+                      aria-hidden={isActive ? undefined : true}
+                      fill
+                      sizes={IMAGE_SIZES}
                       className={cn(
-                        `wwb-explorer-sel-${n}`,
-                        index > 0 && "border-t border-neutral-300/70 pt-6 lg:border-t-0 lg:pt-0",
+                        "object-cover transition-opacity ease-out motion-reduce:transition-none",
+                        isActive
+                          ? "z-10 opacity-100 duration-300"
+                          : "z-0 opacity-0 delay-300 duration-0",
+                      )}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* All five text blocks share one grid cell, so its height is
+                  always the longest summary's and switching never moves the
+                  page. */}
+              <div className="mt-5 grid sm:mt-6">
+                {homeServices.map(({ id, title, summary, href }) => {
+                  const isActive = id === activeId;
+                  return (
+                    <div
+                      key={id}
+                      className={cn(
+                        "[grid-area:1/1] transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
+                        isActive ? "visible opacity-100" : "invisible opacity-0",
                       )}
                     >
-                      <button
-                        type="button"
-                        aria-expanded={isActive}
-                        aria-controls={previewId}
-                        onClick={() => {
-                          setActiveId(id);
-                          setSegmentKey((key) => key + 1);
-                        }}
-                        className="group flex w-full cursor-pointer items-start gap-4 text-left"
-                      >
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "mt-1 w-[3px] shrink-0 self-stretch rounded-full transition-colors duration-200",
-                            isActive ? "bg-teal-strong" : "bg-transparent",
-                          )}
-                        />
-                        <span className="flex-1 pb-1">
-                          <span
-                            className={cn(
-                              "block text-lg font-semibold leading-snug transition-colors duration-200 sm:text-xl",
-                              isActive
-                                ? "text-paper-foreground"
-                                : "text-slate group-hover:text-paper-foreground",
-                            )}
-                          >
-                            {/* While rotating, the active underline is a
-                                progress line filling over the segment;
-                                otherwise it's the static drawn underline. */}
-                            <span
-                              key={isActive && autoplay ? `${id}-${segmentKey}` : id}
-                              className={cn(
-                                "home-underline",
-                                isActive && (autoplay ? "wwb-progress" : "is-active"),
-                              )}
-                              style={
-                                isActive && autoplay
-                                  ? { animationPlayState: running ? "running" : "paused" }
-                                  : undefined
-                              }
-                            >
-                              {title}
-                            </span>
-                          </span>
-                          {isActive ? (
-                            <span className="mt-2 block max-w-md text-sm leading-relaxed text-slate sm:text-base">
-                              {description}
-                            </span>
-                          ) : null}
-                        </span>
-                      </button>
+                      <h3 className="font-display text-xl font-semibold leading-snug text-paper-foreground sm:text-2xl">
+                        {title}
+                      </h3>
+                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate sm:text-base">{summary}</p>
+                      <AnimatedLink href={href} className="mt-2">
+                        View service<span className="sr-only">: {title}</span>
+                      </AnimatedLink>
                     </div>
-
-                    {/* Mobile: this sits directly under its own selector
-                        (next named area in the stack). Desktop: all three
-                        share the one 65% pane via the media-query override
-                        in globals.css, so only the active one is ever
-                        visible regardless of where it is in the DOM. The
-                        border/rounding lives here rather than per-preview
-                        since it's one shared frame all three sit inside, not
-                        a property of any single preview's own content. */}
-                    <div
-                      id={previewId}
-                      className={cn(
-                        `wwb-explorer-prev-${n}`,
-                        "mt-6 rounded-2xl border border-neutral-300 bg-paper p-6 sm:p-7 lg:mt-0 lg:p-8",
-                        isActive ? "wwb-preview-enter" : "wwb-preview-inactive",
-                      )}
-                    >
-                      <Preview />
-                    </div>
-                  </Fragment>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

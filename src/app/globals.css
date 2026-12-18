@@ -78,9 +78,8 @@
   --kd-shadow-panel: 0 24px 60px -24px rgba(13, 17, 23, 0.45);
 
   /*
-    Isometric plate materials, shared by the homepage hero diagram
-    (`system-stack-artwork.tsx`) and the What we build illustrations
-    (`service-illustrations.tsx`). Light keeps the approved glass and
+    Isometric plate materials for the homepage hero diagram
+    (`system-stack-artwork.tsx`). Light keeps the approved glass and
     graphite; `--plate-trail` is the soft glow under the signal paths,
     off in Light.
   */
@@ -408,9 +407,10 @@ select option {
   border-radius: 999px;
 }
 
-/* On the Ink footer the deep teal ring is too dark to read well; use the
-   brighter teal there. */
-.site-footer :focus-visible {
+/* On the Ink footer and the homepage closing CTA the deep teal ring is too
+   dark to read well; use the brighter teal there. */
+.site-footer :focus-visible,
+.final-cta :focus-visible {
   outline-color: var(--color-teal);
 }
 
@@ -511,8 +511,8 @@ select option {
 
 /*
   "What we build" section layout. Three pieces — the heading, the "Explore
-  all services" link and the card grid — need to swap positions between
-  breakpoints (link after the heading on desktop, after the cards on mobile)
+  all services" link and the service showcase — need to swap positions between
+  breakpoints (link after the heading on desktop, after the showcase on mobile)
   without duplicating the link in the DOM. Named grid-template-areas does
   that in one rule each; expressing the same thing as Tailwind utilities
   would mean either rendering the link twice or fighting `order` across a
@@ -522,7 +522,7 @@ select option {
 .wwb-layout {
   display: grid;
   grid-template-areas: "heading" "grid" "link";
-  row-gap: 1.75rem;
+  row-gap: 2rem;
 }
 
 .wwb-heading {
@@ -553,126 +553,56 @@ select option {
 }
 
 /*
-  The service explorer inside `.wwb-grid`: three (selector, preview) pairs
-  that need to read as an accordion on mobile — each preview opening directly
-  under its own selector — and as a split pane on desktop, with the preview
-  moving into one shared 65% column on the right instead.
-
-  All three previews stay mounted at all times at every breakpoint (only
-  `hidden` toggles per the active service); this rule only ever repositions
-  them, which is what lets interactive state (the pump/loading-bay choice,
-  the bag count, the approved invoice) survive both switching between
-  services and resizing across the mobile/desktop boundary. Named
-  grid-template-areas does the repositioning in two rules; the alternative —
-  three `prev-N` elements each needing a *different* shared area only at one
-  breakpoint — doesn't reduce to a plain Tailwind `order` flip the way
-  `.wwb-layout` above does, so it's written as CSS for the same reason that
-  one was.
+  Homepage "Selected work" entries: category, image pair, then name, teaser
+  and status. Stacked on mobile and in the three desktop columns; on tablet
+  each project becomes a row (image pair left, words right) so the images
+  keep a readable size instead of squeezing into three 220px columns.
 */
-.wwb-explorer {
+.sw-entry {
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas: "sel-1" "prev-1" "sel-2" "prev-2" "sel-3" "prev-3";
+  grid-template-areas: "category" "media" "body";
 }
 
-.wwb-explorer-sel-1 {
-  grid-area: sel-1;
-}
-.wwb-explorer-prev-1 {
-  grid-area: prev-1;
-}
-.wwb-explorer-sel-2 {
-  grid-area: sel-2;
-}
-.wwb-explorer-prev-2 {
-  grid-area: prev-2;
-}
-.wwb-explorer-sel-3 {
-  grid-area: sel-3;
-}
-.wwb-explorer-prev-3 {
-  grid-area: prev-3;
+.sw-entry-category {
+  grid-area: category;
 }
 
-@media (min-width: 1024px) {
-  .wwb-explorer {
-    grid-template-columns: 35fr 65fr;
-    grid-template-areas: "sel-1 preview" "sel-2 preview" "sel-3 preview";
+/* Beats `.work-pair { margin: 0 }`, which is unlayered like this rule. */
+.sw-entry > .sw-entry-media {
+  grid-area: media;
+  margin-top: 1rem;
+}
+
+.sw-entry-body {
+  grid-area: body;
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .sw-entry {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "media category" "media body";
     column-gap: 2.5rem;
-    /* Mobile separates selectors with a border instead (each one's own
-       border-top, skipped on the first) — not usable here since the three
-       selector rows no longer sit flush against each other now that the
-       preview column exists beside them. */
-    row-gap: 1.75rem;
   }
 
-  /*
-    All three repeat the same area name on three consecutive rows of the
-    same column, so grid merges them into one spanning cell — the 65% pane.
-    Only the active one is actually visible there; `grid`'s default
-    `align-items: stretch` is what makes that one cell fill the full span
-    rather than sizing to the shortest selector row.
-  */
-  .wwb-explorer-prev-1,
-  .wwb-explorer-prev-2,
-  .wwb-explorer-prev-3 {
-    grid-area: preview;
+  .sw-entry > .sw-entry-media {
+    margin-top: 0;
+  }
+
+  .sw-entry-body {
+    margin-top: 0.5rem;
   }
 }
 
 /*
-  "How we work" layout, modelled on `.wwb-layout` above for the same reason:
-  the "Explore our process" link needs to sit under the intro in the left
-  column on desktop, but move to after the third stage row on mobile. Intro,
-  link and the three stages are five siblings here, repositioned per
-  breakpoint via named areas rather than duplicated or reordered in the DOM.
-*/
-.hww-layout {
-  display: grid;
-  grid-template-areas: "intro" "stage-1" "stage-2" "stage-3" "link";
-  row-gap: 1.75rem;
-}
-
-.hww-intro {
-  grid-area: intro;
-}
-.hww-link {
-  grid-area: link;
-}
-.hww-stage-1 {
-  grid-area: stage-1;
-}
-.hww-stage-2 {
-  grid-area: stage-2;
-}
-.hww-stage-3 {
-  grid-area: stage-3;
-}
-
-@media (min-width: 1024px) {
-  .hww-layout {
-    grid-template-columns: 1fr 2fr;
-    /* The empty cell below "link" keeps column 1 to two rows while column 2
-       still runs to three, so the intro column doesn't stretch to match it. */
-    grid-template-areas: "intro stage-1" "link stage-2" ". stage-3";
-    column-gap: 3rem;
-    row-gap: 2.5rem;
-    align-items: start;
-  }
-}
-
-/*
-  Homepage phrase lighting, shared by the hero's "your business runs on."
-  and "work" in How we work.
+  Homepage phrase lighting on the hero's "your business runs on."
 
   A single narrow, soft-edged band of jade travels across the italic teal
   phrase once, then the words settle back to their resting deep teal. The
   band is a gradient clipped to the glyphs, so the light stays inside the
   letterforms rather than washing over the ivory. The sweep runs while
-  `.is-sweeping` is present: the hero sets it in its markup (so it plays on
-  load, after `--phrase-sweep-delay`), How we work adds it once "work"
-  enters the viewport (`useEnterOnce`) and replays it by remounting the
-  span — a changed `key` — on pointer-enter.
+  `.is-sweeping` is present: the hero sets it in its markup, so it plays on
+  load, after `--phrase-sweep-delay`.
 
   The geometry: with `background-size: 300%`, the painted image is three
   times the element's width, so the gradient's 40–60% band sits fully
@@ -746,7 +676,7 @@ select option {
   an inline element rather than a pseudo-element, so a phrase that wraps
   gets its line drawn across both lines in reading order. `padding-bottom`
   drops the stripe just clear of descenders without affecting line layout.
-  Used by the What we build service names and How we work row phrases.
+  Used by the What we build service names.
 */
 .home-underline {
   background-image: linear-gradient(var(--color-teal-strong), var(--color-teal-strong));
@@ -759,62 +689,6 @@ select option {
 
 .home-underline.is-active {
   background-size: 100% 1px;
-}
-
-/*
-  How we work rows. The whole row is the hover target, and only the hovered
-  row responds: its step number brightens from deep teal to the lighter
-  sheen teal (still ~3.7:1 on ivory) and the title's key phrase underlines.
-  Hover rules sit behind `(hover: hover)` so a tap on a touchscreen can't
-  leave a row stuck "hovered"; touch gets every phrase underlined statically
-  instead.
-*/
-.hww-row-number {
-  color: var(--color-teal-strong);
-  transition: color 0.25s ease;
-}
-
-@media (hover: hover) {
-  .hww-stage:hover .hww-row-number {
-    color: var(--color-teal-sheen);
-  }
-
-  .hww-stage:hover .hww-row-phrase {
-    background-size: 100% 1px;
-  }
-}
-
-@media (hover: none) {
-  .hww-row-phrase {
-    background-size: 100% 1px;
-  }
-}
-
-/*
-  What we build: the newly selected service's preview fades in with a 4px
-  rise. The class is only present on the active preview, so adding it on
-  selection (re)starts the animation; with a rapid run of selections each
-  one restarts it on whichever preview is now current.
-
-  On desktop the three previews share one grid cell. Inactive ones stay in
-  layout with `visibility: hidden` (also removing them from the tab order
-  and accessibility tree), so that cell is always as tall as the tallest
-  preview and the page doesn't jump between selections. On mobile each
-  preview opens under its own selector, so inactive ones leave layout.
-*/
-@keyframes wwb-preview-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.wwb-preview-enter {
-  animation: wwb-preview-in 0.24s ease-out both;
 }
 
 /*
@@ -911,45 +785,8 @@ select option {
   }
 }
 
-.wwb-preview-inactive {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .wwb-preview-inactive {
-    display: block;
-    visibility: hidden;
-  }
-}
-
-/*
-  The Studio: one hand-drawn-feeling, slightly curved teal stroke under
-  "designing and building", drawn once when the section enters view
-  (`.is-drawn`, from `useEnterOnce`). `pathLength="1"` on the path lets a
-  single dash of length 1 stand for the whole stroke.
-*/
-.studio-scribble path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
-}
-
-.studio-scribble.is-drawn path {
-  stroke-dashoffset: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .home-underline,
-  .hww-row-number {
-    transition: none;
-  }
-
-  .wwb-preview-enter {
-    animation: none;
-  }
-
-  .studio-scribble path {
-    stroke-dashoffset: 0;
+  .home-underline {
     transition: none;
   }
 }
@@ -957,10 +794,6 @@ select option {
 @media (forced-colors: active) {
   .home-underline {
     background-image: linear-gradient(CanvasText, CanvasText);
-  }
-
-  .studio-scribble path {
-    stroke: CanvasText;
   }
 }
 
@@ -1324,103 +1157,6 @@ select option {
     linear-gradient(to right, var(--color-ink-elevated) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-ink-elevated) 1px, transparent 1px);
   background-size: 64px 64px;
-}
-
-/*
-  Homepage closing CTA (`final-cta.tsx`). See that component for the layer
-  structure. Two masks multiply: `.cta-decor` fades the whole decorative
-  layer out over the bottom 112px so it meets the `bg-ink` footer on the
-  same flat colour; `.cta-grid` thins the grid behind the words and lets it
-  show more around the edges. The grid lines are a touch lighter than
-  `.bg-grid-ink` to make that edge visible at all, and the grid is shifted
-  vertically so one horizontal line runs through the primary button's centre
-  (`--cta-line-y`), which is the line the signal travels.
-*/
-.cta-decor {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 112px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 112px), transparent);
-}
-
-.cta-grid {
-  --cta-grid-line: color-mix(in srgb, var(--color-ink-muted) 13%, transparent);
-  background-image:
-    linear-gradient(to right, var(--cta-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--cta-grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: 0 var(--cta-line-y, 0px);
-  -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 42%, rgb(0 0 0 / 0.22), #000);
-  mask-image: radial-gradient(ellipse 58% 52% at 50% 42%, rgb(0 0 0 / 0.22), #000);
-}
-
-/* The signal: a short comet of mint whose bright head leads. Its track ends
-   just short of the button, so the head stops at the edge and fades. */
-.cta-signal-track {
-  position: absolute;
-  left: 0;
-  top: calc(var(--cta-line-y) - 1px);
-  width: var(--cta-stop-x);
-  height: 3px;
-  overflow: hidden;
-}
-
-.cta-signal {
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  width: 120px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, transparent, rgb(94 234 212 / 0.55) 70%, #ccfbf1);
-  box-shadow: 8px 0 10px 1px rgb(94 234 212 / 0.45);
-  opacity: 0;
-  transform: translateX(-120px);
-}
-
-@keyframes cta-signal-travel {
-  0% {
-    opacity: 1;
-    transform: translateX(-120px);
-  }
-  88% {
-    opacity: 1;
-    transform: translateX(calc(var(--cta-stop-x) - 120px));
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(calc(var(--cta-stop-x) - 120px));
-  }
-}
-
-.cta-play .cta-signal {
-  animation: cta-signal-travel 1.15s cubic-bezier(0.5, 0, 0.3, 1) 0.35s 1 both;
-}
-
-/* The button's edge catches the light as the signal arrives, then settles. */
-.cta-primary::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  box-shadow:
-    0 0 0 1.5px rgb(153 246 228 / 0.9),
-    0 0 22px 4px rgb(94 234 212 / 0.45);
-}
-
-@keyframes cta-edge-light {
-  0% {
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.cta-play .cta-primary::after {
-  animation: cta-edge-light 0.9s ease-out 1.38s 1 both;
 }
 
 /* One-time diagonal light sweep across the hero's dimensional panels. */

@@ -20,6 +20,39 @@ remain in `public/images/draft images/`.
 Placement rules (cover vs `imageVariants`, focal points, frames) are in
 `docs/insights/ARTICLE_TEMPLATE.md` §5.
 
+## Homepage "What we build" showcase (2026-12-18)
+
+Five illustrative service concepts supplied by the Kipeo team (1448×1086,
+4:3). They illustrate each service group; they are not
+client projects, case-study results or staff photographs, and their alt text
+(in `src/content/home-services.ts`) says "Illustrative concept". Encoded from
+the PNG originals with sharp (`webp({ quality: 84, effort: 6,
+smartSubsample: true })`), uncropped; Next.js image optimisation serves
+resized variants. The PNG originals were copied into
+`public/images/draft images/`.
+
+| Web asset (`public/images/services/`) | Original | Size | Service group |
+|---|---|---|---|
+| `software-business-systems-purchase-approvals.webp` | `Purchase approval system on modern laptop-2.png` | 142,020 B | Software & Business Systems |
+| `operational-software-pump-inspection.webp` | `Field inspection tablet beside transfer pump-1.png` | 139,172 B | Operational & Technical Software |
+| `websites-ecommerce-furniture-store.webp` | `Refined homeware ecommerce across two screens.png` | 191,860 B | Websites & E-commerce |
+| `seo-search-performance-review.webp` | `Over-the-shoulder SEO analysis by the window.png` | 114,374 B | SEO & Digital Growth |
+| `integration-deployment-workspace.webp` | `Sketching a Seamless Software Deployment.png` | 150,072 B | Integration, Deployment & Support |
+
+They replace the three interactive demos the section used before. Those
+demos' images (`services/business-systems-pump.webp`,
+`services/websites-ecommerce-laptop.webp`, `services/websites-ecommerce-phone.webp`,
+`automation/cnc-learning-workspace.webp`, `automation/hse-corrective-actions.webp`)
+were no longer referenced and moved to `draft images/unused-from-site/` at
+the same relative paths.
+
+## Homepage "How we work" (2026-12-18)
+
+The redesigned section is text and icons only. Its three former stage
+illustrations (`how-we-work/kipeo-project-brief.png`,
+`kipeo-working-prototype.png`, `kipeo-handover-guide.png`) were no longer
+referenced and moved to `draft images/unused-from-site/how-we-work/`.
+
 ## Image inbox and unused images (2026-12-14)
 
 `public/images/draft images/` is the upload inbox: new images arrive there

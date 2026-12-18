@@ -99,6 +99,8 @@ export type CaseStudy = {
   listing?: {
     /** Plain-language: who uses it and for what. */
     purpose: string;
+    /** One line for the homepage Selected Work section (`src/content/home-work.ts`). */
+    teaser: string;
     /** Who contributed what, as documented. */
     contribution: string;
     /** Genuine evidence, shown on the case-study page. */
@@ -161,6 +163,7 @@ export const caseStudies: CaseStudy[] = [
     listing: {
       purpose:
         "BushLite gives hotspot operators one place to manage vouchers and internet packages, and to monitor active sessions across their access points.",
+      teaser: "Manage vouchers, internet packages and active hotspot sessions.",
       contribution:
         "Built by the Kipeo Digital team: the Node.js and Express backend, the voucher and package logic, and the guest portal and monitoring dashboard.",
       pair: {
@@ -240,6 +243,7 @@ export const caseStudies: CaseStudy[] = [
     listing: {
       purpose:
         "SafetyOS lets a safety officer turn an inspection finding into a corrective action with a named owner and a due date, then follow it through evidence and verification to closure.",
+      teaser: "Track inspection findings from identification to verified closure.",
       contribution:
         "Built by the Kipeo Digital team, with the workflow shaped around occupational safety and EHS practice.",
       mediaSide: "right",
@@ -327,6 +331,7 @@ export const caseStudies: CaseStudy[] = [
     listing: {
       purpose:
         "Engineering students enter a simple milling task and see how each tool choice, spindle speed, feed rate and line of G-code is worked out, with the formula behind every number.",
+      teaser: "Connect machining calculations, tool selection and CNC process planning.",
       contribution:
         "Research and engineering by the Kipeo Digital team: the Python planning engine, its API and the student and instructor interface.",
       pair: {
