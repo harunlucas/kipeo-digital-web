@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } 
 import Link from "next/link";
 import { ArrowRight, ArrowLeft, ArrowUpRight, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Turnstile } from "@/components/ui/turnstile";
+import { Turnstile, turnstileRequired, type TurnstileHandle } from "@/components/ui/turnstile";
 import { preferredContactOptions, timelineOptions } from "@/content/contact";
 import { organisationTypeOptions, readinessOptions, requestedProjectTypeOptions } from "@/content/impact-build";
 import {
@@ -15,6 +15,7 @@ import {
   type ImpactBuildStepId,
 } from "@/lib/impact-build-schema";
 import { siteConfig } from "@/content/site-config";
+import { newSubmissionId, parseFormResponse } from "@/lib/form-response";
 
 const inputClasses =
   "min-h-11 w-full rounded-lg border border-neutral-300 bg-paper px-3.5 py-2.5 text-sm text-paper-foreground placeholder:text-fg-muted focus-visible:border-focus aria-invalid:border-error disabled:opacity-60 dark:bg-field";
@@ -22,7 +23,10 @@ const labelClasses = "text-sm font-medium text-paper-foreground";
 const errorClasses = "mt-1.5 text-xs font-medium text-error-fg";
 const GENERIC_ERROR_MESSAGE = `We couldn't send your application. Please try again or email ${siteConfig.email}.`;
 
-type SubmitState = { status: "idle" | "submitting" | "success" | "error"; message?: string };
+type SubmitState =
+  | { status: "idle" | "submitting" }
+  | { status: "error"; message: string }
+  | { status: "success"; reference: string; acknowledgementSent: boolean };
 type FieldKey = keyof ImpactBuildApplicationState;
 
 type Step = { id: ImpactBuildStepId; title: string; legend: string };
@@ -94,6 +98,12 @@ export function ImpactBuildApplyForm() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submit, setSubmit] = useState<SubmitState>({ status: "idle" });
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileAttention, setTurnstileAttention] = useState(false);
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const turnstileAreaRef = useRef<HTMLDivElement>(null);
+  // One id per application until it's delivered, so retrying an application
+  // the server already sent returns the original success, not a duplicate.
+  const submissionIdRef = useRef<string | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const isSubmittingRef = useRef(false);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -174,7 +184,8 @@ export function ImpactBuildApplyForm() {
   async function handleSubmit() {
     if (isSubmittingRef.current) return;
 
-    const candidate = { ...values, turnstileToken };
+    submissionIdRef.current ??= newSubmissionId();
+    const candidate = { ...values, turnstileToken, submissionId: submissionIdRef.current };
     const localCheck = impactBuildApplicationSchema.safeParse(candidate);
     if (!localCheck.success) {
       const errors: Record<string, string> = {};
@@ -193,9 +204,24 @@ export function ImpactBuildApplyForm() {
       return;
     }
 
+    if (turnstileRequired && !turnstileToken) {
+      if (submit.status === "error") setSubmit({ status: "idle" });
+      setTurnstileAttention(true);
+      requestAnimationFrame(() => turnstileAreaRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }));
+      return;
+    }
+
     isSubmittingRef.current = true;
     setSubmit({ status: "submitting" });
     setFieldErrors({});
+    setTurnstileAttention(false);
+
+    const fail = (message: string, resetVerification: boolean) => {
+      // Tokens are single-use and the server may have spent this one.
+      if (resetVerification) turnstileRef.current?.reset();
+      setSubmit({ status: "error", message });
+      requestAnimationFrame(() => errorSummaryRef.current?.focus());
+    };
 
     try {
       const response = await fetch("/api/impact-build", {
@@ -203,28 +229,37 @@ export function ImpactBuildApplyForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(candidate),
       });
-      const result = await response.json();
+      const result = parseFormResponse(await response.json().catch(() => null));
 
-      if (response.ok && result.ok) {
-        setSubmit({ status: "success", message: result.reference });
+      if (response.ok && result?.ok) {
+        submissionIdRef.current = null;
+        setSubmit({
+          status: "success",
+          reference: result.reference ?? "",
+          acknowledgementSent: result.acknowledgementSent,
+        });
         requestAnimationFrame(() => statusRef.current?.focus());
-      } else if (result.kind === "validation" && result.fieldErrors) {
-        setFieldErrors(result.fieldErrors);
+      } else if (result && !result.ok && result.kind === "validation" && result.fieldErrors) {
+        const serverFieldErrors = result.fieldErrors;
+        setFieldErrors(serverFieldErrors);
         setSubmit({ status: "error", message: "Please check the highlighted fields." });
         const firstInvalidStepIndex = steps.findIndex(
           (step) =>
             step.id !== "review" &&
-            (impactBuildStepFieldGroups[step.id] as readonly string[]).some((key) => key in result.fieldErrors),
+            (impactBuildStepFieldGroups[step.id] as readonly string[]).some((key) => key in serverFieldErrors),
         );
         if (firstInvalidStepIndex >= 0) setCurrentStep(firstInvalidStepIndex);
         requestAnimationFrame(() => errorSummaryRef.current?.focus());
+      } else if (result && !result.ok) {
+        fail(result.message || GENERIC_ERROR_MESSAGE, result.kind !== "in-progress");
       } else {
-        setSubmit({ status: "error", message: result.message || GENERIC_ERROR_MESSAGE });
-        requestAnimationFrame(() => statusRef.current?.focus());
+        fail(GENERIC_ERROR_MESSAGE, true);
       }
     } catch {
-      setSubmit({ status: "error", message: GENERIC_ERROR_MESSAGE });
-      requestAnimationFrame(() => statusRef.current?.focus());
+      fail(
+        `We couldn't reach our server. Check your connection and try again. Your answers are still here, or you can email ${siteConfig.email}.`,
+        true,
+      );
     } finally {
       isSubmittingRef.current = false;
     }
@@ -244,10 +279,15 @@ export function ImpactBuildApplyForm() {
           published criteria.
         </p>
         <p className="mt-4 text-sm font-medium text-paper-foreground">
-          Application reference: <span className="font-mono">{submit.message}</span>
+          Application reference: <span className="font-mono">{submit.reference}</span>
         </p>
         <p className="mt-2 text-xs leading-relaxed text-slate-muted">
-          A confirmation email has been sent to the address you provided.
+          {submit.acknowledgementSent
+            ? "A confirmation email has been sent to the address you provided."
+            : "Your application has reached us, so there’s no need to send it again. We couldn’t send you a confirmation email this time, so please keep a note of your reference."}
+        </p>
+        <p className="mt-2 text-xs leading-relaxed text-slate-muted">
+          Receiving an application does not guarantee selection.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button href="/impact-build" variant="primary">
@@ -585,7 +625,17 @@ export function ImpactBuildApplyForm() {
               </ul>
             </div>
 
-            <Turnstile onVerify={setTurnstileToken} onExpire={() => setTurnstileToken("")} />
+            <div ref={turnstileAreaRef}>
+              <Turnstile
+                ref={turnstileRef}
+                action="impact-build"
+                attention={turnstileAttention}
+                onTokenChange={(token) => {
+                  setTurnstileToken(token);
+                  if (token) setTurnstileAttention(false);
+                }}
+              />
+            </div>
           </div>
         )}
       </fieldset>

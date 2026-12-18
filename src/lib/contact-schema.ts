@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { enquiryServiceIds, type EnquiryServiceId } from "@/content/enquiry";
+import { SUBMISSION_ID_PATTERN } from "@/lib/form-response";
 
 /**
  * Single source of truth for the project enquiry form — the site-wide panel
@@ -30,6 +31,8 @@ export const contactFormSchema = z
       .max(4000, "Project details are too long — 4,000 characters at most."),
     honeypot: z.string().max(0).optional().or(z.literal("")),
     turnstileToken: z.string().max(4000).optional().or(z.literal("")),
+    /** Browser-generated id for duplicate-submission protection (`src/lib/submission-guard.ts`). */
+    submissionId: z.string().regex(SUBMISSION_ID_PATTERN).optional(),
   })
   .strict();
 

@@ -6,6 +6,7 @@ import {
   requestedProjectTypeOptions,
 } from "@/content/impact-build";
 import { normalizeWebsiteUrl } from "@/lib/normalize-url";
+import { SUBMISSION_ID_PATTERN } from "@/lib/form-response";
 
 /**
  * Single source of truth for the Impact Build application, used by both the
@@ -20,7 +21,12 @@ export const impactBuildApplicationSchema = z
   .object({
     // Applicant
     fullName: z.string().trim().min(2, "Enter your full name.").max(120, "Full name is too long."),
-    email: z.email("Enter a valid email address.").max(254, "Email address is too long."),
+    email: z
+      .string()
+      .trim()
+      .min(1, "Enter your email address.")
+      .max(254, "Email address is too long.")
+      .pipe(z.email("Enter a valid email address.")),
     phone: z
       .string()
       .trim()
@@ -76,6 +82,8 @@ export const impactBuildApplicationSchema = z
 
     honeypot: z.string().max(0).optional().or(z.literal("")),
     turnstileToken: z.string().max(4000).optional().or(z.literal("")),
+    /** Browser-generated id for duplicate-submission protection (`src/lib/submission-guard.ts`). */
+    submissionId: z.string().regex(SUBMISSION_ID_PATTERN).optional(),
   })
   .strict();
 

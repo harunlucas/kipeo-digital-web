@@ -53,15 +53,15 @@ When a recipient is selected:
 
 ## Environment variables
 
-No new variables. `/api/impact-build` reuses exactly what `/api/contact` already uses: `BREVO_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_FROM_NAME`, `CONTACT_TO_EMAIL`, and (optionally) `NEXT_PUBLIC_TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY`. See `.env.example` and `docs/contact-form-setup.md` for what each does and how to provision them — nothing here is Impact-Build-specific.
+No new variables. `/api/impact-build` reuses exactly what `/api/contact` already uses: `BREVO_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_FROM_NAME`, `CONTACT_TO_EMAIL`, and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` (required in production). See `.env.example` and `docs/contact-form-setup.md` for what each does and how to provision them — nothing here is Impact-Build-specific.
 
-Application notifications land in the same inbox as ordinary contact enquiries (`CONTACT_TO_EMAIL`). Distinguish them by subject line (`New Impact Build application — KIB-XXXXXX`) or the reference itself.
+Application notifications land in the same inbox as ordinary contact enquiries (`CONTACT_TO_EMAIL`). Distinguish them by subject line (`New Impact Build Application | <Organisation name>`); the `KIB-XXXXXX` reference is the first row of the email. The applicant's acknowledgement is titled `Application received | Kipeo Impact Build`.
 
 ## Reviewing applications
 
 There is deliberately no admin dashboard or database — applications arrive as email, exactly like contact enquiries. To review a cycle's applications:
 
-1. Filter the `CONTACT_TO_EMAIL` inbox for `New Impact Build application` subjects.
+1. Filter the `CONTACT_TO_EMAIL` inbox for `New Impact Build Application` subjects.
 2. Copy `docs/impact-build-review-template.md` per application and complete it. That file is internal-only — never link it from the app or send it to an applicant.
 3. To contact a shortlisted applicant, reply to the internal notification email directly — `replyTo` is already set to the applicant's own address.
 4. Record the outcome by updating `impactBuildConfig` as described above.

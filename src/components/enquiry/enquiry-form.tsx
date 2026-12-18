@@ -4,12 +4,13 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Turnstile } from "@/components/ui/turnstile";
+import { Turnstile, turnstileRequired, type TurnstileHandle } from "@/components/ui/turnstile";
 import { enquiryCopy, enquiryServiceOptions, isEnquiryServiceId, type EnquiryServiceId } from "@/content/enquiry";
 import { siteConfig } from "@/content/site-config";
 import { contactFormSchema, enquiryFieldOrder, type EnquiryDraft } from "@/lib/contact-schema";
 import { cn } from "@/lib/cn";
 import { trackEvent } from "@/lib/analytics";
+import { newSubmissionId, parseFormResponse, type FormFailureKind } from "@/lib/form-response";
 import { useEnquiry } from "./enquiry-provider";
 
 type FieldKey = (typeof enquiryFieldOrder)[number];
@@ -17,8 +18,44 @@ type FieldErrors = Partial<Record<FieldKey, string>>;
 type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
-  | { kind: "failed" }
-  | { kind: "success"; confirmationSent: boolean };
+  | { kind: "failed"; reason: FormFailureKind | "network" }
+  | { kind: "success"; acknowledgementSent: boolean };
+
+/** What the visitor sees for each failure. Their message always stays in the form. */
+const failureCopy: Record<FormFailureKind | "network", { title: string; body: string }> = {
+  verification: {
+    title: "The security check needs to be completed again.",
+    body: "It expired or couldn’t be confirmed, so nothing was sent. It’s refreshing now: once it shows complete, send your enquiry again.",
+  },
+  "verification-unavailable": {
+    title: "We couldn’t complete the security check just now.",
+    body: "Nothing was sent. Your message is still here. Try again in a moment, or email it to",
+  },
+  "rate-limited": {
+    title: "Too many attempts in a short time.",
+    body: "Nothing was sent. Your message is still here. Please wait a few minutes and try again, or email it to",
+  },
+  "in-progress": {
+    title: "Your enquiry is already being sent.",
+    body: "Please wait a moment before trying again. If you don’t see a confirmation, email us at",
+  },
+  delivery: {
+    title: "We couldn’t send your enquiry.",
+    body: "Nothing was sent. Your message is still here. Try again, or email it to",
+  },
+  blocked: {
+    title: "We couldn’t send your enquiry.",
+    body: "Your message is still here. Try again, or email it to",
+  },
+  validation: {
+    title: "Please check the highlighted fields.",
+    body: "Your message is still here. If the problem continues, email it to",
+  },
+  network: {
+    title: "We couldn’t reach our server.",
+    body: "Check your connection and try again. Your message is still here, or you can email it to",
+  },
+};
 
 const inputClasses =
   "mt-1.5 block min-h-11 w-full rounded-lg border bg-field px-3.5 py-2.5 text-base text-fg transition-colors placeholder:text-fg-muted focus-visible:border-focus disabled:cursor-not-allowed disabled:border-line-subtle disabled:bg-surface disabled:text-fg-muted sm:text-sm";
@@ -68,6 +105,12 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileAttention, setTurnstileAttention] = useState(false);
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const turnstileAreaRef = useRef<HTMLDivElement>(null);
+  // One id per enquiry until it's delivered, so a retry of an enquiry the
+  // server already sent returns the original success instead of a duplicate.
+  const submissionIdRef = useRef<string | null>(null);
   const submittingRef = useRef(false);
   const successRef = useRef<HTMLDivElement>(null);
   const failureRef = useRef<HTMLDivElement>(null);
@@ -97,7 +140,8 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
     event.preventDefault();
     if (submittingRef.current) return;
 
-    const candidate = { ...draft, honeypot, turnstileToken };
+    submissionIdRef.current ??= newSubmissionId();
+    const candidate = { ...draft, honeypot, turnstileToken, submissionId: submissionIdRef.current };
     const local = contactFormSchema.safeParse(candidate);
     if (!local.success) {
       const fieldErrors = collectErrors(local.error.issues);
@@ -107,9 +151,27 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
       return;
     }
 
+    if (turnstileRequired && !turnstileToken) {
+      setErrors({});
+      setStatus({ kind: "idle" });
+      setTurnstileAttention(true);
+      requestAnimationFrame(() => turnstileAreaRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }));
+      return;
+    }
+
     submittingRef.current = true;
     setErrors({});
+    setTurnstileAttention(false);
     setStatus({ kind: "submitting" });
+
+    const fail = (reason: FormFailureKind | "network") => {
+      // A token is single-use and the server may have spent it: always get a
+      // fresh one before the next attempt (not for field errors or an
+      // in-progress duplicate, where the token was never checked).
+      if (reason !== "validation" && reason !== "in-progress") turnstileRef.current?.reset();
+      setStatus({ kind: "failed", reason });
+      requestAnimationFrame(() => failureRef.current?.focus());
+    };
 
     try {
       const response = await fetch("/api/contact", {
@@ -117,12 +179,7 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(candidate),
       });
-      const result = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        kind?: string;
-        fieldErrors?: Record<string, string>;
-        confirmationSent?: boolean;
-      } | null;
+      const result = parseFormResponse(await response.json().catch(() => null));
 
       if (response.ok && result?.ok) {
         // Only a server-accepted submission counts; identifiers only, no form contents.
@@ -132,12 +189,13 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
         });
         clearDraft();
         setTurnstileToken("");
-        setStatus({ kind: "success", confirmationSent: Boolean(result.confirmationSent) });
+        submissionIdRef.current = null;
+        setStatus({ kind: "success", acknowledgementSent: result.acknowledgementSent });
         requestAnimationFrame(() => successRef.current?.focus());
         return;
       }
 
-      if (result?.kind === "validation" && result.fieldErrors) {
+      if (result && !result.ok && result.kind === "validation" && result.fieldErrors) {
         const fieldErrors = collectErrors(
           Object.entries(result.fieldErrors).map(([key, message]) => ({ path: [key], message })),
         );
@@ -149,11 +207,9 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
         }
       }
 
-      setStatus({ kind: "failed" });
-      requestAnimationFrame(() => failureRef.current?.focus());
+      fail(result && !result.ok ? result.kind : "delivery");
     } catch {
-      setStatus({ kind: "failed" });
-      requestAnimationFrame(() => failureRef.current?.focus());
+      fail("network");
     } finally {
       submittingRef.current = false;
     }
@@ -169,7 +225,9 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
           {enquiryCopy.success}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-slate sm:text-base">
-          {status.confirmationSent ? "We’ve sent a copy to your email address. " : null}
+          {status.acknowledgementSent
+            ? "We’ve sent a confirmation to your email address. "
+            : "Your enquiry has reached us, so there’s no need to send it again. We couldn’t send you a confirmation email this time. "}
           We’ll review it and reply to the email address you gave us.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -326,8 +384,16 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
         />
       </div>
 
-      <div className="mt-5 empty:hidden">
-        <Turnstile onVerify={setTurnstileToken} onExpire={() => setTurnstileToken("")} />
+      <div ref={turnstileAreaRef} className="mt-5 empty:hidden">
+        <Turnstile
+          ref={turnstileRef}
+          action="contact"
+          attention={turnstileAttention}
+          onTokenChange={(token) => {
+            setTurnstileToken(token);
+            if (token) setTurnstileAttention(false);
+          }}
+        />
       </div>
 
       {status.kind === "failed" && (
@@ -337,21 +403,28 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
           tabIndex={-1}
           className="mt-6 rounded-lg border border-error/40 bg-error-surface p-4 focus:outline-none"
         >
-          <p className="text-sm font-medium text-error-fg">We couldn’t send your enquiry.</p>
+          <p className="text-sm font-medium text-error-fg">{failureCopy[status.reason].title}</p>
           <p className="mt-1 text-sm leading-relaxed text-error-fg">
-            Your message is still here. Try again, or email it to{" "}
-            <a href={`mailto:${siteConfig.email}`} className="font-medium underline underline-offset-2">
-              {siteConfig.email}
-            </a>
-            .
+            {failureCopy[status.reason].body}
+            {status.reason !== "verification" && (
+              <>
+                {" "}
+                <a href={`mailto:${siteConfig.email}`} className="font-medium underline underline-offset-2">
+                  {siteConfig.email}
+                </a>
+                .
+              </>
+            )}
           </p>
-          <button
-            type="submit"
-            className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-error/50 px-4 text-sm font-medium text-error-fg transition-colors hover:bg-page/60"
-          >
-            <RotateCw className="h-4 w-4" aria-hidden />
-            Try again
-          </button>
+          {status.reason !== "verification" && status.reason !== "in-progress" && (
+            <button
+              type="submit"
+              className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-error/50 px-4 text-sm font-medium text-error-fg transition-colors hover:bg-page/60"
+            >
+              <RotateCw className="h-4 w-4" aria-hidden />
+              Try again
+            </button>
+          )}
         </div>
       )}
 

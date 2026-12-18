@@ -1079,62 +1079,83 @@ select option {
 }
 
 /*
-  One /services family (`service-family-section.tsx`), the same named-areas
-  approach as `.work-entry`: mobile reads name and question, then the
-  deliverables and example, then the enquiry link; from `lg` the name,
-  question and link share the left column and the detail runs on the right.
+  One /services family (`service-family-section.tsx`). Mobile reads name and
+  question, then the deliverables and example, then the enquiry link. From
+  `lg`, `.svc-family-main` becomes two columns: the aside (number, name,
+  question, enquiry link) on the left and the detail on the right.
+
+  The aside is sticky so it stays beside the detail as it scrolls. A sticky
+  box can't leave its parent, and `.svc-family-main` ends where the detail
+  ends, so the aside scrolls away with its own family, before service 02's
+  full-width example row and before the next family. The detail stays in
+  normal flow, so opening "Full service scope" simply lengthens the range.
+
+  The enquiry link exists twice, one hidden with `display: none` at each
+  size, so DOM, focus and reading order match the visual order at both.
 */
 .svc-family {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "body" "cta";
   row-gap: 2rem;
 }
 
-.svc-family-head {
-  grid-area: head;
+.svc-family-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2rem;
 }
 
 .svc-family-body {
-  grid-area: body;
   min-width: 0;
 }
 
-.svc-family-cta {
-  grid-area: cta;
+.svc-family-cta--desktop {
+  display: none;
 }
 
 .svc-family-wide {
-  grid-area: wide;
   min-width: 0;
   margin-top: 0.5rem;
 }
 
-.svc-family--wide {
-  grid-template-areas: "head" "body" "wide" "cta";
-}
-
 @media (min-width: 1024px) {
   .svc-family {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "head body" "cta body";
-    column-gap: 4rem;
     row-gap: 1.75rem;
   }
 
-  .svc-family-cta {
+  .svc-family-main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: 4rem;
+  }
+
+  /* `start`, not the default stretch: a full-height aside has no room to stick. */
+  .svc-family-aside {
     align-self: start;
   }
 
-  /* The example takes a full-width row under both columns. */
-  .svc-family--wide {
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: "head body" "cta body" "wide wide";
+  .svc-family-cta--desktop {
+    display: block;
+    margin-top: 1.75rem;
   }
 
+  .svc-family-cta--mobile {
+    display: none;
+  }
+
+  /* Service 02's example takes a full-width row under both columns. */
   .svc-family-wide {
     margin-top: 1.5rem;
+  }
+}
+
+/* Sticky only where the aside (~22rem tall) fits comfortably under the
+   72px header; shorter desktop windows keep it in normal flow. */
+@media (min-width: 1024px) and (min-height: 560px) {
+  .svc-family-aside {
+    position: sticky;
+    /* 72px header (`header.tsx`) + 2.5rem breathing space = 112px, the
+       same offset as the sticky columns on /contact and Insights articles. */
+    top: calc(72px + 2.5rem);
   }
 }
 

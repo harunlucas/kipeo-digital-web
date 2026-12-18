@@ -4,80 +4,125 @@ Internal record only. Covers what's implemented, what still needs manual
 provider/Vercel configuration, and the environment variables involved. See
 `.env.example` for the copy-pasteable list.
 
-## Email delivery (required for the form to actually send)
+## How a submission is handled
 
-No transactional email provider was configured anywhere in this project
-before this change, so — per the brief's example — this uses **Brevo**'s
-transactional email HTTP API directly (`src/lib/email/brevo-client.ts`), via
-plain `fetch`, no SDK dependency added.
+All three forms (the /contact enquiry form, the site-wide Start a Project
+panel and the Impact Build application) go through one pipeline,
+`src/lib/form-route.ts`, used by `/api/contact` and `/api/impact-build`:
 
-Required environment variables:
+1. Origin check (production: kipeodigital.com, www.kipeodigital.com, and on
+   Vercel Preview that deployment's own URL).
+2. Applications-open check (Impact Build only).
+3. Per-IP rate limit (`src/lib/rate-limit.ts`; 5 per 10 min for enquiries,
+   2 per 10 min for applications).
+4. Body size cap, JSON parse, honeypot.
+5. Strict Zod validation (`src/lib/contact-schema.ts`,
+   `src/lib/impact-build-schema.ts`).
+6. Duplicate guard (`src/lib/submission-guard.ts`): the browser sends a
+   `submissionId` it reuses until a send succeeds. A repeat of a delivered
+   submission gets the original success back and nothing is sent again;
+   a concurrent repeat is refused as in progress.
+7. Turnstile Siteverify (`src/lib/turnstile.ts`), with the form's `action`
+   (`contact` / `impact-build`) checked.
+8. Email delivery (`src/lib/email/deliver-form-emails.ts`).
+
+Every failure returns a `kind` (`src/lib/form-response.ts`) that the forms
+turn into a specific message. Visitors' entries are never cleared on
+failure, and every failure message offers hello@kipeodigital.com directly.
+
+## Email delivery (Brevo)
+
+Brevo's transactional HTTP API, called directly with `fetch`
+(`src/lib/email/brevo-client.ts`), with a 10-second timeout.
+
+| Variable | Value | Purpose |
+|---|---|---|
+| `BREVO_API_KEY` | (secret) | Brevo API key. Server-only. |
+| `CONTACT_FROM_EMAIL` | `hello@kipeodigital.com` | Sender of both emails. Must be a verified sender on the authenticated kipeodigital.com domain in Brevo. |
+| `CONTACT_TO_EMAIL` | `hello@kipeodigital.com` | Inbox for notifications. |
+| `CONTACT_FROM_NAME` | `Kipeo Digital` | Sender display name (falls back to the site name). |
+
+Two emails per submission, both from `CONTACT_FROM_EMAIL`:
+
+1. **Internal notification** to `CONTACT_TO_EMAIL`, Reply-To set to the
+   visitor's validated address. If Brevo doesn't accept it, the submission
+   fails (`kind: "delivery"`) and no acknowledgement is sent.
+   - Enquiries: `New Project Enquiry | <Service> | <Name>`
+   - Applications: `New Impact Build Application | <Organisation>`
+2. **Acknowledgement** to the visitor, Reply-To `CONTACT_TO_EMAIL`. Sent only
+   after the internal notification was accepted. If it fails, the
+   submission still succeeds with `acknowledgementSent: false`, and the form
+   tells the visitor their submission arrived and needn't be resent.
+   - Enquiries: `We've received your enquiry | Kipeo Digital`
+   - Applications: `Application received | Kipeo Impact Build`
+
+Templates (`src/lib/email/*-email-templates.ts`, layout in
+`template-helpers.ts`) are table-based HTML with inline styles plus a
+plain-text part. All visitor content is HTML-escaped; subjects and display
+names have line breaks and control characters stripped
+(`header-safety.ts`). The logo is a PNG served from `/email/logo.png`
+(`src/app/email/logo.png/route.tsx`), because most clients block SVG.
+
+Server logs name what failed (e.g. `internal notification failed
+(status=401 code=unauthorized)`), never keys, tokens or form contents.
+
+## Cloudflare Turnstile (required in production)
 
 | Variable | Purpose |
 |---|---|
-| `BREVO_API_KEY` | Brevo transactional API key. Server-only — read in `src/lib/email/brevo-client.ts`, never sent to the client. |
-| `CONTACT_FROM_EMAIL` | The verified sender address both emails are sent from. **Must be a sender Brevo has verified for your account** (Brevo rejects sends from unverified senders) — set this up in Brevo → Senders before going live. |
-| `CONTACT_FROM_NAME` | Optional. Display name shown for the sender (e.g. "Kipeo Digital"). Falls back to the site name if unset — never required for delivery to work. |
-| `CONTACT_TO_EMAIL` | Where the internal notification email is delivered — set to `kipeo@harunlucas.com`. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public site key, inlined into the browser bundle **at build time**: redeploy after changing it. |
+| `TURNSTILE_SECRET_KEY` | Server-only secret for Siteverify. |
 
-**Until these three are set, the form is fully wired but cannot send email.**
-Submitting returns the exact error the brief specifies ("We couldn't send
-your enquiry. Please try again or email kipeo@harunlucas.com.") — it never
-reports a false success. `/contact` itself, the WhatsApp link and the
-`tel:`/`mailto:` pathways all work independently of this configuration.
+- **Production builds always require a valid token** (`NODE_ENV=production`:
+  Vercel Production, Vercel Preview and a local `next start`). If the
+  secret is missing, the server refuses submissions (`verification-unavailable`)
+  and logs it. It never skips the check. Only `next dev` without keys skips
+  verification.
+- The widget (`src/components/ui/turnstile.tsx`) loads `api.js?render=explicit`
+  once per page and renders each widget explicitly, so the /contact form and
+  the panel can each have one. It shows a loading state, a "Security check
+  complete" confirmation, and for errors a message, a **Retry security check**
+  button and the email fallback. It retries a failed script load
+  automatically (and again when the connection returns), refreshes expired
+  tokens itself, follows the site's light/dark theme, and logs the
+  Cloudflare error code to the browser console.
+- Tokens are single-use. After any failed submission the form resets the
+  widget, so the next attempt always has a fresh token.
 
-Two emails are sent per submission:
+**"Unable to connect to website" / error 110200** is a dashboard setting,
+not code: the hostname the page is served from isn't in the widget's
+allowed hostnames. In Cloudflare → Turnstile → the widget → Settings →
+Hostname Management, add `kipeodigital.com` (this covers `www.`). Errors
+`110100`/`110110` mean the site key is wrong or not the one in Vercel.
 
-1. **Internal notification** → `CONTACT_TO_EMAIL`, `replyTo` set to the
-   enquirer's own address (reply goes straight to them). If this send fails,
-   the whole submission is reported as failed — this is the email that
-   actually delivers the lead.
-2. **Confirmation** → the enquirer's address. Best-effort: if this one
-   fails, the submission still reports success (the lead reached Kipeo) and
-   the failure is logged server-side only.
+**Testing keys** (work on any hostname, protect nothing):
 
-## Cloudflare Turnstile (optional)
+| Site key | Secret | Behaviour |
+|---|---|---|
+| `1x00000000000000000000AA` | `1x0000000000000000000000000000000AA` | Always passes |
+| `2x00000000000000000000AB` | `2x0000000000000000000000000000000AA` | Always fails |
+| `3x00000000000000000000FF` | | Forces an interactive challenge |
 
-Not previously used in this project. Added as an optional layer:
-
-| Variable | Purpose |
-|---|---|
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public site key. Read client-side by `src/components/ui/turnstile.tsx`, which only renders the widget when this is set. |
-| `TURNSTILE_SECRET_KEY` | Server-only secret, verified against Cloudflare's `siteverify` endpoint in `src/lib/turnstile.ts`. Never exposed to the client. |
-
-Leave both unset and Turnstile is inactive site-wide — the widget doesn't
-render, and the server skips verification because it was never turned on
-(this is different from a *configured-but-failing* check, which the server
-never silently ignores). The form still has a honeypot field, in-memory rate
-limiting, origin validation and full Zod validation regardless.
-
-To enable it: create a Turnstile site at the Cloudflare dashboard, set both
-variables (locally in `.env.local`, in production in Vercel), redeploy.
-
-## Rate limiting — a known limitation
-
-`src/lib/rate-limit.ts` is an in-memory, per-IP fixed window (5 requests /
-10 minutes). No Redis/KV store is configured in this project, so this is a
-best-effort layer, not a hard guarantee: each serverless instance keeps its
-own counter, and a cold start resets it. It's one layer among several
-(honeypot, origin check, Zod validation, optional Turnstile), not the only
-one. For stronger guarantees under real traffic, consider Vercel KV or
-Upstash Redis — that would need its own environment variables and is not
-currently configured.
+Use them in `.env.local` and on the Vercel **Preview** environment. Real
+keys go on **Production** only.
 
 ## Vercel configuration checklist
 
-- [ ] Add `BREVO_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` in
-      Project Settings → Environment Variables (Production **and** Preview
-      if you want previews to send real email — consider a separate
-      `CONTACT_TO_EMAIL` for previews to avoid test noise in the real inbox).
-- [ ] Verify `CONTACT_FROM_EMAIL` as a sender in Brevo.
-- [ ] Optional: add `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and
-      `TURNSTILE_SECRET_KEY` to enable Turnstile.
-- [ ] Redeploy after adding/changing any of the above — environment
-      variables are read at request time in serverless functions, but a
-      redeploy ensures build-time output (if any) picks up
-      `NEXT_PUBLIC_TURNSTILE_SITE_KEY` too.
+- [ ] Production: `BREVO_API_KEY`, `CONTACT_FROM_EMAIL=hello@kipeodigital.com`,
+      `CONTACT_TO_EMAIL=hello@kipeodigital.com`, `CONTACT_FROM_NAME=Kipeo Digital`,
+      `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (the pair from
+      the same Cloudflare widget).
+- [ ] Preview: the Turnstile testing keys above. Add the Brevo variables
+      only if previews should send real email.
+- [ ] Redeploy after any change (the site key is a build-time value).
+
+## Rate limiting: a known limitation
+
+`src/lib/rate-limit.ts` and the duplicate guard are in memory: each
+serverless instance keeps its own state, and a cold start resets it. They
+are layers alongside the honeypot, origin check, validation and
+Turnstile, not hard guarantees. Vercel KV or Upstash Redis would make them
+global; neither is configured.
 
 ## Project enquiry panel and form fields (November 2026)
 
@@ -100,8 +145,8 @@ same `/api/contact` route with the same spam protection.
   `/contact` it scrolls to the inline form instead.
 - **Draft:** held in React state only (`EnquiryProvider`), never in browser
   storage; cleared after a successful send.
-- **Success copy** mentions an emailed copy only when the API reports
-  `confirmationSent: true`. No response time is promised.
+- **Success copy** mentions an emailed confirmation only when the API
+  reports `acknowledgementSent: true`. No response time is promised.
 - **Analytics:** none exist on the site, so none were added.
 - **Chat:** no provider is configured. The bottom-left corner is reserved
   for a future launcher. While either overlay (the mobile menu or the
