@@ -32,7 +32,7 @@ export function isEnquiryServiceId(value: unknown): value is EnquiryServiceId {
 
 export const enquiryCopy = {
   heading: "Tell us about your project",
-  intro: "What would you like to build or improve, and who will use it?",
+  intro: "A few details are enough to start: what you’d like to build or improve, and who will use it.",
   submit: "Send project enquiry",
   submitting: "Sending…",
   success: "Thanks, we’ve received your enquiry.",

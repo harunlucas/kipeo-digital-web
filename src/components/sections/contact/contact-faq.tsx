@@ -16,7 +16,7 @@ export function ContactFaq() {
         </Reveal>
       </div>
 
-      <div className="mt-8 divide-y divide-neutral-200 border-t border-neutral-200">
+      <div className="mt-8 max-w-3xl divide-y divide-neutral-200 border-y border-neutral-200">
         {contactFaq.map((item, index) => (
           <Reveal key={item.question} delay={Math.min(index * 0.03, 0.24)}>
             <details className="group py-5">
