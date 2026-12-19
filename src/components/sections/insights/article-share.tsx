@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Link2, Mail, Share2 } from "lucide-react";
+import { LinkedInIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import { trackEvent } from "@/lib/analytics";
 
@@ -45,11 +46,13 @@ export function ArticleShare({
     {
       method: "linkedin" as const,
       label: "LinkedIn",
+      icon: LinkedInIcon,
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
     },
     {
       method: "whatsapp" as const,
       label: "WhatsApp",
+      icon: WhatsAppIcon,
       href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
     },
   ];
@@ -84,6 +87,7 @@ export function ArticleShare({
           onClick={() => trackEvent("share_click", { article_id: articleId, method: link.method })}
           className={item}
         >
+          <link.icon className="h-3.5 w-3.5" />
           {link.label}
           <span className="sr-only"> (share, opens in a new tab)</span>
         </a>

@@ -11,9 +11,18 @@ export const siteConfig = {
    *  and in auto-reply footers. Where enquiries are delivered is set
    *  separately (`CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL`). */
   email: "hello@kipeodigital.com",
-  phone: "+254 797 610 755",
-  phoneHref: "tel:+254797610755",
-  whatsappHref: "https://wa.me/254797610755",
+  /**
+   * Official business number (replaced the earlier personal number on
+   * 2026-12-19). The one place it is written: the header, mobile menu,
+   * footer, /contact, /about, legal pages, email templates and JSON-LD all
+   * read these. Keep the three formats in step if it ever changes.
+   */
+  phone: "+254 768 386 988",
+  phoneE164: "+254768386988",
+  phoneHref: "tel:+254768386988",
+  /** wa.me takes the number without "+". The same business number. */
+  whatsappNumber: "254768386988",
+  whatsappHref: "https://wa.me/254768386988",
   whatsappLabel: "Message on WhatsApp",
   location: "Nairobi, Kenya",
   serviceArea: "Working remotely worldwide",

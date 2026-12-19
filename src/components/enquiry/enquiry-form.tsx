@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, RotateCw } from "lucide-react";
+import { ArrowUpRight, Check, CircleAlert, LoaderCircle, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Turnstile, turnstileRequired, type TurnstileHandle } from "@/components/ui/turnstile";
 import { enquiryCopy, enquiryServiceOptions, isEnquiryServiceId, type EnquiryServiceId } from "@/content/enquiry";
@@ -58,9 +58,18 @@ const failureCopy: Record<FormFailureKind | "network", { title: string; body: st
 };
 
 const inputClasses =
-  "mt-1.5 block min-h-11 w-full rounded-lg border bg-field px-3.5 py-2.5 text-base text-fg transition-colors placeholder:text-fg-muted focus-visible:border-focus disabled:cursor-not-allowed disabled:border-line-subtle disabled:bg-surface disabled:text-fg-muted sm:text-sm";
+  "mt-1.5 block min-h-11 w-full rounded-lg border bg-field px-3.5 py-2.5 text-base text-fg transition-colors placeholder:text-fg-muted hover:border-slate-muted/60 focus-visible:border-focus aria-[invalid=true]:bg-error-surface/40 disabled:cursor-not-allowed disabled:border-line-subtle disabled:bg-surface disabled:text-fg-muted sm:text-sm";
 const labelClasses = "flex items-baseline gap-1.5 text-sm font-medium text-paper-foreground";
-const errorClasses = "mt-1.5 text-sm font-medium text-error-fg";
+
+/** A field's error, linked by `aria-describedby`; the icon is decorative. */
+function FieldError({ id, children }: { id: string; children: string }) {
+  return (
+    <p id={id} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-error-fg">
+      <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+      {children}
+    </p>
+  );
+}
 
 function RequiredMark() {
   return (
@@ -277,11 +286,7 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
             aria-describedby={errors.fullName ? id("fullName-error") : undefined}
             className={cn(inputClasses, errors.fullName ? "border-error" : "border-neutral-300")}
           />
-          {errors.fullName && (
-            <p id={id("fullName-error")} className={errorClasses}>
-              {errors.fullName}
-            </p>
-          )}
+          {errors.fullName && <FieldError id={id("fullName-error")}>{errors.fullName}</FieldError>}
         </div>
 
         <div>
@@ -304,11 +309,7 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
             aria-describedby={errors.email ? id("email-error") : undefined}
             className={cn(inputClasses, errors.email ? "border-error" : "border-neutral-300")}
           />
-          {errors.email && (
-            <p id={id("email-error")} className={errorClasses}>
-              {errors.email}
-            </p>
-          )}
+          {errors.email && <FieldError id={id("email-error")}>{errors.email}</FieldError>}
         </div>
       </div>
 
@@ -332,11 +333,7 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
             </option>
           ))}
         </select>
-        {errors.service && (
-          <p id={id("service-error")} className={errorClasses}>
-            {errors.service}
-          </p>
-        )}
+        {errors.service && <FieldError id={id("service-error")}>{errors.service}</FieldError>}
       </div>
 
       <div className="mt-5">
@@ -363,11 +360,7 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
             errors.projectSummary ? "border-error" : "border-neutral-300",
           )}
         />
-        {errors.projectSummary && (
-          <p id={id("projectSummary-error")} className={errorClasses}>
-            {errors.projectSummary}
-          </p>
-        )}
+        {errors.projectSummary && <FieldError id={id("projectSummary-error")}>{errors.projectSummary}</FieldError>}
       </div>
 
       {/* Honeypot — hidden from sighted and assistive-tech users, left open for scripted bots. */}
@@ -434,8 +427,12 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
           variant="primary"
           size="lg"
           aria-disabled={isSubmitting}
-          className={cn("w-full sm:w-auto sm:self-start", isSubmitting && "pointer-events-none opacity-70")}
+          className={cn(
+            "w-full shadow-sm sm:w-auto sm:self-start sm:px-8",
+            isSubmitting && "pointer-events-none opacity-80",
+          )}
         >
+          {isSubmitting && <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden />}
           {isSubmitting ? enquiryCopy.submitting : enquiryCopy.submit}
           {!isSubmitting && <ArrowUpRight className="h-4 w-4" aria-hidden />}
         </Button>

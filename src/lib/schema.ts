@@ -13,7 +13,7 @@ export function organizationSchema() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
+    telephone: siteConfig.phoneE164,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Nairobi",
@@ -30,7 +30,7 @@ export function professionalServiceSchema() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
+    telephone: siteConfig.phoneE164,
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
