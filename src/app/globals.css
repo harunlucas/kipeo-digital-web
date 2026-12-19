@@ -1159,6 +1159,21 @@ select option {
   }
 }
 
+/*
+  /about's heading columns (`.about-sticky`, `about/page.tsx`), on the same
+  terms as `.svc-family-aside` above: only from `lg` on a window tall enough,
+  offset below the 72px header, and confined to its own section's grid, so
+  the next section takes over naturally. The page adds `lg:self-start`; the
+  content column stays in normal flow. Below `lg` the columns stack and
+  nothing sticks.
+*/
+@media (min-width: 1024px) and (min-height: 560px) {
+  .about-sticky {
+    position: sticky;
+    top: calc(72px + 2.5rem);
+  }
+}
+
 /* Subtle background grain used behind dimensional visuals. */
 .bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
