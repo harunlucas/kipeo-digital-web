@@ -20,6 +20,18 @@ remain in `public/images/draft images/`.
 Placement rules (cover vs `imageVariants`, focal points, frames) are in
 `docs/insights/ARTICLE_TEMPLATE.md` §5.
 
+## About page hero (2026-12-19)
+
+Illustrative photograph supplied by the Kipeo team through the image inbox;
+copied unchanged (already lossy WebP, 1448×1086, 4:3) so there is no second
+compression, and shown uncropped. It is not Kipeo's office or a member of
+staff; the alt text (in `src/content/about.ts`) says "Illustrative photo".
+The original remains in `public/images/draft images/`.
+
+| Web asset (`public/images/about/`) | Inbox original | Size | Used as |
+|---|---|---|---|
+| `workstation-dual-monitors.webp` | `Warm office workstation with dual monitors.webp` | 133,368 B | /about hero, right column |
+
 ## Homepage "What we build" showcase (2026-12-18)
 
 Five illustrative service concepts supplied by the Kipeo team (1448×1086,

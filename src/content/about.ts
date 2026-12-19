@@ -1,12 +1,21 @@
+import type { LucideIcon } from "lucide-react";
+import { Braces, ChartLine, DraftingCompass, PenTool } from "lucide-react";
+import type { ServiceGroupId } from "@/content/service-groups";
+
 /**
  * /about content: Kipeo Digital as a company — why it exists, what it is
- * working towards, the principles it works by and how a project runs.
+ * working towards, the expertise it brings, the principles it works by and
+ * what a client can expect.
  *
- * Sources and limits (checked 2026-11-29):
+ * Sources and limits (checked 2026-11-29, revised 2026-12-19):
  * - Mission, vision, the location statement and the "Maintainable
  *   software" line: the site owner's wording, 2026-11-29. Use verbatim.
+ * - Hero heading, intro and location line; the expertise section's heading,
+ *   intro, four disciplines and closing line: the site owner's wording,
+ *   2026-12-19. Use verbatim.
  * - The name's meaning: `siteConfig.originStory` (approved brand messaging).
- * - Services: rendered from `serviceGroups`, not restated here.
+ * - Services: rendered from `serviceGroups`, labelled as on the homepage.
+ * - The process: the homepage's four stages (`homeProcess`), not restated.
  * - Practices referred to below (direct contact with the people building,
  *   accessibility and edge-case testing, milestones, scope changes quoted
  *   before they're built, support as agreed, the free first consultation
@@ -15,21 +24,35 @@
  * - Each idea appears once: values are principles, reasons are what a
  *   client can expect, the process is the sequence of steps.
  * - No founding date, client counts, team size, awards or certifications
- *   are documented, so none are stated. Project credits for individual
- *   team members stay on the /work pages (`case-studies.ts`).
+ *   are documented, so none are stated. The expertise section describes
+ *   the disciplines Kipeo brings together, not departments or named staff.
+ *   Project credits for individual team members stay on the /work pages.
  */
 
 export const aboutHero = {
-  lead: "Software and digital systems,",
-  accent: "built for the way you work.",
+  lead: "Technology with",
+  accent: "purpose.",
   intro:
-    "Kipeo Digital is a software development and digital solutions company in Nairobi. We design and build websites, web applications and business systems, and we keep supporting them after launch.",
+    "Kipeo Digital is a Nairobi-based software and digital engineering company bringing together design, technology and business understanding to solve real-world problems.",
+  location: "Based in Kenya. Working worldwide.",
+  /**
+   * Illustrative photograph supplied by the Kipeo team (1448×1086, 4:3). It
+   * is not Kipeo's office or a member of staff, so the alt text doesn't say
+   * it is. Source recorded in `docs/image-assets.md`.
+   */
+  image: {
+    src: "/images/about/workstation-dual-monitors.webp",
+    width: 1448,
+    height: 1086,
+    alt: "Illustrative photo: a woman working at a desk with two monitors showing code and documents, beside tall windows in a bright, plant-filled office.",
+  },
 };
 
 export const aboutStory = {
   paragraphs: [
     "A lot of important work still runs on spreadsheets, paper forms, email threads and group chats. An inspection is recorded in one place, the follow-up is tracked somewhere else, and whoever needs the full picture has to piece it together by hand.",
-    "Kipeo exists to replace that patchwork with software that fits. Sometimes that means a website that finally explains what a business does. Sometimes it means an internal system that takes a request from submission to approval in one place. Either way, the aim is less chasing, fewer gaps and a clearer picture of the work.",
+    "Kipeo exists to replace that patchwork with software that fits. Sometimes that means a website that finally explains what a business does. Sometimes it means an internal system that takes a request from submission to approval in one place.",
+    "Good software takes more than code. It needs design that makes it easy to use, engineering that holds up in real working conditions, and an understanding of the business it serves. We bring those together with one aim: practical, reliable systems that mean less chasing, fewer gaps and a clearer picture of the work.",
   ],
 };
 
@@ -38,6 +61,48 @@ export const aboutPurpose = {
     "To help businesses and organisations solve real challenges through practical, reliable and thoughtfully developed digital solutions.",
   vision:
     "To build a trusted African technology company whose software and digital solutions create lasting value for organisations locally and internationally.",
+};
+
+export type AboutDiscipline = { title: string; text: string; icon: LucideIcon };
+
+/** The disciplines behind Kipeo's work. Collective expertise, not departments. */
+export const aboutExpertise = {
+  lead: "The expertise",
+  accent: "behind Kipeo.",
+  intro:
+    "We bring together software engineering, design, applied engineering and business understanding to develop digital solutions that work in real-world environments.",
+  disciplines: [
+    {
+      title: "Software & Technology",
+      text: "Application development, system architecture, automation and integrations.",
+      icon: Braces,
+    },
+    {
+      title: "Design & Digital Experience",
+      text: "User experience, interface design and intuitive digital platforms.",
+      icon: PenTool,
+    },
+    {
+      title: "Engineering & Operations",
+      text: "Applied engineering, technical workflows, safety and operational systems.",
+      icon: DraftingCompass,
+    },
+    {
+      title: "Digital Strategy & Growth",
+      text: "Search visibility, analytics and digital solutions aligned with business objectives.",
+      icon: ChartLine,
+    },
+  ] satisfies AboutDiscipline[],
+  closing: { lead: "Different disciplines.", accent: "One integrated approach." },
+};
+
+/** Service names as the approved homepage gives them, in sentence case. */
+export const aboutServiceLabels: Record<ServiceGroupId, string> = {
+  "software-and-business-systems": "Software & business systems",
+  "operational-and-technical-software": "Operational & technical software",
+  "websites-and-commerce": "Websites & e-commerce",
+  "seo-and-digital-growth": "SEO & digital growth",
+  "integration-deployment-and-support": "Integration, deployment & support",
 };
 
 export type AboutPoint = { title: string; text: string };
@@ -54,7 +119,7 @@ export const aboutValues: AboutPoint[] = [
   },
   {
     title: "Quality",
-    text: "We'd rather do fewer things well than many things halfway, and give the details people only notice when they're missing the same care as the ones they see first.",
+    text: "We'd rather do fewer things well than many things halfway, and we give the details people only notice when they're missing the same care as the ones they see first.",
   },
   {
     title: "Collaboration",
@@ -70,11 +135,11 @@ export const aboutValues: AboutPoint[] = [
 export const aboutReasons: AboutPoint[] = [
   {
     title: "Business understanding",
-    text: "We learn who's involved, what slows them down and what a good result would change before suggesting what to build.",
+    text: "We learn who's involved and what slows them down before suggesting what to build, so the solution addresses the real problem.",
   },
   {
     title: "Engineering quality",
-    text: "Interfaces checked for accessibility, and software tested against the awkward cases as well as the expected ones.",
+    text: "Software tested against the awkward cases as well as the expected ones, with interfaces checked for accessibility, so there are fewer surprises after launch.",
   },
   {
     title: "Clear communication",
@@ -88,14 +153,6 @@ export const aboutReasons: AboutPoint[] = [
     title: "Maintainable software",
     text: "We structure projects with future updates, clear documentation and ongoing support in mind.",
   },
-];
-
-/** A four-step summary of the eight stages on /studio. */
-export const aboutProcess: AboutPoint[] = [
-  { title: "Discover and define", text: "Talk through the problem, then agree priorities and a written scope." },
-  { title: "Design and build", text: "Shape the workflow and key screens, then build the software behind them." },
-  { title: "Test", text: "Try it with your own everyday tasks before anything goes live." },
-  { title: "Launch and support", text: "Go live and check the system together, with support continuing as agreed." },
 ];
 
 export const aboutLocation = {
