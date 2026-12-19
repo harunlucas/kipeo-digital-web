@@ -8,7 +8,7 @@ Marketing site for [Kipeo Digital](https://kipeodigital.com), a software and dig
 - Tailwind CSS v4 (design tokens in `src/app/globals.css`)
 - MDX for Insights articles
 - `motion` for animation, `lucide-react` for icons, `zod` for form validation
-- Brevo transactional email for forms; Cloudflare Turnstile (optional) for bot protection
+- Brevo transactional email for forms; Cloudflare Turnstile (required in production) for bot protection
 
 > This Next.js version has breaking changes from older releases. Check the guides in `node_modules/next/dist/docs/` before relying on familiar APIs (see `AGENTS.md`).
 
