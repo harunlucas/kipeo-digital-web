@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/metadata";
 
 const title = "Selected Work | Kipeo Digital";
 const description =
-  "Real projects from the team behind Kipeo Digital: BushLite WiFi hotspot management, the SafetyOS corrective-action workflow and a Python CNC learning system, each with who built what.";
+  "Real projects from the team behind Kipeo Digital: BushLite WiFi hotspot management, the SafetyOS occupational health and safety platform and a Python CNC learning system, each with who built what.";
 
 export const metadata: Metadata = buildMetadata({
   title: { absolute: title },

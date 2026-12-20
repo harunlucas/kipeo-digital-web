@@ -32,12 +32,26 @@ from. Copy lives in `src/content/case-studies.ts`. Checked on 2026-11-20.
 - **Workflow**: the six stages are copied verbatim from
   `client/src/components/corrective-actions/CorrectiveActionWorkflowStepper.tsx`.
   The owners and the closure rules come from `docs/PRODUCT_REQUIREMENTS.md`.
-- **Roles**: Admin, EHS Officer, Supervisor and Worker appear as demo accounts
-  on the app's public sign-in screen.
+- **Roles**: Worker, Supervisor, EHS Officer, Manager and Admin, each with
+  permission checks, from `client/src/lib/roles.ts` (checked 2026-12-20).
+- **Capabilities** (checked against the source 2026-12-20): hazard reports
+  (`server/src/modules/hazards`), inspections from templates with a Submitted
+  → Reviewed step (`inspections`, `inspectionTemplates`), findings,
+  corrective actions with verification, risk assessments with Draft → Under
+  Review → Approved (`riskAssessments`), and three reports (open items by
+  workplace, overdue corrective actions, risk-assessment summary,
+  `client/src/pages/ReportsPage.tsx`). There is no incidents module
+  ("Incident" is only a corrective-action source and a risk-assessment type),
+  so the site does not claim incident management. The dashboard page has no
+  role-specific logic, so the site claims role-based permissions, not
+  per-role dashboards.
+- **Status**: "Nearing completion", per the site owner (2026-12-20). Not
+  presented as a commercial deployment.
 - **Stack**: React and TypeScript (client), Express with Prisma and PostgreSQL
   (server), from the project's package.json files.
-- **Screens**: the sign-in and registration screens are the only ones
-  captured. The sign-in screen is not reused on /work because it shows the
+- **Screens**: the Work pair uses two illustrative dashboard previews with
+  demonstration data (see `docs/image-assets.md`), captioned "Illustrative
+  previews". The captured sign-in screen is not used because it shows the
   shared demo password.
 
 ## CNC learning system

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import type { ImagePair } from "@/content/case-studies";
+import { pairLabelFor, type ImagePair } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
 import { useEnterOnce } from "@/lib/use-enter-once";
 
@@ -91,7 +91,11 @@ export function ProjectImagePair({ pair, priority = false }: { pair: ImagePair; 
   return (
     <figure
       ref={figureRef}
-      className={cn("work-pair", `work-pair--${pin.side}`, rocking && "is-rocking", breathing && "is-breathing")}
+      className={cn(
+        "work-pair",
+        `work-pair--${pin.side}`,
+        pair.mainOnlyOnPhones && "work-pair--main-only-phone",
+        rocking && "is-rocking", breathing && "is-breathing")}
       style={style}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -133,7 +137,7 @@ export function ProjectImagePair({ pair, priority = false }: { pair: ImagePair; 
 
       <figcaption className="mt-4 max-w-[60ch] text-sm leading-relaxed text-slate">
         <span className="mr-2 inline-flex items-center rounded-full border border-neutral-300 px-2 py-px text-xs font-medium text-slate-muted">
-          Interface concepts
+          {pairLabelFor(pair)}
         </span>
         {pair.caption}
       </figcaption>

@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { statusLabelFor } from "@/content/case-studies";
+import { pairLabelFor, statusLabelFor } from "@/content/case-studies";
+import { cn } from "@/lib/cn";
 import { featuredWork } from "@/content/home-work";
 import { AnimatedLink } from "./animated-link";
 
@@ -12,27 +13,38 @@ import { AnimatedLink } from "./animated-link";
  * edge and covers only its bottom ~15%, clear of the interface content.
  * Read by `.work-pair` (globals.css), the Work page's image-pair geometry;
  * desktop values apply from `lg`, the `-sm` ones below it.
+ *
+ * The widths are for a 3:2 companion. A companion of another shape is
+ * widened or narrowed to the same height, so every composition reserves the
+ * same space and the project names stay level across the row.
  */
-const PIN_STYLE = {
-  "--pin-inset": "-3%",
-  "--pin-width": "40%",
-  "--pin-overlap": 0.4,
-  "--pin-inset-sm": "-2%",
-  "--pin-width-sm": "42%",
-  "--pin-overlap-sm": 0.4,
-  "--pin-ratio": 1024 / 1536,
-} as React.CSSProperties;
+const PIN_BASE_RATIO = 1024 / 1536;
+
+function pinStyleFor(pinned: { width: number; height: number }): React.CSSProperties {
+  const ratio = pinned.height / pinned.width;
+  const scale = PIN_BASE_RATIO / ratio;
+  return {
+    "--pin-inset": "-3%",
+    "--pin-width": `${(40 * scale).toFixed(2)}%`,
+    "--pin-overlap": 0.4,
+    "--pin-inset-sm": "-2%",
+    "--pin-width-sm": `${(42 * scale).toFixed(2)}%`,
+    "--pin-overlap-sm": 0.4,
+    "--pin-ratio": ratio,
+  } as React.CSSProperties;
+}
 
 /* Matches `.sw-entry`: three columns from lg, a two-column row on tablet,
    full width on mobile. The masters are lossless; `next/image` serves a
    resized variant at the Work page's quality. */
 const MAIN_SIZES = "(min-width: 1280px) 376px, (min-width: 1024px) 29vw, (min-width: 768px) 52vw, calc(100vw - 48px)";
-const PINNED_SIZES = "(min-width: 1280px) 152px, (min-width: 1024px) 12vw, (min-width: 768px) 22vw, 44vw";
+/* Sized for the widest companion (a 16:9 one, about 47% of the main image). */
+const PINNED_SIZES = "(min-width: 1280px) 180px, (min-width: 1024px) 14vw, (min-width: 768px) 26vw, 50vw";
 
 /**
  * "Selected work": up to three featured projects (`src/content/home-work.ts`),
  * each drawn from its Work page entry: category, image pair, linked name,
- * one-line teaser, and status with the interface-concepts label.
+ * one-line teaser, and status with the image label (`pairLabelFor`).
  *
  * The project name is the link; its `::after` stretches over the whole entry
  * so the images are clickable too, while the accessible name stays the
@@ -64,7 +76,13 @@ export function SelectedWork() {
                 <article aria-labelledby={headingId} className="sw-entry group relative border-t border-neutral-300 pt-5">
                   <p className="sw-entry-category text-sm text-slate">{study.category}</p>
 
-                  <figure className="sw-entry-media work-pair work-pair--right" style={PIN_STYLE}>
+                  <figure
+                    className={cn(
+                      "sw-entry-media work-pair work-pair--right",
+                      listing.pair.mainOnlyOnPhones && "work-pair--main-only-phone",
+                    )}
+                    style={pinStyleFor(listing.pair.pinned)}
+                  >
                     <div className="work-pair-stage">
                       <Image
                         src={listing.pair.main.src}
@@ -114,7 +132,7 @@ export function SelectedWork() {
                       <span aria-hidden className="text-neutral-300">
                         ·
                       </span>
-                      <span>Interface concepts</span>
+                      <span>{pairLabelFor(listing.pair)}</span>
                     </p>
                   </div>
                 </article>

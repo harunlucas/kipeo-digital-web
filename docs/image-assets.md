@@ -20,6 +20,28 @@ remain in `public/images/draft images/`.
 Placement rules (cover vs `imageVariants`, focal points, frames) are in
 `docs/insights/ARTICLE_TEMPLATE.md` §5.
 
+## SafetyOS dashboard previews (2026-12-20)
+
+Illustrative product previews supplied by the Kipeo team through the image
+inbox. They show demonstration data (each is labelled "Demonstration data"
+on screen) and are captioned "Illustrative previews" on the site; they are
+not captures of a live deployment. Some menu items in them (for example
+Incidents, Outstanding Work, Restricted Access) are not in the SafetyOS
+source, so the site copy does not claim those features.
+
+| Web asset (`public/images/projects/hse-management-system/`) | Inbox original | Treatment | Used on |
+|---|---|---|---|
+| `safetyos-admin-dashboard.webp` (1448×965, 3:2) | `SafetyOS dashboard on an industrial monitor.webp` (1448×1086) | Cropped y 64–1029 to 3:2 (whole monitor and stand kept) so it matches the other Work pairs' `--main-ratio`; saved as lossless WebP (446,734 B) to avoid a second lossy pass | Main image of the SafetyOS pair (homepage Selected Work, /work, /work/hse-management-system); /services "Safety operations" sample; `image` of the case study |
+| `safetyos-user-dashboard.webp` (1672×941) | `SafetyOS user safety dashboard.webp` | Copied unchanged (67,140 B) | Companion of the SafetyOS pair; hidden below 640px (`mainOnlyOnPhones`) |
+
+`next/image` serves resized variants of both. Originals remain in
+`public/images/draft images/`. Retired from the site and moved to
+`draft images/unused-from-site/` at their original paths:
+`projects/hse-management-system/safetyos-corrective-action-review.webp`,
+`projects/hse-management-system/safetyos-field-inspection.webp`,
+`projects/hse-management-system/hse-login.webp` and
+`services/safetyos-pallet-walkway-corrective-action.webp`.
+
 ## About page hero (2026-12-19)
 
 Illustrative photograph supplied by the Kipeo team through the image inbox;
