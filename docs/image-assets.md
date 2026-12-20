@@ -115,6 +115,24 @@ fictional language school, not Kipeo staff, clients or premises.
 | `language-school-enquiry-handover.webp` | 1600×900 | 114,448 B | Article image, "Give each enquiry an owner" |
 | `crm-transfer-waiting.webp` | 1600×900 | 99,852 B | Article image, "What happens when the CRM is unavailable?" |
 
+## AI vs rule-based automation (draft, 2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 06 brief. Each was checked against the brief's image map, the suggested
+alt text was revised against the finished picture, and the files were copied
+unchanged (no second compression) to `public/images/insights/`; the
+originals stay in the inbox. The cover is a cut-paper illustration (no
+lettering); the others are illustrative photographs of a fictional catering
+business, not Kipeo staff, clients or premises.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `ai-vs-rule-based-automation.webp` | 1680×1200 (7:5) | 63,218 B | Cover of `ai-vs-rule-based-automation` (cards, article header); `focalPoint` 50% 50% keeps arrow and question mark in the 3:2 and wide crops |
+| `catering-enquiry-waiting.webp` | 1600×900 | 138,988 B | Article image, "Where does the work really slow down?" |
+| `catering-quote-options.webp` | 1600×900 | 247,254 B | Article image, "When a simple rule is enough" |
+| `catering-summary-check.webp` | 1600×900 | 144,352 B | Article image, "Where AI can earn its place" |
+| `catering-venue-check.webp` | 1600×900 | 157,642 B | Article image, "Which decisions should stay with a person?" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
