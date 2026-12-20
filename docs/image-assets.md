@@ -188,6 +188,31 @@ branding. They are not evidence of client work.
 | `local-service-building-access.webp` | 1600×900 | 145,806 B | Article image, "Does every neighbourhood need its own page?" |
 | `local-enquiry-booking-calendar.webp` | 1600×900 | 136,476 B | Article image, "Measure enquiries and bookings separately" |
 
+## E-commerce conversion rate (draft, 2026-12-20)
+
+Supplied by the Kipeo team through the image inbox for the Blog 10 brief.
+The cover and two article images arrived as WebP, named as in the brief,
+and were moved unchanged (no second compression) to
+`public/images/insights/`. The counter-collection image arrived as a JPG
+(`Nairobi Shoebox Pickup with Travel Bag-1.jpg`, 1672×941) and was
+converted once to WebP at quality 85 under the brief's file name; the JPG
+stays in the inbox as the source. The fifth image in the brief,
+`mobile-shoe-checkout.webp` ("Test checkout on an ordinary phone"), has not
+been supplied; its placement is still an MDX comment. Two suggested alt
+texts were revised to match the pictures (the fit image shows one loafer
+upright and one on its side; the collection image includes the travel bag
+from the article's story). The cover is a still life with no lettering. The
+others are generated illustrations of a fictional Nairobi footwear shop,
+not Kipeo staff, clients, premises or products, and are not evidence of
+client work.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `ecommerce-phone-shoebox.webp` | 1680×1200 (7:5) | 83,884 B | Cover of `ecommerce-conversion-rate` (cards, article header); `focalPoint` 50% 50%; the box sits within x 300–1380, y 210–950, so it stays whole in the 3:2 card crop and the wide social crop |
+| `footwear-stock-selection.webp` | 1600×900 | 157,454 B | Article image, "Help customers find the right product" |
+| `loafer-fit-and-finish.webp` | 1600×900 | 116,574 B | Article image, "Show the details people inspect in person" |
+| `shoe-shop-order-collection.webp` | 1672×941 | 143,254 B | Article image, "Show the full cost and the earliest realistic delivery date" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
