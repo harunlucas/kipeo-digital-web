@@ -14,7 +14,7 @@ remain in `public/images/draft images/`.
 
 | Web asset (`public/images/insights/`) | Inbox original | Size | Used as |
 |---|---|---|---|
-| `business-workflow-mapping.webp` | `Mapping a business workflow by hand.webp` | 74,282 B | Cover of `how-to-plan-a-business-system` |
+| `business-workflow-mapping.webp` | `Mapping a business workflow by hand.webp` | 74,282 B | Cover of `how-to-plan-a-business-system` until 2026-12-20; now only in the `component-reference` fixture |
 
 Placement rules (cover vs `imageVariants`, focal points, frames) are in
 `docs/insights/ARTICLE_TEMPLATE.md` §5.
@@ -38,6 +38,26 @@ clients or premises. Originals remain in `public/images/draft images/`.
 The previous cover, `custom-vs-off-the-shelf-blocks.webp`, was removed from
 `public/images/insights/`; its original (`Off-the-Shelf vs Custom-Built.webp`)
 is still in the inbox.
+
+## How to plan a business system revision (2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as JPEGs (the brief named
+them by their WebP file names). Each was checked against the brief's image
+map, then encoded as lossy WebP (sharp, quality 85, effort 6). They are
+illustrative photographs of a fictional workshop, not Kipeo staff, clients or
+premises. Originals remain in `public/images/draft images/`.
+
+| Web asset (`public/images/insights/`) | Inbox original | Pixels | Size | Used as |
+|---|---|---|---|---|
+| `workshop-system-planning.webp` | `Bearing workshop planning sketch-2 (1).jpg` | 1484×1060 | 184,098 B | Cover of `how-to-plan-a-business-system` (cards, article header) |
+| `workshop-partial-delivery.webp` | `Inspecting a Bearing Delivery-1.jpg` | 1672×941 | 124,596 B | Article image, "Follow one order from start to finish" |
+| `workshop-bearing-issue.webp` | `Two steel bearings at the issue counter-1.jpg` | 1672×941 | 124,272 B | Article image, "Agree on what the numbers mean" |
+| `workshop-receipt-review.webp` | `Counting Bearings at the Workshop Counter-2.jpg` | 1672×941 | 141,064 B | Article image, "Decide who can change a record" |
+| `workshop-system-trial.webp` | `Maintenance planning at a Nairobi workshop (1).jpg` | 1672×941 | 122,230 B | Article image, "Write tests your team can run" |
+
+The previous cover, `business-workflow-mapping.webp`, stays in
+`public/images/insights/` because the draft fixture
+`component-reference.mdx` still uses it.
 
 ## SafetyOS dashboard previews (2026-12-20)
 
