@@ -133,6 +133,25 @@ business, not Kipeo staff, clients or premises.
 | `catering-summary-check.webp` | 1600×900 | 144,352 B | Article image, "Where AI can earn its place" |
 | `catering-venue-check.webp` | 1600×900 | 157,642 B | Article image, "Which decisions should stay with a person?" |
 
+## Digital inspection and maintenance records (2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 07 brief. Each was checked against the brief's image map, the suggested
+alt text was revised against the finished picture (the barcode image shows
+no technician, only the two sample labels), and the files were copied
+unchanged (no second compression) to `public/images/insights/`; the
+originals stay in the inbox. The cover is a paper-and-device still life (no
+lettering); the others are illustrative photographs of a fictional
+distribution centre, not Kipeo staff, clients or premises.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `paper-to-digital-inspections.webp` | 1680×1200 (7:5) | 93,532 B | Cover of `digital-inspection-maintenance-records` (cards, article header); `focalPoint` 50% 50% keeps checklist, tick and tablet in the 3:2 and wide crops |
+| `dispatch-paper-records.webp` | 1600×900 | 124,112 B | Article image, "Find the gap in your current records" |
+| `printer-asset-identification.webp` | 1600×900 | 123,528 B | Article image, "Give each asset a permanent identity" |
+| `faint-barcode-sample.webp` | 1600×900 | 132,974 B | Article image, "Link the finding to a work order" |
+| `dispatch-repair-verification.webp` | 1600×900 | 174,804 B | Article image, "Decide what counts as a completed repair" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image

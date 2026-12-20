@@ -1,0 +1,280 @@
+export const meta = {
+  id: "INS-2026-007",
+  title: "How to replace paper inspection and maintenance records",
+  seoTitle: "Digital inspection and maintenance records",
+  description: "Move from paper checklists to digital maintenance records. Compare spreadsheets and CMMS tools, transfer open jobs and test your first shift handover.",
+  excerpt: "The technician marked the repair complete. The next shift reported the same fault. Here’s how to find out what happened in between.",
+  intro: "Follow a faulty label printer from the first inspection to the moment the next shift can confirm it works.",
+  image: {
+    src: "/images/insights/paper-to-digital-inspections.webp",
+    width: 1680,
+    height: 1200,
+    alt: "A clipped paper checklist curls over onto a tablet, with one teal tick spanning the two surfaces.",
+    focalPoint: "50% 50%",
+  },
+  category: "operational-engineering-software",
+  primaryService: "operational-and-technical-software",
+  secondaryServices: ["software-and-business-systems"],
+  tags: [
+    "digital inspection checklists",
+    "maintenance records",
+    "CMMS",
+    "asset register",
+    "work orders",
+  ],
+  publishedAt: "2026-12-20",
+  status: "published",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "Can your next shift find the last repair?",
+    body: "Bring a blank inspection sheet and a sample job card. Kipeo Digital can help you trace the handover and decide what your first digital trial should cover.",
+  },
+};
+
+To replace paper inspection and maintenance records, start with one piece of equipment and follow a fault from the first report to the person who checks the repair. Give the equipment a permanent reference. Link the inspection, the work order and the result of the check. Then try the new process across a shift change before moving the rest of your records.
+
+Here’s a useful test. Take last month’s repair list, choose a job marked **complete** and ask the person who uses the equipment what happened next.
+
+Did the problem go away?
+
+At a fictional distribution centre, the answer depends on whom you ask.
+
+On Monday, a packing assistant notices a pale strip running through the barcodes on parcel labels. She writes “printer faint” on the morning checklist. A technician visits before lunch and ticks off the job.
+
+On Tuesday, the courier rejects another batch of labels. The afternoon supervisor takes a photo and sends it to the staff WhatsApp group. By Friday, three people have reported the same problem and nobody can say which printer the technician worked on.
+
+The warehouse has a signed checklist, a completed job sheet and a photograph. What it needs is a way to put those three records together.
+
+## Find the gap in your current records
+
+Bring one recent checklist, the maintenance log and the evidence that someone fixed the problem to the same desk. Ask a colleague from another shift to trace the job using only those records.
+
+In the warehouse, the first obstacle is a name. The packing team calls the machine “the printer by the window”. The technician wrote “Dispatch 2”. The photo shows a pale barcode on a parcel, with no printer in sight.
+
+<ArticleImage
+  src="/images/insights/dispatch-paper-records.webp"
+  width={1600}
+  height={900}
+  alt="A dispatch supervisor compares a handwritten checklist with a printed job card beside a label printer."
+/>
+
+Before opening a software catalogue, find out which questions the team can answer today.
+
+| Question | Where the answer might be | What to change if it’s missing |
+|---|---|---|
+| Which machine had the fault? | Equipment register | Give each machine a permanent ID. |
+| What did the operator observe? | Shift checklist | Record the symptom in the operator’s own words. |
+| Who took responsibility? | Job sheet or message thread | Assign one person to the next action. |
+| What work took place? | Technician’s notes | Link the notes to the original report. |
+| Did it solve the problem? | Follow-up check | Record the result and who checked it. |
+
+Time how long your colleague takes. Note every point where they have to ask someone for help. You now have a practical way to judge the new system. Give another colleague the same task during the trial and see where they still get stuck.
+
+Sometimes the first improvement is cheap. Adding the equipment ID to the existing job sheet could solve the biggest problem while you decide what to do with the rest.
+
+## Give each asset a permanent identity
+
+An asset register is a list of the equipment your organisation looks after. For the first trial, keep it small. The warehouse starts with the two label printers that staff regularly confuse.
+
+| Equipment ID | Current location | Description | Example serial number |
+|---|---|---|---|
+| LP-014 | Packing desk 2 | Thermal label printer | X731 |
+| LP-015 | Returns desk | Thermal label printer | X846 |
+
+The reference stays with the machine when it moves. The location can change.
+
+That matters on Wednesday when the team swaps the printers to keep parcels moving. If the log only refers to packing desk 2, next month’s maintenance report could show two repairs against the same desk even though two different machines were involved.
+
+<ArticleImage
+  src="/images/insights/printer-asset-identification.webp"
+  width={1600}
+  height={900}
+  alt="A worker holds a phone up to the asset tag on the nearer of two identical label printers."
+/>
+
+Put the reference somewhere staff can read it during a normal inspection. A QR code can open the correct record on a phone. Print a short, readable ID beside it so a colleague with a damaged camera or a worn label can still find the machine.
+
+Try the label at the actual workstation. Can someone scan it under the usual lighting? Does the page show enough detail to confirm they have the right printer? Can a new employee find the record without knowing the nickname everyone else uses?
+
+Keep the location at the time of each inspection in the history. A future move should update the register without rewriting where the fault occurred on Monday.
+
+## Turn a paper checklist into a useful digital form
+
+Take a pen to the existing checklist before asking anyone to reproduce it on a screen. Circle every answer that changes what someone does next. For the remaining fields, ask who uses the information and whether an existing record already supplies it.
+
+The warehouse form asks staff to type the site, department, printer model and serial number every morning. The register already holds all four. Once the operator selects LP-014, the form can show those details for confirmation.
+
+That leaves space for a much better question.
+
+> Did the test label scan at the dispatch desk?
+
+The warehouse offers three answers. **Yes** records the result. **No** asks what happened and opens a finding. **Unable to test** asks why the check couldn’t take place and puts it on the supervisor’s follow-up list.
+
+A missing scanner is a good reason to choose the third option. If the only choices are pass and fail, staff may end up reporting a broken printer when the printer hasn’t been tested.
+
+For a failed check, the operator could write “Three labels printed. The scanner read the first one only. A pale strip crosses the other two barcodes.”
+
+That short note tells the technician how to reproduce the symptom. It also gives the next shift something specific to check.
+
+### When does a photograph help?
+
+A close-up can show where the pale strip crosses the barcode. A picture of the whole desk adds little. The warehouse can use a sample label with fictional details, keeping customer names and addresses out of the maintenance record.
+
+Decide which findings need a photograph and which need a reading, a short note or a test result. Requiring a photograph on every routine check can fill a record with pictures nobody uses.
+
+For an example of how an established system organises checklist entries within a work order, see [Microsoft’s guide to maintenance checklists](https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/work-orders/maintenance-checklists).
+
+## Link the finding to a work order
+
+An inspection records what someone checked. A finding describes the problem they observed. A work order gives someone a job to do about it.
+
+Those records often have different owners. The packing assistant can report a barcode problem without having to decide whether the printer, label roll or scanner caused it.
+
+The maintenance planner reviews the report. If a technician is already investigating the same issue, the planner can link the new evidence to the open job. If the symptoms point to a separate problem, the planner can create a second job.
+
+<ArticleImage
+  src="/images/insights/faint-barcode-sample.webp"
+  width={1600}
+  height={900}
+  alt="Two sample barcode labels on a cutting mat: a faint stripe runs through the bars of one, while the other prints cleanly."
+/>
+
+Here’s how Monday could have gone if the two teams had shared a record. The references and times are illustrative.
+
+| Time | Record | Entry |
+|---|---|---|
+| Monday, 8.10 am | Inspection I-42 | LP-014 produced two unreadable labels out of three. |
+| Monday, 8.15 am | Finding F-18 | Packing supervisor requested a maintenance review. |
+| Monday, 8.40 am | Work order W-63 | Technician assigned to investigate the print quality. |
+| Monday, 11.20 am | Work order W-63 | Technician recorded the work and submitted a sample print. |
+| Monday, 1.05 pm | Check V-09 | Dispatch scanner rejected another sample. Job returned to the technician. |
+| Tuesday, 9.15 am | Check V-12 | Follow-up samples passed the agreed check. Supervisor accepted the result. |
+
+That first failed check belongs in the history. It explains why the technician came back and why the job took longer than the first visit suggests.
+
+Microsoft’s [overview of maintenance requests](https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/manage-maintenance-requests/maintenance-request-overview) describes how a request can flag a need for maintenance before a planner creates a work order. That distinction is useful when several people report the same issue.
+
+## Decide what counts as a completed repair
+
+Ask the person who reported the problem what would convince them it had been fixed. Ask the technician the same question. The two answers may expose a gap in the way jobs are signed off.
+
+For the technician, a clear sample print at the workbench might look promising. For dispatch, the important result is whether the scanner reads the finished label where parcels leave the building.
+
+The warehouse agrees on a check for this particular fault. The supervisor will use the normal dispatch scanner to read a short run of sample labels from LP-014. They’ll record how many were tested, how many were read and what happened if any were rejected.
+
+<ArticleImage
+  src="/images/insights/dispatch-repair-verification.webp"
+  width={1600}
+  height={900}
+  alt="A supervisor scans the barcode label on a sample parcel at the dispatch desk."
+/>
+
+The number of samples and the person authorised to accept a result depend on the job. For equipment with formal inspection or return-to-service requirements, use the applicable procedure and authorised personnel. A status in a maintenance app can record that decision. It cannot make the decision for them.
+
+### What if one finding needs two actions?
+
+Suppose the technician resolves the printing issue, but the supervisor still needs to identify parcels labelled during the affected period. Those are two pieces of work.
+
+The technician can finish the repair while dispatch keeps the parcel review open. The supervisor should be able to see the difference without reading a dozen comments.
+
+You can see a related approach in [Kipeo Digital’s SafetyOS project](/work/hse-management-system). A corrective action goes through verification, and the finding remains open until all its actions have been verified. The project is nearing completion. The dashboard previews use demonstration data.
+
+The warehouse example is fictional. It illustrates why a team might choose a similar rule for work that spans several departments.
+
+## Choose between a spreadsheet, a CMMS and a custom system
+
+A **computerised maintenance management system**, often called a CMMS, helps a team organise equipment records, maintenance work and schedules. Some products also manage parts and inventory. [IBM’s introduction to CMMS software](https://www.ibm.com/think/topics/what-is-a-cmms) explains those functions in more detail.
+
+A CMMS is one option. How much software you need depends on the work your team struggles to coordinate.
+
+| Option | Where it can work well | Ask the team to demonstrate |
+|---|---|---|
+| Shared spreadsheet and form | A small equipment list, one coordinator and simple follow-up | Find every open job on one machine and show the latest check. |
+| Maintenance software | Recurring inspections, several technicians, spare parts and work schedules | Reassign a job, record parts used and return a failed check. |
+| Custom tool or connection | An existing system handles repairs, but a separate dispatch or operations process also needs to act | Keep the repair and parcel review linked without asking staff to type the same details twice. |
+
+Ask each supplier to demonstrate the same fault on the same two printers. Halfway through, move LP-014 to the returns desk. Then ask for its complete history. You’ll learn more from that exercise than from a long list of product features.
+
+Include the people who do the work when comparing prices. Does every operator need a paid licence to submit a finding? Can an outside contractor update a job without seeing unrelated records? What will it cost to take your history and attachments with you if you change suppliers?
+
+Our [guide to comparing custom and off-the-shelf software](/insights/custom-software-vs-off-the-shelf) includes a three-year cost example you can adapt to the quotes.
+
+## Move existing records without losing open jobs
+
+Start with the work people will need tomorrow morning. If a technician is waiting for a part, the new system should show which part, who ordered it and who will follow up.
+
+Make a list of open jobs from the spreadsheet, job cards and message threads. Ask the shift supervisors to review it together. They may recognise two descriptions of the same fault that a simple search would miss.
+
+Here’s a worked example of how to check the totals.
+
+A team finds 32 open entries in a spreadsheet and 11 paper job cards. Seven cards refer to jobs already listed in the spreadsheet. The remaining four represent separate jobs.
+
+That gives the team **36 distinct open jobs**. The seven matching cards may still contain useful notes. Attach them to the correct records or keep a reference to where the originals are stored.
+
+Now check the 36 jobs by owner and status. The total can look right even if one job is missing and another appears twice. Pick several records and trace them in both directions, from the old paperwork to the new entry and back again.
+
+Before the switch, agree on a time when staff will start entering new work in the new system. Give someone responsibility for any updates that arrive during the move. Keep the original records accessible under your organisation’s retention arrangements.
+
+For a short document you can adapt before meeting a developer, see [how to plan a business system](/insights/how-to-plan-a-business-system).
+
+## Test the system across a shift change
+
+A quiet office demonstration won’t tell you how the form behaves at a busy dispatch desk. Choose a small area, involve both shifts and ask the team to run through these six situations using sample records.
+
+1. **A new fault.** The morning operator records a failed check. The afternoon supervisor finds the open finding using the machine ID alone.
+2. **A second report.** A colleague reports the same symptom. The planner keeps both observations and links them to one investigation.
+3. **A moved machine.** Someone updates the printer’s location. The earlier inspection still shows the desk where it occurred.
+4. **A dropped connection.** The operator loses connectivity while saving. The screen makes clear whether the entry is saved, waiting to sync or still unsent. After recovery, the team finds one record.
+5. **A rejected repair.** The technician submits the job for review. The supervisor sends it back with a reason. The technician can find that reason on the next shift.
+6. **An absent supervisor.** The usual reviewer is away. An authorised colleague can find the waiting checks and see what they need to verify.
+
+Ask the afternoon supervisor to run the final review without help from the person who set up the software. If they need a message from the morning team to know what’s outstanding, find out what that message contains. It may be the missing field on your handover screen.
+
+## How to tell whether the change helped
+
+Start with the original problem. Can someone now tell which printer failed, what work took place and whether dispatch accepted the result?
+
+Then compare a few measures from similar periods. The following figures are fictional.
+
+| Measure | Before the trial | During the trial |
+|---|---:|---:|
+| Completed repairs reviewed | 40 | 50 |
+| Repairs with a recorded follow-up result | 24 | 45 |
+| Repairs with a recorded result as a share of those reviewed | 60% | 90% |
+| Repairs without a recorded result | 16 | 5 |
+
+The team has better evidence for the work it reviewed. To find out whether the repairs themselves improved, check how often the same fault returned on the same asset over a consistent follow-up period.
+
+Give each repair the full period before counting it. If you’re looking for faults that return within 30 days, a repair completed yesterday hasn’t had the same chance to fail as one completed last month.
+
+At the next handover, pick a machine at random. Ask the incoming supervisor to show you its last reported fault, the latest check and any remaining action. If they can do that before the outgoing team leaves, you’ve solved a practical problem worth expanding the trial for.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Can we start with Excel or Google Sheets?">
+    Yes. Give each asset and job its own reference. Keep one row per job and link repeat observations to the right record. Test how easily a second person can find jobs awaiting review before expanding the sheet.
+  </FAQItem>
+  <FAQItem question="Do we need QR codes on every machine?">
+    No. A readable ID and a search box can be enough. Try QR codes first where several similar machines sit close together or staff regularly select the wrong record.
+  </FAQItem>
+  <FAQItem question="Can a digital inspection form work without internet access?">
+    Some tools support offline entry. Ask for a demonstration on the phones your staff use. Check whether photos are saved, how staff recognise pending entries and what happens when two people update the same job offline.
+  </FAQItem>
+  <FAQItem question="Should we scan every old inspection sheet?">
+    First decide which records staff need for current work, historical checks and applicable retention obligations. Try retrieving an older job from a small indexed sample before committing time to a large scanning project.
+  </FAQItem>
+  <FAQItem question="What should a maintenance contractor be able to see?">
+    Start with the assigned job, the relevant equipment history and the instructions needed for the work. Test what the contractor can view or change and who removes access when the assignment ends.
+  </FAQItem>
+  <FAQItem question="How long should the trial run?">
+    Include at least one complete cycle of the work you want to test. If a monthly inspection matters, a week of daily checks won’t cover it. Use sample cases for less frequent events such as a rejected repair or a change of supervisor.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [Microsoft Learn, Maintenance checklists](https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/work-orders/maintenance-checklists)
+2. [Microsoft Learn, Maintenance requests](https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/manage-maintenance-requests/maintenance-request-overview)
+3. [IBM, What is a CMMS?](https://www.ibm.com/think/topics/what-is-a-cmms)
+</References>
