@@ -118,7 +118,7 @@ missing or a rule is broken. Length advice (long titles, descriptions outside
 | `seo-digital-growth` | SEO & Digital Growth | Search visibility, measurement, performance, conversion |
 | `integrations-infrastructure` | Integrations & Infrastructure | APIs, payments, email delivery, hosting, deployment, support |
 | `ai-emerging-technology` | AI & Emerging Technology | Practical, grounded AI and new technology |
-| `studio-insights` | Studio Insights | How Kipeo plans, designs, tests and hands over work |
+| `studio-insights` | Studio Insights | First-hand Kipeo project stories, team life, lessons and milestones |
 
 Categories are editorial (what the article is about). Services are commercial
 (what Kipeo offers). They are chosen separately. A category's filter only

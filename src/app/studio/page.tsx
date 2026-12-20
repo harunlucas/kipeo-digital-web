@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight, Cpu, Database, Globe2, Server, Share2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -152,6 +153,16 @@ export default function StudioPage() {
         </div>
         <Reveal delay={0.1}>
           <StageList stages={studioJourneyStages} />
+          <p className="mt-6 text-base leading-relaxed text-slate">
+            Preparing for our first conversation?{" "}
+            <Link
+              href="/insights/how-to-plan-a-business-system#a-one-page-project-brief-you-can-copy"
+              className="text-teal-strong underline underline-offset-4"
+            >
+              Use our one-page project brief
+            </Link>
+            .
+          </p>
         </Reveal>
       </Section>
 

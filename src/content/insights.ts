@@ -78,7 +78,7 @@ export const insightCategories: Record<InsightCategoryId, InsightCategory> = {
   "studio-insights": {
     id: "studio-insights",
     label: "Studio Insights",
-    description: "How we plan, design, test and hand over projects.",
+    description: "Behind the scenes at Kipeo Digital. Meet the people behind our projects, see how we make decisions and follow life at the studio.",
   },
 };
 

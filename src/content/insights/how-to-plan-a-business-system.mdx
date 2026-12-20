@@ -2,16 +2,16 @@ export const meta = {
   id: "INS-2026-002",
   title: "How to plan a business system before development starts",
   seoTitle: "How to plan a business system",
-  description: "Learn how to plan a business system with a workshop example, a one-page project brief you can copy and five tests to run before launch.",
-  excerpt: "A workshop ordered ten bearings and received six. A single tick on a spreadsheet made the planner think all ten were there.",
-  intro: "Bring one order, the delivery notes and the people who use them to your first planning meeting.",
+  description: "Plan a business system with a client onboarding example, a one-page software brief and five practical tests for payments and project approvals.",
+  excerpt: "A new client pays a deposit and gets another request for payment. Follow the handover from sales to finance and see what went wrong.",
+  intro: "Use one client handover to write a project brief your colleagues can check and a developer can price.",
   image: {
-    src: "/images/insights/workshop-system-planning.webp",
+    src: "/images/insights/business-workflow-mapping.webp",
     width: 1484,
     height: 1060,
-    alt: "At a workshop bench, a planner and a storekeeper sketch a three-step delivery flow in pencil on paper, beside small bearing boxes and a loose ball bearing.",
+    alt: "A workflow mapped on dotted paper: a document tile leads to a teal approval check that branches to a database and a report, above pencil wireframes of a dashboard and a form.",
   },
-  category: "studio-insights",
+  category: "business-systems-automation",
   primaryService: "software-and-business-systems",
   publishedAt: "2026-08-25",
   visual: "plan-business-system",
@@ -25,224 +25,231 @@ export const meta = {
     "system planning checklist",
   ],
   updatedAt: "2026-12-20",
-  cta: {
-    heading: "Planning a business system?",
-    body: "Bring a blank form and one example of a handover that went wrong. Kipeo Digital can help you turn them into a brief for your first release.",
-  },
+  cta: {"heading": "Planning a business system?", "body": "Tell us where a client handover tends to go wrong. We can help you map the steps and agree what to build first."},
 };
 
-To plan a business system, follow one job from the first request to the last decision. Ask the people involved to show you where they record information and what they do when something goes wrong. Then write a short brief that a developer can use to demonstrate the job back to you.
+To plan a business system, pick one task that regularly goes wrong. Follow it from the first request to the final decision. Write down who does what, which records they rely on and how you’ll know the new system works.
 
-Here’s how that might work at a fictional engineering workshop in Nairobi.
+Imagine a small consultancy that has just won a new client. On Friday, the client accepts a proposal and pays the deposit. On Monday, the project manager sends a welcome email asking for the same deposit.
 
-On Thursday, a driver delivers six of the ten bearings the workshop ordered. He promises to bring the rest on Monday. The storekeeper signs the delivery note and ticks **Received** on a shared spreadsheet.
+The client forwards the receipt with a short reply. “Have we missed something?”
 
-The maintenance planner sees the tick and books a crew for Friday morning. The job needs all ten bearings.
+The payment reached the right account. The finance team recorded it. The project manager was working from a different list.
 
-By the time the planner learns about the missing four, the crew is on its way.
+If you’ve ever started planning software with a list of screens, try starting with that email instead.
 
-## What went wrong at the workshop?
+<span id="what-went-wrong-at-the-workshop" aria-hidden="true" className="block scroll-mt-28" />
 
-Ask the storekeeper what “received” means and you’ll get a perfectly reasonable answer. A delivery arrived, someone checked it and the driver left with a signed note.
+## What should the new system prevent?
 
-The planner reads the same word as confirmation that the entire order is in the store. The spreadsheet has one box for two different questions.
+In this fictional consultancy, the sales director wants a customer database. Finance wants automatic payment reminders. The project manager wants a dashboard showing which projects can start.
 
-- Has anything arrived?
-- Do we have enough parts to start the job?
+Each request sounds reasonable. Taken together, they could mean months of work. A simpler question brings the meeting back to the client.
 
-You could put that tick on a new dashboard and still have a crew turn up on the wrong day.
+**What should have happened between Friday’s payment and Monday’s email?**
 
-A useful first line for the project brief would be this.
+Finance should have matched the deposit to the right invoice. The project manager should have seen the payment before contacting the client. The reminder should have stopped.
 
-> The planner can’t tell how much of an order has arrived. Before booking a crew, she needs to see what’s still due and check how many parts are free for the job.
+That gives the first version of the system a clear purpose. Before anyone sends a deposit reminder, they need to know whether the client still owes money.
 
-That sentence gives the team a way to judge the first proposal. If the proposed system can show what arrived but can’t show what’s free, you know exactly what still needs work.
+For a training provider, the equivalent question might be whether a learner has a confirmed place. For an online shop, it could be whether a customer has already received a refund. The best starting point is a decision someone makes with incomplete information.
 
-## Follow one order from start to finish
+<span id="follow-one-order-from-start-to-finish" aria-hidden="true" className="block scroll-mt-28" />
 
-For the first meeting, bring a copy of the purchase order, both sides of the delivery note and the spreadsheet the planner saw. Remove prices and personal details if you’re sharing them outside the business.
+## Follow one client through the business
 
-Start at the receiving counter. Ask the storekeeper to walk you through Thursday’s delivery in the order it happened. If the store is busy, arrange a quieter time and use a sample order.
+Invite the people who handled the enquiry, the invoice and the welcome email. Bring a copy of each record with client details removed. Ask everyone to show what they actually did.
+
+Start with the last person to speak to the client. The project manager opens a spreadsheet, points to a blank payment column and explains that a blank means the deposit is due.
 
 <ArticleImage
-  src="/images/insights/workshop-partial-delivery.webp"
-  width={1672}
-  height={941}
-  alt="A storekeeper in a green work coat opens boxed bearings in a delivery carton and checks them against the delivery note in her other hand."
+  src="/images/insights/client-handover.webp"
+  width={1440}
+  height={1080}
+  alt="Sales records acceptance, finance checks the invoice and the project manager confirms the start date."
+  variant="diagram"
+  enlarge
 />
 
-The most useful question may be “Where did you write down Monday?”
+Now ask finance what a blank means. The answer may be “We haven’t checked that invoice yet.”
 
-Perhaps the driver’s promise is in a WhatsApp message on the buyer’s phone. A colleague covering for the buyer can see that four bearings are missing but has no idea when to call the supplier.
+There’s the first rule for your developer. **An unchecked payment needs its own status.** The system should send it to finance for review. It should never treat a blank field as permission to chase a client.
 
-Now sit with the planner. Ask her to show you how she chose Friday. Which screen did she check? Did she try calling stores first? What would have made her hold the booking?
+This is why it helps to watch people at their desks. A colleague might forget to mention the spreadsheet they open every morning. The [GOV.UK guide to observing people at work](https://www.gov.uk/service-manual/user-research/contextual-research-and-observation) offers practical advice for planning those sessions.
 
-Watching someone do the work helps you spot details that can slip out of a meeting-room explanation. The [GOV.UK guide to observing people at work](https://www.gov.uk/service-manual/user-research/contextual-research-and-observation) describes how to plan this kind of visit.
+Write down each handover while the details are fresh.
 
-Put the answers into a simple handover table.
-
-| Person | What they record | Who needs it next |
+| Stage | Who acts | What the next person needs |
 |---|---|---|
-| Buyer | Item, quantity ordered and supplier | Stores checks the delivery against the order. |
-| Storekeeper | Quantity accepted and delivery note number | The buyer can see what’s still due. |
-| Buyer | When the supplier expects to deliver the balance | The planner knows when to check again. |
-| Planner | Stock check and booking decision | The crew knows whether to travel. |
+| Proposal accepted | Sales | Client name, agreed work and proposal reference |
+| Deposit requested | Finance | Invoice number, amount due and due date |
+| Payment checked | Finance | Amount received, outstanding balance and time checked |
+| Project opened | Project manager | Confirmation that work can begin and the agreed start date |
 
-Show the table to someone who covers for a colleague on leave. Ask them to find the next action without making a call. Any question they have is worth writing down.
+A table like this can reveal a missing step. In this case, who tells the project manager that finance has finished checking? Agree whether the manager will check a shared list or receive a notification.
 
-## Agree on what the numbers mean
+<span id="agree-on-what-the-numbers-mean" aria-hidden="true" className="block scroll-mt-28" />
 
-The workshop ordered ten bearings and accepted six. Four are still due from the supplier.
+## Decide what each status means
 
-Then a technician takes two bearings for an urgent repair. How many are available for Friday’s job?
+Ask three colleagues when they consider a project “confirmed”. Sales may say when the client signs. Finance may say when the deposit clears. The person assigning staff may say when someone agrees a start date.
 
-**Four are available and four are still due.** The two figures happen to match, but they describe different things. If another technician takes one, the supplier still owes four. The workshop now has only three available.
-
-<ArticleImage
-  src="/images/insights/workshop-bearing-issue.webp"
-  width={1672}
-  height={941}
-  alt="A technician collects a tray holding two ball bearings from the stores counter, next to an open record book."
-/>
-
-Here’s how to keep the figures separate. For this example, the workshop starts with no bearings in stock and has no other deliveries or reservations.
-
-| Figure | Quantity | Where it comes from |
-|---|---:|---|
-| Ordered | 10 | Purchase order |
-| Accepted so far | 6 | Checked delivery notes |
-| Still due | 4 | Ordered less accepted |
-| Issued to a technician | 2 | Stock issue record |
-| Available for the job | 4 | Accepted less issued in this example |
-
-There’s a practical limit here. If technicians take parts without recording them, a developer can’t calculate an accurate balance from the delivery notes alone.
-
-For the first version, the workshop decides to show **Accepted so far** and **Still due**. The planner must confirm available stock with stores before releasing the crew. She records who checked it and when.
-
-That decision keeps the first version small. It also makes clear what the team still has to do by hand.
-
-## Decide who can change a record
-
-On Monday, a second delivery arrives. The storekeeper enters four bearings and the order closes. A recount shows that the box held only three.
-
-Who can correct the entry? Will the buyer know that one bearing is still outstanding?
-
-The workshop agrees that a stores supervisor can correct a receipt. The supervisor must give a reason. Anyone reviewing the order later should be able to see the original entry, the correction, the time and the person who made it.
+All three events matter. Give each its own field so a signed proposal can’t be mistaken for a paid invoice.
 
 <ArticleImage
-  src="/images/insights/workshop-receipt-review.webp"
-  width={1672}
-  height={941}
-  alt="A supervisor lifts a bearing from an open delivery carton to recount it while a storekeeper checks the original delivery note beside him."
+  src="/images/insights/deposit-balance.webp"
+  width={1440}
+  height={1080}
+  alt="Of a £500 deposit, £300 has been received and £200 remains due."
+  variant="diagram"
+  enlarge
 />
 
-The buyer has a different job. She can update the promised delivery date and record a conversation with the supplier. She can’t change the quantity stores counted.
+Suppose the agreed deposit is £500 and the client pays £300. Finance needs to show that £200 remains due. The project manager needs to know whether work can start.
 
-The planner can read both records and enter a stock check. She can’t alter a delivery to make a job appear ready.
+The consultancy agrees on four payment states.
 
-One question usually settles a long discussion about access. **If someone changes this number, who might act on it before the mistake is spotted?** Invite that person to review the rule.
+| Status | What staff should do |
+|---|---|
+| Awaiting a check | Ask finance to confirm the balance. Pause reminders. |
+| Unpaid | Check the due date before sending any reminder. |
+| Partly paid | Show the remaining balance. Ask finance to review any message. |
+| Paid | Stop deposit reminders and tell the project manager. |
 
-## Choose what to build first
+Now try a harder case. A long-standing client has written approval to start before paying. If staff mark the invoice as paid to release the project, the accounts record becomes unreliable.
 
-For the workshop, the first useful result is a list the buyer can open each morning. It should show which items are overdue, how many are missing and who last spoke to the supplier.
+Keep permission to start separate from the payment status. The project can then show “Start approved” while the balance remains visible to finance.
 
-Ask the buyer to sketch the list on a blank sheet. Then point to each column and ask what she would do with it. A promised delivery date tells her whom to call today. A colourful chart of all deliveries last year can wait.
+<span id="decide-who-can-change-a-record" aria-hidden="true" className="block scroll-mt-28" />
 
-### What stays in the current system?
+## Agree who can change each record
 
-The workshop already raises purchase orders in its accounts package. The buyer wants to keep doing that. For the trial, she’ll export open orders each morning and load them into the new system.
+Sales needs to see whether a client has accepted the proposal. The project manager needs to see whether work can begin. Neither role needs to edit the amount finance received.
 
-Each order has a number. Each item on it also needs a line number. Without that second detail, a delivery of bearings could be counted against a different item on the same order.
+In this example, finance can match a payment, correct a mistake and record the reason. A director can approve an early start. The manager can set a project date after approval.
 
-Ask what happens if an order changes after the morning export. The workshop decides to flag any mismatch for the buyer and display the time of the last successful update. Staff can then see when they’re looking at yesterday’s figures.
+You can see how permissions work in a different setting in [Kipeo’s SafetyOS project](/work/hse-management-system). The dashboard previews use sample data to show what an administrator and an individual user can each see.
 
-If a daily file leaves too many orders out of date, ask for a separate price to [connect the two systems](/services#integration-deployment-and-support). You’ll have evidence for the extra cost.
-
-### What can wait?
-
-The first trial covers one store. It leaves supplier payments, automatic stock reservations and a supplier portal for later review.
-
-If an existing product can handle the trial, include it in the comparison. The same brief can help you [decide whether to buy software or build your own](/insights/custom-software-vs-off-the-shelf).
-
-## Write tests your team can run
-
-“Handles partial deliveries” sounds clear until two suppliers show you two different ways of doing it. Give them the same sample order and tell them what the buyer should see afterwards.
-
-These checks are often called acceptance criteria. They describe how you’ll decide whether the work is complete. The [GOV.UK guide to writing user stories](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) explains how to connect those checks to the person doing the work.
-
-Run the following tests in sequence. Use a sample order for ten bearings.
-
-1. **Receive six.** Enter six against delivery note DN-18. The buyer should see four outstanding.
-2. **Enter the note again.** Try the same supplier, order line and delivery note. The system should flag the duplicate. Four should still be due.
-3. **Receive the balance.** Enter four against DN-21. The order should disappear from the open list. Both receipts should remain in its history.
-4. **Correct the count.** A supervisor changes the second receipt from four to three and gives a reason. The order should return to the buyer’s list with one due.
-5. **Try the same edit as a planner.** The system should refuse the change. One bearing should still be due.
+Test the consultancy’s rules with a scheduling problem. The director is away for a week. A client needs to begin on Wednesday. Who can approve an exception, and when does that authority end?
 
 <ArticleImage
-  src="/images/insights/workshop-system-trial.webp"
-  width={1672}
-  height={941}
-  alt="A planner tries the new system on a laptop while a colleague beside her checks a paper receipt against the entry, with a boxed bearing on the desk."
+  src="/images/insights/project-permissions.webp"
+  width={1440}
+  height={1080}
+  alt="Finance checks payments, a director approves exceptions and a project manager schedules work."
+  variant="diagram"
+  enlarge
 />
 
-Then ask the storekeeper to choose a sixth test. Perhaps the supplier invoices by the box while stores counts individual bearings. What should a storekeeper enter when a box contains ten? Agree how to record the unit before the developer builds the form.
+Write the answer alongside the rule. If a substitute can approve early starts until Friday, the team should know who granted that permission and how it ends. Ask the developer to demonstrate what the substitute can do the following Monday.
+
+<span id="what-stays-in-the-current-system" aria-hidden="true" className="block scroll-mt-28" />
+
+## Work out which records to connect
+
+The consultancy already uses an accounting package. It holds the invoices, payments and balances. Asking sales staff to maintain a second copy of the figures would recreate the original problem.
+
+The team decides to keep the accounting package as the place where balances are corrected. The project list will display the latest confirmed balance, its invoice number and the time it was checked.
+
+Start with a sample file. Pick two clients with similar names and one client with two open projects. Can you match every payment to the right invoice? If all you have is a name, ask for a stable reference before building the connection.
+
+The next question is how fresh the information needs to be. A daily import might work if a person reviews every message. If reminders go out automatically during the day, a morning file can miss payments made at lunchtime.
+
+Ask for a separate estimate for [connecting your existing systems](/services#integration-deployment-and-support). Include a test for an interrupted update. The team should see when the last check succeeded and know which messages have been paused.
+
+<span id="choose-what-to-build-first" aria-hidden="true" className="block scroll-mt-28" />
+
+<span id="what-can-wait" aria-hidden="true" className="block scroll-mt-28" />
+
+## Choose what belongs in the first release
+
+The consultancy starts with one team and one type of deposit. The first release lets finance review a payment, lets a manager see whether work can begin and holds reminders when a balance is uncertain.
+
+Sales forecasts, expense claims and a client portal can wait. Each needs a separate decision about the people who will use it and the records they should see.
+
+One way to settle disagreements is to take a feature off the list temporarily. Could the team still handle Friday’s payment correctly? If so, ask what other problem the feature solves and how often that problem occurs.
+
+At this point you can give the same brief to your current software supplier and a developer. Our [guide to comparing custom and off-the-shelf software](/insights/custom-software-vs-off-the-shelf) explains how to compare their proposals over the same period.
+
+<span id="write-tests-your-team-can-run" aria-hidden="true" className="block scroll-mt-28" />
+
+## Write tests before approving the design
+
+A developer may call these acceptance criteria. They describe what a person should be able to do and what result they should see. The [GOV.UK guide to writing user stories](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) explains how to connect each test to a user’s goal.
+
+Give the developer a fictional client and two open invoices. Use a deposit of £500 for the first project. Start each check with a fresh copy of the sample records. Have the people who will use the system run the tests.
+
+1. **A client pays in full.** Finance matches £500 to the first invoice. The manager sees that the deposit is paid. The second invoice stays unchanged.
+2. **A payment arrives just before a reminder.** Queue a reminder, then record payment before the message leaves. Check that the system cancels it.
+3. **A client pays part of the deposit.** Start a fresh test with £300 received. Finance sees £200 outstanding. Nobody asks the client for the full £500.
+4. **The connection fails.** Stop the update in the test environment. The system should flag the old balance and pause automatic reminders.
+5. **A director approves an early start.** Allow the project to begin. Confirm that the unpaid invoice still appears on the finance list.
+
+<ArticleImage
+  src="/images/insights/reminder-checks.webp"
+  width={1440}
+  height={1080}
+  alt="Pause reminders when the balance is unknown, cancel them after full payment and review partial payments."
+  variant="diagram"
+  enlarge
+/>
+
+Ask the team to bring one case of their own. Perhaps a parent company pays several invoices in one transfer. That could change the amount of work involved, so it’s worth finding out before agreeing a price.
 
 ## A one-page project brief you can copy
 
-Use the headings below for your own project. The example answers show the level of detail a workshop could take to its first meeting.
+Replace the sample answers with details from your own business. Keep the headings so suppliers can price the same work.
 
-**Problem.** A partial delivery looks complete on the order sheet. The planner can book a crew before all the parts are ready.
+**Problem.** Clients who have paid sometimes receive another request for the deposit.
 
-**People.** The buyer follows up shortages. Stores records receipts. A supervisor corrects mistakes. The planner checks stock before confirming a job.
+**People.** Sales records acceptance. Finance checks payments. The project manager schedules work. A director approves exceptions.
 
-**First release.** One store, open purchase orders, delivery records, a daily shortage list and a place to record the stock check.
+**First release.** Show the invoice balance and the last successful check. Hold uncertain reminders. Record permission to start work separately.
 
-**Records.** Keep the order and line numbers, item code, unit, quantity ordered, quantity accepted, delivery note, receipt date and next promised date.
+**Existing tools.** Keep the accounting package. Match projects to invoices using a unique reference.
 
-**Existing tools.** The accounts package holds the original purchase order. The buyer imports open orders each morning and reviews any mismatches.
+**Rules.** A blank balance requires review. A partial payment reduces the amount due. An early start leaves the unpaid balance intact.
 
-**Rules.** A partial delivery leaves the order open. A duplicate note can’t add the same goods twice. Every correction keeps the previous value and a reason.
+**Outside the first release.** Sales forecasts, expenses and client accounts.
 
-**Outside this release.** Payments, automatic reservations and supplier access.
+**Proof it works.** Run the five payment tests with sample records. Have the project manager explain the next action without asking finance to interpret the screen.
 
-**Proof it works.** Run the five delivery tests. Ask a relief buyer to find the outstanding item and the next follow-up date without calling the regular buyer.
+**Budget and timing.** Set a limit for the trial. Ask for separate prices for setup, moving data, training and ongoing support. Agree when staff can test the first working version.
 
-**Budget and timing.** Set a spending limit for the trial. Ask for separate prices for setup, moving records, staff training and ongoing support. Agree on a date for the first working demonstration.
+**Who signs off.** The operations lead reviews the trial with finance and project managers before expanding it to other teams.
 
-**Decision owner.** The workshop manager signs off the trial after stores, purchasing and planning have tested it. The manager will settle the rule for extra goods before the demonstration.
+<span id="how-to-tell-whether-the-system-helped" aria-hidden="true" className="block scroll-mt-28" />
 
-## How to tell whether the system helped
+## How will you know the system helped?
 
-Before the trial, count how often the planner calls stores just to find out whether an order is complete. Record the number of orders checked in the same period.
+Before the trial, count how many clients received an incorrect reminder and how many invoices the team handled. Count the same things during the trial.
 
-Suppose the planner made 12 calls across 40 orders before the trial. During the trial, she made six calls across 20 orders. The calls fell by half, but the rate stayed at three calls for every ten orders.
+Imagine the team sent six incorrect reminders across 120 invoices in April. In May it sent three across 60 invoices. The count fell by half, but the rate stayed at five per hundred. The quieter month explains the difference.
 
-That’s why the number of orders matters. A quiet week can make an unchanged process look better.
+Check the other side of the problem too. Did unpaid invoices sit untouched because every uncertain case went into a queue nobody checked? Ask finance how many cases were still waiting at the end of each day.
 
-Keep the planned stock checks separate. You still want the planner to confirm availability before sending a crew. The calls you hope to remove are the ones spent chasing information the system should already show.
-
-At the end of the trial, bring back Thursday’s delivery note. Ask the planner whether she would send the crew on Friday. Then ask her to show you what led to that decision.
+Take those two figures into the review. Then return to Monday’s email. Ask the project manager to open the client record and show whether a reminder will leave the system. See [how Kipeo reviews a project with your team](/studio#stages) at each stage.
 
 ## Frequently asked questions
 
 <FAQ>
   <FAQItem question="Do I need technical knowledge to write a software brief?">
-    No. Describe a job your team does, the information they use and the result they expect. A blank form and a worked example give a developer a good starting point.
+    No. Bring a sample form, a recent example and the decision your team struggled to make. A developer can help you work out which technical details matter.
   </FAQItem>
-  <FAQItem question="Can we use our current spreadsheet as the starting point?">
-    Yes. Take a copy with sample data. Mark the columns people update, the formulas they rely on and the information they keep elsewhere. Ask which columns nobody uses any more.
+  <FAQItem question="Can we start with our current spreadsheet?">
+    Yes. Make a copy with fictional records. Mark the columns people edit, the formulas they use and any details they still have to find in email.
   </FAQItem>
-  <FAQItem question="What if two departments disagree about the process?">
-    Pick a recent case where their decisions differed. Ask each team to explain what they knew at the time. Record who has authority to settle the rule and when they’ll decide.
+  <FAQItem question="What if two departments disagree about a rule?">
+    Ask them to show the last case where the disagreement mattered. Record what each person knew, the decision they made and who has the authority to settle the rule.
   </FAQItem>
-  <FAQItem question="Can a developer give us a price from a one-page brief?">
-    A developer may be able to give an initial range. For a firmer quote, share sample records, the connections you need and the tests you expect to pass. Ask which assumptions could change the price.
+  <FAQItem question="Can a developer quote from a one-page brief?">
+    The brief can support an initial estimate. For a firmer price, share sample records, the connections you need and the tests you expect to pass. Ask which assumptions affect the price.
   </FAQItem>
-  <FAQItem question="How much old data should we move into the new system?">
-    Start with the records people need to finish current work. Test a small sample and compare the totals with the original system. Agree how staff will retrieve older records before deciding what else to move.
+  <FAQItem question="How much old information should we move?">
+    Start with records staff need to finish current work. Check sample balances against the original records. Agree how staff will retrieve older files before deciding what else to transfer.
   </FAQItem>
-  <FAQItem question="What happens if the internet goes down while goods arrive?">
-    Agree on a fallback with the storekeeper. For example, use numbered paper receipts, assign one person to enter them later and check each note against existing entries before updating the balance.
+  <FAQItem question="Should we give clients a portal from day one?">
+    First list what clients would come back to do. If they only need a receipt, a clear email may be enough. A portal is worth investigating when clients regularly need to review records or approve changes.
   </FAQItem>
 </FAQ>
 

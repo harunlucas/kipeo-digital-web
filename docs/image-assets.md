@@ -14,7 +14,7 @@ remain in `public/images/draft images/`.
 
 | Web asset (`public/images/insights/`) | Inbox original | Size | Used as |
 |---|---|---|---|
-| `business-workflow-mapping.webp` | `Mapping a business workflow by hand.webp` | 74,282 B | Cover of `how-to-plan-a-business-system` until 2026-12-20; now only in the `component-reference` fixture |
+| `business-workflow-mapping.webp` | `Mapping a business workflow by hand.webp` | 74,282 B | Cover of `how-to-plan-a-business-system` and the `component-reference` fixture |
 
 Placement rules (cover vs `imageVariants`, focal points, frames) are in
 `docs/insights/ARTICLE_TEMPLATE.md` §5.
@@ -35,29 +35,29 @@ clients or premises. Originals remain in `public/images/draft images/`.
 | `last-pump-reserved.webp` | `Last pump reserved on an empty shelf.jpg` | 1672×941 | 128,580 B | Article image, "When a custom build earns its keep" |
 | `software-support-handover.webp` | `Nairobi Office Software Support Handover.jpg` | 1672×941 | 134,314 B | Article image, "Who looks after the system after launch?" |
 
-The previous cover, `custom-vs-off-the-shelf-blocks.webp`, was removed from
-`public/images/insights/`; its original (`Off-the-Shelf vs Custom-Built.webp`)
-is still in the inbox.
+## How to plan a business system: client onboarding edition (2026-12-20)
 
-## How to plan a business system revision (2026-12-20)
+The planning guide again uses the original workflow cover,
+`business-workflow-mapping.webp`. The five workshop photographs from the
+previous edition are no longer used on any page. They stay in
+`public/images/insights/` for reuse, and their originals remain in the inbox:
 
-Supplied by the Kipeo team through the image inbox as JPEGs (the brief named
-them by their WebP file names). Each was checked against the brief's image
-map, then encoded as lossy WebP (sharp, quality 85, effort 6). They are
-illustrative photographs of a fictional workshop, not Kipeo staff, clients or
-premises. Originals remain in `public/images/draft images/`.
+| Web asset (`public/images/insights/`) | Inbox original | Pixels |
+|---|---|---|
+| `workshop-system-planning.webp` | `Bearing workshop planning sketch-2 (1).jpg` | 1484×1060 |
+| `workshop-partial-delivery.webp` | `Inspecting a Bearing Delivery-1.jpg` | 1672×941 |
+| `workshop-bearing-issue.webp` | `Two steel bearings at the issue counter-1.jpg` | 1672×941 |
+| `workshop-receipt-review.webp` | `Counting Bearings at the Workshop Counter-2.jpg` | 1672×941 |
+| `workshop-system-trial.webp` | `Maintenance planning at a Nairobi workshop (1).jpg` | 1672×941 |
 
-| Web asset (`public/images/insights/`) | Inbox original | Pixels | Size | Used as |
-|---|---|---|---|---|
-| `workshop-system-planning.webp` | `Bearing workshop planning sketch-2 (1).jpg` | 1484×1060 | 184,098 B | Cover of `how-to-plan-a-business-system` (cards, article header) |
-| `workshop-partial-delivery.webp` | `Inspecting a Bearing Delivery-1.jpg` | 1672×941 | 124,596 B | Article image, "Follow one order from start to finish" |
-| `workshop-bearing-issue.webp` | `Two steel bearings at the issue counter-1.jpg` | 1672×941 | 124,272 B | Article image, "Agree on what the numbers mean" |
-| `workshop-receipt-review.webp` | `Counting Bearings at the Workshop Counter-2.jpg` | 1672×941 | 141,064 B | Article image, "Decide who can change a record" |
-| `workshop-system-trial.webp` | `Maintenance planning at a Nairobi workshop (1).jpg` | 1672×941 | 122,230 B | Article image, "Write tests your team can run" |
+The new inline diagrams
+are original Kipeo editorial graphics drawn with vector shapes and Inter type
+and exported to lossless WebP at 1440×1080. The payment figures are fictional.
 
-The previous cover, `business-workflow-mapping.webp`, stays in
-`public/images/insights/` because the draft fixture
-`component-reference.mdx` still uses it.
+- `client-handover.webp` — sequence from sales to project scheduling
+- `deposit-balance.webp` — 60% received and 40% still due
+- `project-permissions.webp` — actions by role
+- `reminder-checks.webp` — reminder decisions by payment status
 
 ## Website vs web application revision (2026-12-20)
 
