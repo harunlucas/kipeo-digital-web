@@ -229,18 +229,19 @@ export const serviceFamilies: ServiceFamily[] = [
         {
           heading: "Safety operations",
           image: {
-            src: "/images/services/safetyos-pallet-walkway-corrective-action.webp",
-            width: 1536,
-            height: 1024,
-            alt: "SafetyOS corrective action for pallets in a marked walkway at Loading bay 02, awaiting verification: a Finding photo with pallets blocking the walkway beside an After action photo with it clear, and a Verify closure button.",
-            label: "Interface concept",
-            caption: "The safety officer compares the loading-bay photos before verifying that the walkway has been cleared.",
+            src: "/images/projects/hse-management-system/safetyos-admin-dashboard.webp",
+            width: 1448,
+            height: 965,
+            alt: "Monitor showing an illustrative SafetyOS administrator dashboard with demonstration data: recent hazard reports such as poor housekeeping and exposed electrical wiring with their risk and status, an overdue corrective action for an equipment malfunction, and no inspections in progress.",
+            label: "Illustrative preview",
+            caption:
+              "The administrator’s dashboard brings recent hazard reports, overdue corrective actions and inspections in progress into one view. Shown with demonstration data.",
           },
           project: {
             name: "SafetyOS",
-            status: "In development",
+            status: "Nearing completion",
             summary:
-              "A finding becomes a corrective action with an owner and due date, then moves through evidence and verification to closure. Built by the Kipeo Digital team, with the workflow shaped around occupational safety and EHS practice.",
+              "A role-based safety management platform for hazard reporting, inspections, risk assessments and corrective actions, with every fix followed through evidence and verification to closure. Built by the Kipeo Digital team, with the workflow shaped around occupational safety and EHS practice.",
             href: "/work/hse-management-system",
             linkLabel: "Read how SafetyOS tracks a corrective action",
           },

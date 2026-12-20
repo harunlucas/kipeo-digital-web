@@ -61,8 +61,15 @@ export type PairImage = {
 export type ImagePair = {
   main: PairImage;
   pinned: PairImage;
-  /** The story the two images tell together; follows "Interface concepts". */
+  /** Names what the images are; defaults to "Interface concepts" (`pairLabelFor`). */
+  label?: string;
+  /** The story the two images tell together; follows the label. */
   caption: string;
+  /**
+   * Below `sm` (phones), show only the main image: for companions whose
+   * interface would be too small to read at half a phone's width.
+   */
+  mainOnlyOnPhones?: boolean;
   pin: {
     side: "left" | "right";
     /** Horizontal inset of the companion from that side, % of the main width. */
@@ -140,6 +147,10 @@ export const statusLabels: Record<WorkStatus, string> = {
 
 export function statusLabelFor(study: CaseStudy): string {
   return study.statusLabel ?? statusLabels[study.status];
+}
+
+export function pairLabelFor(pair: ImagePair): string {
+  return pair.label ?? "Interface concepts";
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -228,46 +239,51 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "hse-management-system",
     title: "SafetyOS",
-    category: "Safety management system",
+    category: "Operational & technical software",
     outcomeHeadline:
-      "Hazard reports, inspection findings and corrective actions tracked from first report to verified closure.",
+      "Hazard reports, inspections, risk assessments and corrective actions managed in one role-based system, from first report to verified closure.",
     summary:
-      "SafetyOS is an occupational safety and health management system in development: hazard reporting, inspections, and corrective actions tracked through evidence and verification to closure.",
-    image: "/images/projects/hse-management-system/hse-login.webp",
-    imageAlt: "SafetyOS sign-in screen",
-    tags: ["React", "TypeScript", "Node.js", "In development"],
+      "SafetyOS is a role-based occupational health and safety management platform, nearing completion, that brings hazard reporting, inspections, risk assessments and corrective-action tracking into one system.",
+    image: "/images/projects/hse-management-system/safetyos-admin-dashboard.webp",
+    imageAlt:
+      "Illustrative preview of the SafetyOS administrator dashboard with demonstration data: recent hazard reports with risk and status, overdue corrective actions and inspections in progress.",
+    tags: ["React", "TypeScript", "Node.js"],
     status: "in-development",
+    statusLabel: "Nearing completion",
     disclosure: "Product development by the Kipeo Digital team. Not a Kipeo Digital client project.",
     externalHref: "https://cynthiamueni.com/projects/safety-management-system",
     externalLabel: "Read more about SafetyOS on CynthiaMueni.com",
     listing: {
       purpose:
-        "SafetyOS lets a safety officer turn an inspection finding into a corrective action with a named owner and a due date, then follow it through evidence and verification to closure.",
-      teaser: "Track inspection findings from identification to verified closure.",
+        "SafetyOS brings hazard reporting, workplace inspections, risk assessments and corrective actions into one system, with what each person can do set by their role, so every finding can be followed through evidence and verification to closure.",
+      teaser: "Manage hazards, inspections, risk assessments and corrective actions by role.",
       contribution:
         "Built by the Kipeo Digital team, with the workflow shaped around occupational safety and EHS practice.",
       mediaSide: "right",
       pair: {
         main: {
-          src: "/images/projects/hse-management-system/safetyos-corrective-action-review.webp",
-          width: 1536,
-          height: 1024,
-          alt: "Desktop showing SafetyOS’s corrective action review for “Pallets in marked walkway” at Loading bay 02, owned by the warehouse supervisor and awaiting verification, with Finding and After action photos side by side above a Verify closure button.",
+          src: "/images/projects/hse-management-system/safetyos-admin-dashboard.webp",
+          width: 1448,
+          height: 965,
+          alt: "Monitor showing an illustrative SafetyOS administrator dashboard with demonstration data: recent hazard reports such as poor housekeeping and exposed electrical wiring with their risk and status, an overdue corrective action for an equipment malfunction, and no inspections in progress.",
         },
         pinned: {
-          src: "/images/projects/hse-management-system/safetyos-field-inspection.webp",
-          width: 1536,
-          height: 1024,
-          alt: "An inspector at a loading bay holding a rugged tablet with a SafetyOS inspection finding: location Loading bay 02, finding Pallets in marked walkway, one evidence photo and a Submit finding button.",
+          src: "/images/projects/hse-management-system/safetyos-user-dashboard.webp",
+          width: 1672,
+          height: 941,
+          alt: "Illustrative SafetyOS user dashboard with demonstration data: counts of the user’s open and overdue actions and hazard reports, one action assigned to them, their two recent hazard reports and a Report hazard button.",
         },
-        caption: "A finding recorded on a tablet at the loading bay is followed through to review and verified closure.",
+        label: "Illustrative previews",
+        caption:
+          "An administrator’s dashboard and a user’s own dashboard, filled with demonstration data. What each person can see and do is set by their role.",
+        mainOnlyOnPhones: true,
         pin: {
           side: "left",
-          inset: 7,
-          width: 38,
-          overlap: 0.2,
+          inset: 4,
+          width: 44,
+          overlap: 0.4,
           rest: -1.2,
-          mobile: { inset: 4, width: 50, overlap: 0.14 },
+          mobile: { inset: 3, width: 50, overlap: 0.3 },
         },
       },
       media: {
@@ -295,17 +311,19 @@ export const caseStudies: CaseStudy[] = [
         "SafetyOS is for organisations that need to show a workplace hazard was actually dealt with. Safety officers review reports and run inspections; supervisors, maintenance leads and other responsible people own the fixes; workers report what they see. Without one system, findings and follow-ups scatter across paper forms, spreadsheets and messages, and it is hard to prove anything was closed properly.",
       contribution: [
         "The Kipeo Digital team designed and built SafetyOS around occupational safety and EHS-systems practice.",
-        "Role-based access for administrators, EHS officers, supervisors and workers.",
-        "Hazard reporting with photo evidence, inspection findings, and corrective actions with owners, due dates, evidence and verification.",
-        "An activity history on each record, in-app notifications and a dashboard that flags overdue actions.",
+        "Role-based access for workers, supervisors, EHS officers, managers and administrators, each with their own permissions.",
+        "Hazard reporting with photo evidence, inspections run from reusable templates, and findings raised from what an inspection turns up.",
+        "Corrective actions with owners, due dates, evidence and verification.",
+        "Review and approval steps: submitted inspections are reviewed, and risk assessments move through review to approval.",
+        "An activity history on each record, in-app notifications, a dashboard that flags overdue actions, and reports on open items by workplace, overdue actions and risk assessments.",
       ],
       workflowHeading: "An inspection finding becomes a verified fix",
       workflow:
         "A safety officer records a finding, then raises one or more corrective actions against it, each assigned to a responsible person with a due date and priority. That person responds and uploads evidence. The safety officer verifies the evidence or sends it back. Only when every action is verified does the finding close.",
       state:
-        "In development. The core workflow (hazard reports, findings, corrective actions and evidence) is built, and the project has been prepared for deployment.",
+        "Nearing completion. Hazard reports, inspections, findings, corrective actions, risk assessments and reporting are built, and the project has been prepared for deployment.",
       stateDetail:
-        "Product screens beyond sign-in have not been captured for this site yet, so the workflow is shown from the project’s own source rather than as screenshots.",
+        "The dashboard images on this page are illustrative previews filled with demonstration data, not records from a real workplace, and some of their menu items show areas that are not part of the build described here. The corrective-action workflow is taken from the project’s own source.",
       source: {
         label: "Read more about SafetyOS on CynthiaMueni.com",
         href: "https://cynthiamueni.com/projects/safety-management-system",

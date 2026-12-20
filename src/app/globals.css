@@ -967,6 +967,19 @@ select option {
     0 16px 30px -14px rgb(0 0 0 / 0.75);
 }
 
+/* `mainOnlyOnPhones`: on phones the companion's interface would be too small
+   to read, so only the main image shows and its reserved space goes. The
+   hidden lazy image is never fetched. */
+@media (max-width: 639.98px) {
+  .work-pair--main-only-phone .work-pair-pin {
+    display: none;
+  }
+
+  .work-pair--main-only-phone .work-pair-stage {
+    padding-bottom: 0;
+  }
+}
+
 /* One slow rock on entering view: rest → −2° → +2° → rest, about the pin. */
 @keyframes work-pair-rock {
   0% {
