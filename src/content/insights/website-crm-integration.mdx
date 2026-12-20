@@ -1,0 +1,272 @@
+export const meta = {
+  id: "INS-2026-005",
+  title: "How to connect your website to a CRM without losing enquiries",
+  seoTitle: "Website CRM integration without lost leads",
+  description: "Connect your website forms to a CRM, prevent duplicate leads and trace missing enquiries. Use six practical tests before you go live.",
+  excerpt: "A customer asks two questions. Your team answers one. Find out where the second enquiry went and how to keep both on record.",
+  intro: "One customer can make two genuine requests. Your website can also send the same request twice. Here’s how to tell the difference.",
+  image: {
+    src: "/images/insights/one-contact-two-enquiries.webp",
+    width: 1680,
+    height: 1200,
+    alt: "A teal contact card with an ivory person shape holds two envelopes in separate pockets, one marked with a book and one with a group.",
+    focalPoint: "50% 50%",
+  },
+  category: "integrations-infrastructure",
+  primaryService: "integration-deployment-and-support",
+  secondaryServices: ["software-and-business-systems"],
+  tags: [
+    "website CRM integration",
+    "contact forms",
+    "duplicate leads",
+    "lead management",
+  ],
+  publishedAt: "2026-12-20",
+  status: "draft",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "Where did the enquiry go?",
+    body: "Tell us which website form and CRM you use, and where the last request went missing. Kipeo Digital can help you trace the handover and test a fix.",
+  },
+};
+
+To connect your website to a CRM, decide what should happen each time someone submits a form. Match the person to a contact, save their request separately and give someone responsibility for the reply. Then test what happens if the connection fails halfway through.
+
+The easiest mistake is to assume that one person will only ever make one enquiry.
+
+Imagine a language school that offers evening classes and private training for companies. On Monday, Amina uses her work email to ask about an evening French course. On Thursday, she uses the same address to ask for a quotation for 18 colleagues.
+
+On Friday, she gets a reply.
+
+> Hi Amina, we still have two places left in the Tuesday evening class. Would you like us to hold one?
+
+Nobody mentions the quotation.
+
+The school checks its customer relationship management system, usually called a CRM. Amina’s name is there. Her email address is correct. Someone has even marked her enquiry as answered.
+
+Where did the request for 18 people go?
+
+## One contact can make several enquiries
+
+In this fictional example, the school set up its website form to update an existing contact whenever it recognised an email address. The contact had a field called “Course of interest” and another called “Follow-up status”.
+
+On Monday, the form filled in the course and assigned Amina to an admissions adviser. On Thursday, the new message replaced the old course details. It didn’t create a separate task for the team handling company training.
+
+The adviser replied from Monday’s email and marked the contact as answered. The corporate team never knew it had work to do.
+
+<ArticleImage
+  src="/images/insights/language-school-two-requests.webp"
+  width={1600}
+  height={900}
+  alt="An admissions adviser compares a course brochure with an amber folder holding a group training request."
+/>
+
+The school needs to keep track of three things.
+
+- **The contact** holds Amina’s name and the best way to reach her.
+- **The enquiry** records what she asked for on a particular occasion.
+- **The follow-up** tells a member of staff what to do next and when.
+
+Your CRM might call an enquiry a ticket, a deal or an activity. For a small team, a dated submission linked to a contact and a separate task may be enough. The important question is whether staff can close Monday’s request while Thursday’s remains open.
+
+Ask your team to demonstrate that before you buy another subscription.
+
+## Choose how the website will connect to your CRM
+
+There are three common ways to move an enquiry from a website into a CRM. Start by checking what your existing subscription includes. A connector advertised on a supplier’s website may require a different plan from the one you use.
+
+| Connection | When it makes sense | What to check in a demo |
+|---|---|---|
+| A form or connector supplied by the CRM | You have a straightforward enquiry form and one team handles most replies. | Can you see every submission from a returning contact? |
+| An automation service between the website and CRM | Different answers need to trigger different tasks across several tools. | Can staff find a failed transfer and run it again safely? |
+| A custom connection built by a developer | Your website has its own booking process, customer references or unusual assignment rules. | Who handles errors, supplier changes and ongoing support? |
+
+### Use the CRM’s own form or connector
+
+The language school could put a form supplied by its CRM on the course page. It could also keep its existing website form if the two products already work together.
+
+Try both options on a phone. Check what happens when someone submits a second request. Some products will recognise the contact automatically. For example, [HubSpot documents how it uses email addresses to identify existing contacts](https://knowledge.hubspot.com/records/deduplication-of-records).
+
+That tells you how the product treats a person. You still need to check where it keeps each message and whether the second one gives staff a fresh task.
+
+### Use an automation service
+
+Suppose the school wants individual requests to go to admissions and company requests to go to a training coordinator. An automation service can read the answer to “Who is the training for?” and send the enquiry to the right team.
+
+Ask to see the history of one transfer. Can the coordinator tell whether the contact was found, the message was saved and the task was assigned? If the last step fails, can someone finish it without repeating the first two?
+
+Check how the provider counts usage. A single enquiry might involve several actions. Ask for a cost estimate based on your busiest enrolment month.
+
+### Commission a custom connection
+
+A custom connection may be useful if the school already has a booking system that issues its own course references. The developer could use the reference to link a message to the right course, campus and intake.
+
+An API is the part of a software product that lets another system request information or send it an update. Before agreeing a price, ask the developer to confirm that your CRM plan allows the actions you need. Being able to create a contact is only one of them.
+
+If two options pass the same tests, compare their setup costs, monthly fees and support needs. Our [guide to buying and building software](/insights/custom-software-vs-off-the-shelf) includes a worked example of how to compare costs over three years.
+
+## Decide where each form answer belongs
+
+Open a blank form beside a sample contact record. Take each question in turn and ask the person who replies to customers where they expect to find the answer.
+
+The school’s admissions adviser wants to know which evening is convenient for Amina. The corporate coordinator needs a group size, a preferred month and the type of training. Putting all those details on Amina’s permanent contact record would make her next enquiry harder to interpret.
+
+<ArticleImage
+  src="/images/insights/crm-field-mapping.webp"
+  width={1600}
+  height={900}
+  alt="A hand files a card into a teal contact folder beside an ivory course folder and loose enquiry cards."
+/>
+
+Here’s a field map the school could give its developer. A field map simply pairs each piece of information with its destination.
+
+| Website information | Where to keep it | Rule for the next submission |
+|---|---|---|
+| Name and email | Contact | Check for a match before creating a person. |
+| Course, intake and preferred time | Enquiry | Keep the answer with the dated request. |
+| Individual or company training | Enquiry | Use this answer to choose the team. |
+| Group size | Company enquiry | Leave it blank when it doesn’t apply. |
+| Original message | Enquiry history | Keep the wording the visitor sent. |
+| Page the form came from | Enquiry source | Preserve the page associated with each request. |
+| Submission reference | Enquiry or linked transfer record | Reuse it if the same submission needs another delivery attempt. |
+
+Pay particular attention to blank answers. Amina gives her phone number on Monday. On Thursday, she leaves the optional phone field empty. Should the website erase the number it already holds?
+
+The school decides that an empty optional field will leave an existing number alone. If a person wants to change or remove a number, staff have a separate way to handle that request.
+
+Before adding more questions, ask whether the answer changes the first reply. The company coordinator may need to know the group size. The names of all 18 learners can wait.
+
+## Give each enquiry an owner
+
+An enquiry can arrive safely in the CRM and still spend a week waiting for someone to notice it.
+
+At the language school, the corporate coordinator works Monday to Thursday. A request arrives on Friday morning. If every message goes straight to her personal task list, the rest of the team might never see it.
+
+The school decides to give the team a shared list of open company enquiries. One coordinator takes responsibility for each request. A colleague checks unassigned items at the start of the day and again before closing.
+
+<ArticleImage
+  src="/images/insights/language-school-enquiry-handover.webp"
+  width={1600}
+  height={900}
+  alt="An adviser hands an amber folder containing a training request to the colleague who coordinates company courses."
+/>
+
+Give uncertain cases a destination too. Someone might type “I’m asking for a few friends at work” and leave the training type blank. A general enquiries list gives a person a chance to read the message and assign it.
+
+Write the rule in terms a colleague covering the desk can follow.
+
+> If the visitor selects company training, send the request to the corporate team. If the answer is missing, send it to general enquiries. Keep the request open until a named person takes it.
+
+Decide what counts as a reply. The school sends an automatic receipt so Amina knows her request arrived. The corporate team keeps the task open until someone answers her question or asks for the missing details needed to prepare a quote.
+
+If colleagues disagree about who owns the next step, [map the handover before you automate it](/insights/how-to-plan-a-business-system). A few minutes with the team can settle a rule that might otherwise take several rounds of development to change.
+
+## Stop retries from creating duplicate leads
+
+Amina presses Send once. The website passes her company request to the CRM. The CRM saves it, but the connection drops before the website receives confirmation.
+
+Should the website send it again?
+
+If it does nothing, staff may miss a request that never arrived. If it starts over, two coordinators could end up preparing the same quotation.
+
+Give each submission a unique reference. For example, Monday’s course enquiry might be **ENQ-104** and Thursday’s group request **ENQ-119**.
+
+| What happened | Reference | Expected result |
+|---|---|---|
+| Amina asks about an evening course. | ENQ-104 | One enquiry for admissions |
+| She asks about company training. | ENQ-119 | A second enquiry for the corporate team |
+| The website retries Thursday’s transfer. | ENQ-119 | The same company enquiry, with no extra task or receipt |
+
+The reference needs to stay the same across attempts. A new reference for every retry would make each attempt look like a different request.
+
+Developers call this behaviour *idempotency*. For a practical explanation of why an identical message can still represent a new request, see [Amazon’s guide to making retries safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+
+Ask your developer how the connection enforces that rule. A reference printed in an email won’t prevent duplicates on its own. The receiving system or the connection needs to recognise that it has already acted on that reference, even if two attempts arrive close together.
+
+## What happens when the CRM is unavailable?
+
+Suppose the CRM goes offline during the school’s busiest enrolment week. A visitor has just spent ten minutes describing a training programme for their staff.
+
+What will they see when they press Send?
+
+If the website has safely stored the complete request for later delivery, it can confirm receipt and give the visitor a reference. The school still needs a way to find requests waiting to reach the CRM.
+
+If the website couldn’t save the request anywhere, a success message would leave the visitor waiting for a reply that can’t come. Keep their answers on screen, explain the problem and offer a way to try again or contact the team directly.
+
+<ArticleImage
+  src="/images/insights/crm-transfer-waiting.webp"
+  width={1600}
+  height={900}
+  alt="An amber envelope waits behind a lowered barrier on a teal paper track that leads to an empty inbox tray."
+/>
+
+Ask the person who will support the connection to show you three things.
+
+1. Where can staff see the oldest request still waiting?
+2. Who receives an alert if requests start to build up?
+3. How can staff confirm that every waiting request arrived after service resumed?
+
+Some failures need a person to intervene. If the CRM now requires a campus code that the form never collected, sending the same incomplete record repeatedly won’t fix it. Someone needs to correct the mapping or ask the visitor for the missing information.
+
+## How to trace a missing enquiry
+
+Start with one real example. Ask when the visitor sent it, which form they used and whether they received a reference. Look for the earliest record of the request and follow it forward.
+
+| What you find | What to investigate |
+|---|---|
+| No submission appears in the website records | Check whether the form saves entries. Test the same page and device type. |
+| The website has a reference, but the CRM has no enquiry | Look for a pending transfer, a rejected field or an expired connection. |
+| The contact exists, but the new message is missing | Check whether the form only updates contact details. |
+| The message is visible, but nobody replied | Check the owner, task status and filters on the team’s list. |
+| Two people replied to the same request | Compare references and check whether two separate rules assigned the work. |
+
+If the website records are empty, test the form itself first. Our [guide to tracing a test enquiry](/insights/website-traffic-but-no-enquiries#start-with-the-enquiry-you-can-trace) shows how to follow one message from a phone to the person who answers it.
+
+When the form provider keeps a submission history, compare it with the CRM’s enquiry list for the same period. [HubSpot’s form export guide](https://knowledge.hubspot.com/forms/export-form-submissions) is one example of how to retrieve individual submissions.
+
+Imagine the school accepted 24 genuine enquiries yesterday. Its CRM shows 24 entries. That sounds reassuring until someone compares the references. ENQ-119 appears twice and ENQ-123 is missing.
+
+The totals match. One prospective client is still waiting.
+
+## Six tests to run before launch
+
+Use a test environment, fictional details and addresses your team controls. Keep the exercise away from live sales campaigns. Have the person who normally handles enquiries check the results.
+
+1. **A new visitor.** Send an individual course request. Find the contact, message, assigned adviser and confirmation.
+2. **A returning visitor.** Send a company request from the same address. Check that the first request is intact and the new one reaches the corporate team.
+3. **A repeated delivery.** Ask the developer to replay the second transfer with the same reference. Check for extra tasks, emails and records.
+4. **A missing answer.** Leave an optional field blank. Check that useful contact details survive and the enquiry reaches a monitored list.
+5. **A temporary outage.** Pause the test connection, submit a request and restore the connection. Find the original reference in the CRM and check that staff received it once.
+6. **An absent colleague.** Leave the usual owner unavailable. Ask the person covering the desk to find the enquiry and take responsibility for it.
+
+For the final check, close Monday’s course request. Thursday’s quotation should still appear on the corporate team’s list. Ask a colleague to find it without telling them where to look.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Do I need a CRM if my business only gets a few enquiries?">
+    A shared inbox may work well if one person can track each request and someone covers their absence. Consider a CRM when you regularly need to find previous conversations, divide work between colleagues or follow up quotations over several weeks.
+  </FAQItem>
+  <FAQItem question="Can I connect my current website without rebuilding it?">
+    Often, yes. Check whether your form can send submissions to another service or whether the CRM provides a form you can embed. Test one page first, including its appearance and behaviour on a phone.
+  </FAQItem>
+  <FAQItem question="Can two different people share one email address?">
+    Yes. A school, family or office may use a shared address. If that’s common among your customers, ask how staff can distinguish the people involved and review uncertain matches before combining their records.
+  </FAQItem>
+  <FAQItem question="Should every website enquiry create a sales deal?">
+    A request for opening hours may only need a reply. A request for a quotation may deserve a deal with a value and a follow-up date. Decide when a member of staff has enough information to make that distinction.
+  </FAQItem>
+  <FAQItem question="How much does website and CRM integration cost?">
+    Ask for separate figures for setup, subscriptions, expected monthly usage and ongoing support. Give suppliers the same field map and six tests. Ask what happens to the price if your busiest month has twice as many enquiries.
+  </FAQItem>
+  <FAQItem question="How do I know whether the connection is still working after launch?">
+    Give someone responsibility for checking unassigned enquiries, failed transfers and the age of the oldest waiting request. Repeat a controlled test whenever you change a form, a required CRM field or a rule that assigns work.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [HubSpot, Deduplicate records](https://knowledge.hubspot.com/records/deduplication-of-records)
+2. [Amazon Builders’ Library, Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+3. [HubSpot, Export form submissions](https://knowledge.hubspot.com/forms/export-form-submissions)
+</References>
