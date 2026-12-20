@@ -167,6 +167,27 @@ in `public/images/projects/` and are recorded under the Work entries.
 |---|---|---|---|
 | `kipeo-digital-studio-story.webp` | 1680×1200 (7:5) | 74,450 B | Cover of `building-kipeo-digital` (cards, article header); `focalPoint` 50% 50%; the mark sits within x 450–1220, y 250–890, so it stays whole in the 3:2 card crop and the wide social crop |
 
+## Local SEO for service businesses (draft, 2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 09 brief. Each was checked against the brief's image map and moved
+unchanged (no second compression) to `public/images/insights/`. Two
+suggested alt texts were revised to match the finished pictures (the team
+image shows two cleaners carrying a vacuum and a caddy; the access image
+shows a cleaner pushing a trolley towards the lift). The cover is a
+cut-paper still life with no lettering. The others are generated
+illustrations of a fictional Nairobi cleaning company, not Kipeo staff,
+clients or premises. Their teal uniforms are part of the scene, not Kipeo
+branding. They are not evidence of client work.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `local-seo-service-booking.webp` | 1680×1200 (7:5) | 96,660 B | Cover of `local-seo-for-service-businesses` (cards, article header); `focalPoint` 50% 50%; pin and door sit within x 615–1060, y 250–870, so they stay whole in the 3:2 card crop and the wide social crop |
+| `cleaning-team-service-area.webp` | 1600×900 | 208,356 B | Article image, "Check which type of Google Business Profile fits" |
+| `move-out-cleaning-service.webp` | 1600×900 | 106,660 B | Article image, "Build a service page around the questions customers ask" |
+| `local-service-building-access.webp` | 1600×900 | 145,806 B | Article image, "Does every neighbourhood need its own page?" |
+| `local-enquiry-booking-calendar.webp` | 1600×900 | 136,476 B | Article image, "Measure enquiries and bookings separately" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
