@@ -152,9 +152,13 @@ async function main() {
   check(!sitemapUrls.some((u) => u.includes("vercel.app")), "sitemap uses the production domain only");
 
   const archive = await checkPage("/insights", { kind: "archive" });
+  // Every article must be reachable from some archive page's server HTML.
+  const laterPages = [...new Set(all(archive, /href="\/insights\/page\/(\d+)"/g).map((m) => m[1]))];
+  const laterHtml = await Promise.all(laterPages.map(async (n) => (await get(`/insights/page/${n}`)).text));
+  const archiveHtml = [archive, ...laterHtml].join("\n");
   for (const url of feedUrls) {
     const href = url.replace(SITE, "");
-    check(archive.includes(`href="${href}"`), `/insights links to ${href} in its server HTML`);
+    check(archiveHtml.includes(`href="${href}"`), `the archive pages link to ${href} in their server HTML`);
   }
 
   // Card excerpts: complete sentences, never clipped or ellipsised.
