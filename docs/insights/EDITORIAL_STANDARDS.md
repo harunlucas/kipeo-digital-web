@@ -46,6 +46,19 @@ Pick the editorial **category** by what the article is about; pick the
 **primary service** by which Kipeo service a reader of this article would
 most plausibly need. They often differ, and that is fine.
 
+### Studio Insights
+
+Use Studio Insights for first-hand accounts of Kipeo projects, decisions,
+team routines and agency milestones. Include a specific moment, what the team
+did and what a reader can learn. Confirm personal details, get permission
+before naming people or sharing photos, and label prototypes and illustrative
+screens. Never invent quotes, founder history, project results or client work.
+
+Keep general planning guides in Business Systems & Automation. For a project
+story, link to its Work page for scope and status, the relevant service and
+any useful companion guide. Link back from Work only after the story is public.
+Keep /studio focused on the process clients follow.
+
 ## Accessibility
 
 - Descriptive link text; never "click here".
