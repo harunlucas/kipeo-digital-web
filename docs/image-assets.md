@@ -152,6 +152,21 @@ distribution centre, not Kipeo staff, clients or premises.
 | `faint-barcode-sample.webp` | 1600×900 | 132,974 B | Article image, "Link the finding to a work order" |
 | `dispatch-repair-verification.webp` | 1600×900 | 174,804 B | Article image, "Decide what counts as a completed repair" |
 
+## Building Kipeo Digital (draft, 2026-12-20)
+
+Cover supplied by the Kipeo team through the image inbox as WebP, named as
+in the Blog 08 brief, and copied unchanged (no second compression) to
+`public/images/insights/`; the original stays in the inbox. It is a
+cut-paper rendering of the Kipeo peak mark (the `PEAK_PATH` silhouette and
+opening in `src/components/layout/brand-mark.tsx`) on ivory card: no people,
+no office and no lettering, so it cannot be mistaken for the studio or its
+founders. The article's four inline images reuse the existing project files
+in `public/images/projects/` and are recorded under the Work entries.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `kipeo-digital-studio-story.webp` | 1680×1200 (7:5) | 74,450 B | Cover of `building-kipeo-digital` (cards, article header); `focalPoint` 50% 50%; the mark sits within x 450–1220, y 250–890, so it stays whole in the 3:2 card crop and the wide social crop |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
