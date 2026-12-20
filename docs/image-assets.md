@@ -97,6 +97,24 @@ fictional event photography business, not Kipeo staff, clients or premises.
 | `conference-photographer-coverage.webp` | 1600×900 | 149,826 B | Article image, "Does the page answer the buyer's questions?" |
 | `mobile-enquiry-usability.webp` | 1600×900 | 155,636 B | Article image, "Make the next step easy on a phone" |
 
+## Website CRM integration (draft, 2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief. Each was checked against the brief's image map, the suggested alt
+text was revised against the finished picture, and the files were moved
+unchanged (no second compression) to `public/images/insights/`. The cover,
+field-mapping and transfer images are cut-paper illustrations (embossed
+icons, no lettering); the others are illustrative photographs of a
+fictional language school, not Kipeo staff, clients or premises.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `one-contact-two-enquiries.webp` | 1680×1200 (7:5) | 153,982 B | Cover of `website-crm-integration` (cards, article header); `focalPoint` 50% 50% |
+| `language-school-two-requests.webp` | 1600×900 | 154,118 B | Article image, "One contact can make several enquiries" |
+| `crm-field-mapping.webp` | 1600×900 | 232,016 B | Article image, "Decide where each form answer belongs" |
+| `language-school-enquiry-handover.webp` | 1600×900 | 114,448 B | Article image, "Give each enquiry an owner" |
+| `crm-transfer-waiting.webp` | 1600×900 | 99,852 B | Article image, "What happens when the CRM is unavailable?" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
