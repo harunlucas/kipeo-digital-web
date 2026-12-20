@@ -14,11 +14,30 @@ remain in `public/images/draft images/`.
 
 | Web asset (`public/images/insights/`) | Inbox original | Size | Used as |
 |---|---|---|---|
-| `custom-vs-off-the-shelf-blocks.webp` | `Off-the-Shelf vs Custom-Built.webp` | 81,168 B | Cover of `custom-software-vs-off-the-shelf` (featured block, cards, article header) |
 | `business-workflow-mapping.webp` | `Mapping a business workflow by hand.webp` | 74,282 B | Cover of `how-to-plan-a-business-system` |
 
 Placement rules (cover vs `imageVariants`, focal points, frames) are in
 `docs/insights/ARTICLE_TEMPLATE.md` §5.
+
+## Custom software vs off-the-shelf revision (2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as JPEGs (the brief named
+them by their WebP file names). Each was checked against the brief's image
+map, then encoded as lossy WebP (sharp, quality 85, effort 6), the template's
+setting for photographs. They are illustrative photographs, not Kipeo staff,
+clients or premises. Originals remain in `public/images/draft images/`.
+
+| Web asset (`public/images/insights/`) | Inbox original | Pixels | Size | Used as |
+|---|---|---|---|---|
+| `software-choice-pump.webp` | `Standard versus custom pump solutions.jpg` | 1484×1060 | 181,184 B | Cover of `custom-software-vs-off-the-shelf` (featured block, cards, article header) |
+| `buyer-reviews-pump-order.webp` | `Kenyan Pump Order Review.jpg` | 1672×941 | 146,204 B | Article image, "When buying makes sense" |
+| `matching-order-invoice.webp` | `Matching purchase order and invoice.jpg` | 1672×941 | 95,528 B | Article image, "When to connect the tools you have" |
+| `last-pump-reserved.webp` | `Last pump reserved on an empty shelf.jpg` | 1672×941 | 128,580 B | Article image, "When a custom build earns its keep" |
+| `software-support-handover.webp` | `Nairobi Office Software Support Handover.jpg` | 1672×941 | 134,314 B | Article image, "Who looks after the system after launch?" |
+
+The previous cover, `custom-vs-off-the-shelf-blocks.webp`, was removed from
+`public/images/insights/`; its original (`Off-the-Shelf vs Custom-Built.webp`)
+is still in the inbox.
 
 ## SafetyOS dashboard previews (2026-12-20)
 

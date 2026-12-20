@@ -9,6 +9,7 @@ import { serviceGroups, type ServiceGroupId } from "@/content/service-groups";
 import { serviceNavLabels } from "@/content/navigation";
 import { caseStudies, statusLabelFor } from "@/content/case-studies";
 import { titleLinkClass } from "./editorial-styles";
+import { slugify } from "@/lib/mdx/rehype-insight-outline.mjs";
 
 /**
  * Editorial building blocks for Insights articles. All are Server
@@ -390,10 +391,18 @@ export function FAQ({ children }: { children: ReactNode }) {
   return <div className="mt-4 divide-y divide-neutral-200 border-y border-neutral-200">{children}</div>;
 }
 
+/**
+ * Each question gets a linkable id (`faq-` + the heading slug), so every
+ * heading in an article body has an anchor. The prefix keeps it clear of the
+ * ids the outline plugin gives `##`/`###` headings; FAQ questions are not
+ * listed in the table of contents.
+ */
 export function FAQItem({ question, children }: { question: string; children: ReactNode }) {
   return (
     <div className="py-5 [&>p:first-child]:mt-2">
-      <h3 className="text-lg font-semibold leading-snug text-paper-foreground">{question}</h3>
+      <h3 id={`faq-${slugify(question)}`} className="scroll-mt-6 text-lg font-semibold leading-snug text-paper-foreground">
+        {question}
+      </h3>
       {children}
     </div>
   );
