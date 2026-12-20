@@ -76,6 +76,24 @@ with `<ArticleImage>` once the files arrive and are checked.
 article; it stays in `public/images/insights/` until the guesthouse cover
 lands.
 
+## Website traffic but no enquiries (draft, 2026-12-20)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief. Each was checked against the brief's image map, the suggested alt
+text was revised against the finished picture, and the files were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. The cover is an illustration (cut paper on
+charcoal, no lettering); the others are illustrative photographs of a
+fictional event photography business, not Kipeo staff, clients or premises.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `website-traffic-empty-inbox.webp` | 1680×1200 (7:5) | 141,668 B | Cover of `website-traffic-but-no-enquiries` (cards, article header); `focalPoint` 50% 40% keeps the top arrows in the 3:2 card crop |
+| `test-enquiry-phone.webp` | 1600×900 | 175,220 B | Article image, "Start with the enquiry you can trace" |
+| `photography-search-intent.webp` | 1600×900 | 121,946 B | Article image, "Find out why people come to your site" |
+| `conference-photographer-coverage.webp` | 1600×900 | 149,826 B | Article image, "Does the page answer the buyer's questions?" |
+| `mobile-enquiry-usability.webp` | 1600×900 | 155,636 B | Article image, "Make the next step easy on a phone" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
