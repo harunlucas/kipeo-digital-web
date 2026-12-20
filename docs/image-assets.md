@@ -59,22 +59,25 @@ The previous cover, `business-workflow-mapping.webp`, stays in
 `public/images/insights/` because the draft fixture
 `component-reference.mdx` still uses it.
 
-## Website vs web application revision (draft, 2026-12-20)
+## Website vs web application revision (2026-12-20)
 
-The brief's image map names five photographs of a fictional Nairobi
-guesthouse (`guesthouse-web-booking.webp` cover, `guesthouse-late-arrival`,
-`guesthouse-group-enquiry`, `guesthouse-room-booking`,
-`guesthouse-company-bookings`). None was in `public/images/draft images/`
-when the draft was written, so none has been added to
-`public/images/insights/`. The draft has no `meta.image`: cards and the
-article header use the built-in `website-vs-web-application` visual until
-the new cover is approved. Placement is marked in the MDX source with
-non-rendering comments (`{/* Image N after approval: … */}`), to be replaced
-with `<ArticleImage>` once the files arrive and are checked.
+Supplied by the Kipeo team through the image inbox as WebP (four arrived
+with a " (1)" suffix, dropped on transfer). Each was checked against the
+brief's image map, the suggested alt text was revised against the finished
+picture, and the files were moved unchanged (no second compression) to
+`public/images/insights/`. They are illustrative photographs of a fictional
+Nairobi guesthouse, not Kipeo staff, clients or premises.
 
-`replacement-part-design-sketch.webp` (below) is no longer used by any
-article; it stays in `public/images/insights/` until the guesthouse cover
-lands.
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `guesthouse-web-booking.webp` | 1680×1200 (7:5) | 251,380 B | Cover of `website-vs-web-application` (cards, article header); `focalPoint` 50% 45% |
+| `guesthouse-late-arrival.webp` | 1600×900 | 175,948 B | Article image, "When a clear website is enough" |
+| `guesthouse-group-enquiry.webp` | 1600×900 | 246,270 B | Article image, "When an enquiry form works better" |
+| `guesthouse-room-booking.webp` | 1600×900 | 201,768 B | Article image, "When to add online booking or checkout" |
+| `guesthouse-company-bookings.webp` | 1600×900 | 116,974 B | Article image, "When a portal is worth the extra work" |
+
+The previous cover, `replacement-part-design-sketch.webp`, was removed from
+`public/images/insights/`; no article uses it.
 
 ## Website traffic but no enquiries (draft, 2026-12-20)
 
