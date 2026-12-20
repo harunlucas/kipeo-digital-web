@@ -59,6 +59,23 @@ The previous cover, `business-workflow-mapping.webp`, stays in
 `public/images/insights/` because the draft fixture
 `component-reference.mdx` still uses it.
 
+## Website vs web application revision (draft, 2026-12-20)
+
+The brief's image map names five photographs of a fictional Nairobi
+guesthouse (`guesthouse-web-booking.webp` cover, `guesthouse-late-arrival`,
+`guesthouse-group-enquiry`, `guesthouse-room-booking`,
+`guesthouse-company-bookings`). None was in `public/images/draft images/`
+when the draft was written, so none has been added to
+`public/images/insights/`. The draft has no `meta.image`: cards and the
+article header use the built-in `website-vs-web-application` visual until
+the new cover is approved. Placement is marked in the MDX source with
+non-rendering comments (`{/* Image N after approval: … */}`), to be replaced
+with `<ArticleImage>` once the files arrive and are checked.
+
+`replacement-part-design-sketch.webp` (below) is no longer used by any
+article; it stays in `public/images/insights/` until the guesthouse cover
+lands.
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
