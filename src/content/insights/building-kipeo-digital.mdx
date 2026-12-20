@@ -1,0 +1,288 @@
+export const meta = {
+  id: "INS-2026-008",
+  title: "Building Kipeo Digital: The Story Behind Our Agency",
+  seoTitle: "Building Kipeo Digital: Our Story",
+  description: "Meet the Nairobi team behind Kipeo Digital through the decisions that shaped BushLite WiFi, SafetyOS, a CNC learning tool and our own website.",
+  excerpt: "Our contact form showed a green tick and a failed enquiry at the same time. That small contradiction says a lot about why we started Kipeo.",
+  intro: "Two co-founders, a shared urge to solve problems and a lesson from our own contact form.",
+  image: {
+    src: "/images/insights/kipeo-digital-studio-story.webp",
+    width: 1680,
+    height: 1200,
+    alt: "The Kipeo peak mark cut from teal paper, a summit with a lower shoulder and a triangular opening, set on textured ivory card.",
+    focalPoint: "50% 50%",
+  },
+  category: "studio-insights",
+  primaryService: "software-and-business-systems",
+  secondaryServices: [
+    "websites-and-commerce",
+    "operational-and-technical-software",
+  ],
+  tags: [
+    "Kipeo Digital",
+    "Nairobi digital agency",
+    "studio stories",
+    "software design",
+  ],
+  publishedAt: "2026-12-20",
+  status: "draft",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "What keeps sending your team back to the phone?",
+    body: "Tell us about the last time someone had to chase a piece of information your business already had. We’d like to hear what happened.",
+  },
+};
+
+What brought the two of us together was a shared urge to solve problems.
+
+There’s a particular kind of problem that interests us. Someone has done everything you asked of them. They’ve filled in the form, paid the invoice or uploaded the evidence. Then they have to pick up the phone to find out whether anything happened.
+
+We found a good example on our own website.
+
+The green tick said “Success!” Underneath it, our own website said, “We couldn’t send your enquiry.”
+
+Both messages were telling the truth.
+
+The security check had passed. The email carrying the enquiry to Kipeo Digital hadn’t gone through. Anyone trying to reach us could have spent ten minutes explaining a project, clicked Send and been left wondering whether to write the whole thing again.
+
+We found that combination on our own contact form while testing the site. It’s an uncomfortable way to introduce a digital agency. It’s also a fair place to begin our story.
+
+We’re Kipeo Digital, a software and digital engineering team based in Nairobi, Kenya. We build websites, business systems and tools that connect the different parts of an organisation. Some of the most interesting work starts in the small gap between two things that appear to be working.
+
+## Why we chose the name Kipeo
+
+[Our name](/about) draws on a Kiswahili word associated with a peak or apex. We took a simple idea from it. Each project should give us a reason to raise the standard of the next one.
+
+You can see the peak in our mark. You can also see what the name asks of us in a detail as ordinary as the sentence underneath a form.
+
+When a person presses Send, what have we earned the right to tell them?
+
+We could tell them their browser passed a check. We could tell them an email service accepted a message. We could tell them a member of the team has read it. Those are three different events. Only the last one involves a person at Kipeo actually reading their words.
+
+Choosing the right sentence means understanding what happens after someone clicks. That takes us from the design of a page into the software behind it, then out to the person responsible for the next step.
+
+That’s where our interests in design, software and the day-to-day running of a business come together.
+
+## What our own contact form taught us
+
+The first clue was a security check that couldn’t connect. We’d moved from an earlier web address to kipeodigital.com. The address listed for the check still belonged to the earlier site.
+
+We updated it. The check passed. Then we sent another enquiry.
+
+That was when the green tick and the red message appeared together.
+
+This time the request had travelled further. The email service had refused it. We could have spent the afternoon adjusting the security check and still ended up with an empty inbox.
+
+The two errors looked similar from the visitor’s side. They needed different fixes behind the scenes.
+
+There was a third problem hiding in the little button labelled “Try again”. The first attempt had already used the result of the security check. The form needed a fresh check before it could try again. Otherwise, we were inviting people to repeat an action that couldn’t succeed.
+
+We changed how the form handles a retry. We also separated the email that brings the enquiry to our team from the acknowledgement that goes back to the visitor.
+
+Why does that matter? Imagine we receive your project description but the acknowledgement fails. If we tell you the whole submission failed, you might send it again. You might even rewrite it, wondering whether something you wrote caused the problem.
+
+We want you to know when there’s no need to resend it.
+
+That small incident made its way into our editorial work. In [our guide to website traffic and missing enquiries](/insights/website-traffic-but-no-enquiries), the first thing we suggest is sending a message from your phone and following it all the way to the person who answers it.
+
+## The person who needs WiFi has one question
+
+Open the guest side of [BushLite WiFi](/work/bushlite-wifi) and the first thing you’ll notice is how little of the system a guest needs to see.
+
+If you’ve already been given a voucher, you want to enter the code and get online. You probably have very little interest in how the hotspot operator keeps track of packages or who else is using the network.
+
+<ArticleImage
+  src="/images/projects/bushlite-wifi/bushlite-customer-portal.webp"
+  width={1536}
+  height={1024}
+  alt="A phone shows the BushLite WiFi voucher field and connect button."
+  caption="BushLite WiFi guest portal concept. A guest with a voucher can go straight to the code field."
+  enlarge
+/>
+
+From the operator’s side, those details matter. Someone has to issue vouchers, decide which packages are available and see how many sessions are active across the access points.
+
+Both people are using BushLite. Give them the same screen and one of them will spend time looking past information intended for somebody else.
+
+That sounds obvious with a guest and a hotspot operator. It gets harder inside a business. A receptionist, a branch manager and a finance officer may all open the same booking. Each person recognises the customer’s name. Each has a different reason for opening the record.
+
+When we look at a proposed screen, one question helps us decide what deserves the most space. What did this person come here to do?
+
+For the guest, the answer fits inside a single box. Getting that box to work takes a voucher system, package rules and a way to keep track of the session once the guest connects.
+
+BushLite reached a working Version 1.0. Its testing included voucher redemption, concurrent sessions and bandwidth sharing. The portal demonstration in the case study is labelled as a simulation. Some of the work involved in connecting the software to network equipment is still developing.
+
+We want someone looking through our portfolio to be able to tell those things apart.
+
+## Why SafetyOS has two very different dashboards
+
+When we reviewed how we were showing SafetyOS on the Kipeo website, we had a view of the administrator’s dashboard. It showed the breadth of the system. It left an important question unanswered.
+
+What would I see if somebody assigned me a task?
+
+We wanted the second image to answer that question. We put the administrator’s view alongside the user’s own dashboard.
+
+<ArticleImage
+  src="/images/projects/hse-management-system/safetyos-admin-dashboard.webp"
+  width={1448}
+  height={965}
+  alt="SafetyOS administrator preview showing recent hazard reports with their risk and status, an overdue corrective action and no inspections in progress."
+  caption="The administrator’s view. This is an illustrative preview using demonstration data."
+  enlarge
+/>
+
+Look at the first screen as the person responsible for several workplaces. You may want to know which actions are overdue, where findings are still open and which items need somebody to step in.
+
+Now put yourself in the position of the person who has just been asked to deal with one of those findings. You need to find your task, understand what’s expected and see where to submit your response.
+
+<ArticleImage
+  src="/images/projects/hse-management-system/safetyos-user-dashboard.webp"
+  width={1672}
+  height={941}
+  alt="SafetyOS user dashboard showing assigned actions and recent hazard reports."
+  caption="The user’s view brings personal tasks and reports together. The records shown are illustrative."
+  enlarge
+/>
+
+There’s a temptation when presenting software to lead with the screen that contains the most information. It makes for a busy portfolio image. A person who only needs to act on one item might reasonably ask why they have to search an entire organisation to find it.
+
+The second dashboard gives us a way to talk about responsibility. What can this person see? What can they change? What happens after they’ve done their part?
+
+### The difference between submitting evidence and closing a finding
+
+In SafetyOS, a person assigned a corrective action can respond and provide evidence. A safety officer reviews that evidence. They can verify it or send it back. If a finding has several actions, all of them have to be verified before the finding closes.
+
+Think about the difference between two messages a colleague might receive.
+
+> I’ve uploaded the evidence.
+
+> I’ve checked the evidence and accepted the work.
+
+Both are useful. They come from different people, at different points in the job. If we gave the first person a button that closed the entire finding, we’d lose the second decision.
+
+A button can look like a small design choice. In this case, deciding who gets that button means deciding who can finish a piece of work on behalf of everyone else.
+
+The [SafetyOS case study](/work/hse-management-system) follows a finding through six stages. At the time of writing, the project is nearing completion. The dashboards shown here are illustrative previews with demonstration data. Some menu items in the previews extend beyond the current build.
+
+## A learning tool where the answer needs an explanation
+
+With BushLite, we want the person entering a voucher to get on with their day. Our CNC learning system gives us almost the opposite design problem.
+
+A student learning computer numerical control, or CNC, needs to understand how a machining task becomes a set of instructions. If the software produces an answer and hides all the working, it may have removed the part the student came to learn.
+
+<ArticleImage
+  src="/images/projects/cnc-learning-system/cnc-pocket-toolpath-simulation.webp"
+  width={1536}
+  height={1024}
+  alt="CNC learning system concept showing a toolpath over a recessed pocket in a workpiece."
+  caption="A visual concept for our research prototype. The simulation is for teaching, not machine operation."
+  enlarge
+/>
+
+One of the tasks in the research prototype involves a small aluminium block with a pocket and a drilled hole. A pocket is a recess cut into the material. On the screen, a learner can follow the path a tool would take to create it.
+
+There’s another part of the exercise that we find just as interesting. The student can look at a value in the generated instructions and trace it back to a calculation.
+
+An instructor can then ask a more useful question than “Did you get the same answer as the screen?”
+
+Which input would you change if the tool were different? What else would change with it?
+
+The value of the software here depends on what the learner can inspect, question and explain. That’s why the reasoning has a place in the interface.
+
+The [CNC learning system](/work/cnc-learning-system) is a research prototype in active development. Its examples use teaching data. The generated instructions are educational, and the prototype doesn’t establish that the approach improves learning outcomes. That’s a question for research.
+
+Putting this project beside BushLite changes how we think about simplicity. Sometimes a good screen gets out of the way. Sometimes it gives you a reason to stop and look closer.
+
+## What we ask to see before we start a project
+
+If we were meeting you for the first time, we’d be interested in a recent piece of work that took longer than it should have.
+
+You might bring a blank inspection sheet. You might have a screenshot of a booking that two people tried to change at the same time. You might simply remember the last occasion when someone called to ask for information you were sure you’d already sent.
+
+Take a recurring question like “Has the deposit been paid?”
+
+Sales can show us the accepted proposal. Finance can show us the payment. The project manager can show us the list they use to decide which work starts on Monday.
+
+At that point we’d want to know which of those records the project manager was looking at when they asked the question.
+
+A better connection to the accounts package might help. Sometimes a change to the shared list is enough. In other cases, the team needs a separate decision about whether work can start before a payment arrives.
+
+That example is fictional. If it sounds familiar, we’ve turned it into [a business system planning guide with a one-page brief](/insights/how-to-plan-a-business-system).
+
+The brief is useful because it gives both sides something specific to disagree about. You can point to a sentence and say, “Actually, the branch manager approves that.” We’d much rather find that out while we’re editing a paragraph than after your team has tried to use the finished screen.
+
+## What a working review looks like
+
+There’s a difference between watching us demonstrate a booking and trying to change one yourself.
+
+In a demonstration, we know where the controls are. We know which date is available and which sample customer has a complete record. We can make the route through the software look very short.
+
+When you take over, you may start somewhere else entirely.
+
+You might search by phone number because customers rarely have their booking reference to hand. You might open yesterday’s list because that’s where you remember seeing the name. You might need to leave the screen halfway through to check something with a colleague.
+
+Those choices tell us what a normal day asks of the software.
+
+Our [Studio page](/studio) sets out the stages of a project and what you can review at each one. During the build, we want you to have a working version you can try with a task you recognise.
+
+Before launch, we also need to talk about the less visible parts of the job. Who has access to the accounts behind the website? Who receives a message when something fails? What will your team do if the person who normally checks the inbox is away?
+
+Our own contact form gave us a useful reminder of how quickly those questions become practical.
+
+## Why we made room for Impact Build
+
+Some of the problems we’re interested in happen in organisations with very little money available for software.
+
+One example we use to explain [Kipeo Impact Build](/impact-build) is a volunteer programme. Requests arrive by phone and email. Two coordinators follow up with the same person because neither can see that the other has already replied.
+
+Imagine being the volunteer receiving both calls. You might start to wonder whether anyone recorded the first conversation.
+
+A small shared list showing who owns each request and whether they’ve replied could make a difference. The example is illustrative. It isn’t a story about a selected organisation.
+
+Through Impact Build, we may choose one organisation or purpose-led initiative each year. For a selected project, we agree on a defined piece of work and waive our development fee for that scope. The organisation covers any third-party costs it approves, such as a domain or hosting.
+
+We want the people who take over the project to understand what it will take to keep it running. That conversation belongs near the beginning, especially when money is tight.
+
+## Building from Nairobi
+
+We want to build a trusted African technology company from Nairobi. That means earning the confidence of people who can sit down with us here in Kenya and people who may only ever meet us through a screen.
+
+One part of that ambition is being clear about what someone can expect from us before we’ve ever met. You should be able to look at a project and see which parts work, which parts are still being developed and which images illustrate an idea.
+
+You should also be able to see a little of how we make decisions.
+
+That’s what we want to use Studio Insights for. Our project pages give you the scope and status of the work. Here we can spend a few minutes on a single decision, such as why we put a second dashboard on a page or what we learned from a button that didn’t work the second time.
+
+There’s a lot more to tell about the people behind those decisions. We’d like to bring their own accounts into this space as we go.
+
+For now, think back to that green tick.
+
+We knew what it meant because we could look behind the page. A visitor couldn’t. They had every reason to read “Success” as the answer to the one question they cared about.
+
+Did you get my message?
+
+That’s the question we should have been answering all along.
+
+## Questions about working with Kipeo
+
+<FAQ>
+  <FAQItem question="Where is Kipeo Digital based?">
+    We’re based in Nairobi, Kenya, and work with organisations locally and internationally. If your team works across time zones, tell us who needs to be involved in reviews so we can discuss a practical schedule.
+  </FAQItem>
+  <FAQItem question="Can we bring you an existing website or business system?">
+    Yes. Show us where the current setup makes work difficult. We can discuss whether a change to the existing tool, a connection between systems or a new build makes sense.
+  </FAQItem>
+  <FAQItem question="Are the projects on the Work page all client deployments?">
+    No. Our portfolio includes systems work and a research prototype. Each case study explains the stage of the project and identifies illustrative material. Ask us about the particular feature you’re interested in.
+  </FAQItem>
+  <FAQItem question="What should we prepare for the first conversation?">
+    A short description of the problem, who it affects and one example is enough to begin. Remove private information from any samples. Please leave out passwords and account credentials.
+  </FAQItem>
+  <FAQItem question="Will we be able to try the software before launch?">
+    Yes. We plan reviews around the agreed milestones. Bring a task your team performs regularly so you can see whether the working version fits the way you do it.
+  </FAQItem>
+  <FAQItem question="Does Kipeo offer support after launch?">
+    We agree on maintenance and support as part of the project arrangements. We also provide a handover guide. If a later request goes beyond the agreed scope, we quote for it before starting that work.
+  </FAQItem>
+</FAQ>
