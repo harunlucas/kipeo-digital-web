@@ -53,8 +53,8 @@ function draftSlugs() {
     .filter((f) => f.endsWith(".mdx"))
     .filter((f) => {
       const source = fs.readFileSync(path.join(dir, f), "utf8");
-      const status = source.match(/status:\s*"(\w+)"/)?.[1];
-      const date = source.match(/publishedAt:\s*"([\d-]+)"/)?.[1] ?? "";
+      const status = source.match(/"?status"?:\s*"(\w+)"/)?.[1];
+      const date = source.match(/"?publishedAt"?:\s*"([\d-]+)"/)?.[1] ?? "";
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi" }).format(new Date());
       return status !== "published" || date > today;
     })
