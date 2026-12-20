@@ -300,7 +300,7 @@ export type Insight = InsightSummary & {
 /* ------------------------------------------------------------------ */
 
 /** Cards per archive page (/insights, /insights/page/2, …). */
-export const INSIGHTS_PAGE_SIZE = 9;
+export const INSIGHTS_PAGE_SIZE = 6;
 
 /** Average adult silent-reading speed for non-fiction, used for reading time. */
 export const READING_WORDS_PER_MINUTE = 225;
