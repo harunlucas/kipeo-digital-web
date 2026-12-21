@@ -1,0 +1,270 @@
+export const meta = {
+  id: "INS-2026-014",
+  title: "Payment successful but no order? What online stores should check",
+  seoTitle: "Payment successful but no order? A guide for shops",
+  description: "Trace a missing order from payment to dispatch. Learn how to check payment status, avoid duplicate shipments and keep customers informed.",
+  excerpt: "Four payments, four orders and two customers with a problem. A record shop’s sales report shows how easily a paid order can disappear.",
+  intro: "Follow a limited-edition record from checkout to the packing bench and learn how to find a missing order before the last copy sells.",
+  image: {
+    src: "/images/insights/payment-no-order-blue-vinyl.webp",
+    width: 1680,
+    height: 1200,
+    alt: "A cobalt-blue vinyl record lies beside an open, empty cardboard mailer on a red background.",
+    focalPoint: "50% 50%",
+  },
+  category: "integrations-infrastructure",
+  primaryService: "integration-deployment-and-support",
+  secondaryServices: [
+    "websites-and-commerce",
+  ],
+  tags: [
+    "payment integration",
+    "missing orders",
+    "e-commerce",
+    "payment reconciliation",
+  ],
+  publishedAt: "2026-12-21",
+  status: "published",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "Where do orders go missing in your store?",
+    body: "Tell Kipeo Digital which checkout and fulfilment tools you use and where the order trail ends. Leave out customer details. We can help trace the gap and test the fix.",
+  },
+};
+
+“Please don’t refund me. I just want to know if I got the record.”
+
+A customer has stayed up late to buy a limited pressing from an independent record shop. The bank app shows a payment of US$48. The shop’s website sent her back to an empty basket. There’s no order number, no email and, by morning, no stock left.
+
+The person answering her message has a difficult choice. If they tell her to buy again, she might pay twice. If they promise a copy, they might be promising somebody else’s record.
+
+This fictional shop has two questions to answer. **What happened to the payment, and what happened to the last copy?** The answers live in different places.
+
+If you’re dealing with a missing order right now, start with the payment provider’s record. Match it to the checkout, check whether anything has already gone to the warehouse and give one person responsibility for the case. Hold off on asking the customer to pay again while the first attempt is unresolved.
+
+## What to check in the first 15 minutes
+
+Fifteen minutes is a useful target for the first round of checks. Some payment methods take longer to confirm. You can still give the customer a useful update while you wait.
+
+### Find the right payment
+
+Ask for the email used at checkout, the amount, the currency and the approximate time of purchase, including the time zone. If the customer has a merchant reference, ask for that too. Keep the conversation in your usual private support channel.
+
+A customer should never need to send a full card number, security code, password or one-time passcode to help you find an order. If you already have a reference that identifies the purchase, use it first.
+
+Open the payment provider’s merchant dashboard. If you sell through several stores, check which account took the payment. An order placed just after midnight in Tokyo may appear under the previous day in a London report.
+
+On release day, dozens of buyers may have paid US$48. Matching the amount and time alone could put the wrong name on the last parcel. Look for the checkout reference that connects the payment to the store.
+
+### Search beyond the orders screen
+
+Clear any filters that hide unpaid, archived or cancelled orders. Check guest purchases as well as customer accounts. Look for an unfinished checkout, a stock reservation and a packing request.
+
+A useful first pass looks like this.
+
+| Where to look | What to establish |
+| --- | --- |
+| Payment provider | Current status, amount, currency and unique payment reference |
+| Store checkout | Basket contents, checkout reference and the delivery option selected |
+| Order records | Whether an order exists under another status or email address |
+| Inventory | Whether the item is still held for this checkout |
+| Warehouse or delivery partner | Whether a packing job, parcel or dispatch already exists |
+| Email service | Whether a confirmation was attempted and where it went |
+
+<ArticleImage
+  src="/images/insights/record-shop-payment-trace.webp"
+  width={1600}
+  height={900}
+  alt="A record shop employee compares a checkout reference with a payment record at the counter."
+/>
+
+If another colleague is investigating, agree who will take the next action. Two helpful people can independently create the same replacement order.
+
+## Does a bank notification mean the payment succeeded?
+
+A bank notification tells you what the customer saw. It may appear while the merchant is still waiting for a final result.
+
+For example, a card issuer can authorise a payment and set money aside before the merchant collects it. That collection step is called capture. Some shops capture automatically. Others wait until they’re ready to ship.
+
+The labels vary by provider and payment method. [Adyen’s guide to payment result codes](https://docs.adyen.com/online-payments/build-your-integration/payment-result-codes/) gives examples of results that still need further action or confirmation.
+
+| What you find | What to check next |
+| --- | --- |
+| No matching payment | Check the merchant account, date range, currency and alternative checkout methods. Escalate an unexplained discrepancy to the provider. |
+| Pending or processing | Follow the provider’s process for a final update. Tell the customer when you’ll check again. |
+| Authorised, awaiting capture | Check the shop’s capture policy and whether stock is reserved before acting. |
+| Paid or captured | Match the payment to the basket and verify whether the order already exists or has shipped. |
+| Failed or cancelled | Check for another successful or pending attempt before suggesting a fresh checkout. |
+| Refunded or reversed | Check the amount, date and reason. Explain the confirmed status without promising when the bank will display it. |
+
+A single checkout can contain several attempts. Read the sequence. The customer may have tried a card, switched to a wallet and completed the purchase there. Finding the failed card attempt first doesn’t settle the question.
+
+## Why can a payment succeed without an order?
+
+Imagine two messages leaving the payment provider. One returns the shopper to the store. The other tells the store’s software what happened.
+
+The second message often travels through a **webhook**. That’s an update one service sends directly to another when something changes. It can arrive even if the shopper has closed the browser.
+
+The two messages can take different routes and arrive at different times. A shop that relies entirely on the customer reaching a thank-you page can miss a sale when the customer loses their connection. [Stripe’s guidance on fulfilling Checkout orders](https://docs.stripe.com/checkout/fulfillment) describes how to handle that gap.
+
+Even when the update reaches the store, there’s still work to do. The store has to identify the basket, record the payment, apply the stock rules and make the order available to the people who pack it.
+
+### Follow one purchase through the shop
+
+Here’s the record shop’s timeline. We’ve put every entry in UTC so the team can compare logs from different systems. The references and times are invented.
+
+| Time in UTC | What the team finds |
+| --- | --- |
+| 20:00:04 | Checkout C184 reserves one blue vinyl record for ten minutes |
+| 20:01:11 | The payment provider records a captured US$48 payment linked to C184 |
+| 20:01:13 | The store receives the payment update and places it in a queue |
+| 20:01:14 | The background task stops because the store no longer recognises the delivery option |
+| 20:10:04 | The stock reservation expires because the order was never confirmed |
+| 20:11:22 | The shop allocates the released copy to another completed order |
+
+<ArticleImage
+  src="/images/insights/blue-vinyl-last-copy.webp"
+  width={1600}
+  height={900}
+  alt="A shop assistant checks the gap behind a blue divider in a rack of records."
+/>
+
+The payment provider shows that the store received its message. The warehouse has nothing under C184. Both reports are accurate.
+
+The clue is the delivery option. Earlier that day, the shop renamed an international shipping service. A basket created with the old option could still reach payment, but the software that created orders could no longer match it to a delivery service.
+
+A developer could fix that mismatch in minutes and still leave the first customer without a record. The last copy now belongs to another confirmed order. Someone needs to check physical stock and any release-day allocation rules before promising a replacement.
+
+## Recover the order without sending it twice
+
+Start with the last step you can prove succeeded. That tells you which part of the purchase needs attention.
+
+### The order exists and only the email is missing
+
+Check that the customer can access the order through the store’s usual account or guest-order process. Confirm the recipient through your normal verification procedure before resending anything.
+
+If the original email bounced, correct the address through the approved process. If the message is waiting in a queue, check whether it will still go out. Creating a second order to trigger a fresh email can also create a second packing slip.
+
+### Payment is confirmed and stock is still available
+
+Check the original basket, amount, currency, delivery address and shipping option. Make sure there’s no existing dispatch or automatic recovery already in progress.
+
+Use the store’s supported recovery procedure to finish the original purchase. Link the recovered order to the existing payment. The customer has already paid, so the recovery should never start a fresh charge.
+
+Before closing the case, check for one confirmed order, the right stock movement and the expected number of shipments. A single order may legitimately ship in several parcels.
+
+### Payment is confirmed and the item has sold out
+
+The shop needs to find out what it can honestly offer. Is a spare copy available? Has the distributor confirmed another allocation? Would a later pressing be a different edition?
+
+For a collector, a black reissue and a numbered blue pressing are different products. Ask before substituting. Explain the available remedies and follow the rules that apply to the sale. If the shop issues a refund, record it against the original payment and check that a delayed update can’t send the parcel afterwards.
+
+### The warehouse already has the order
+
+Call up the packing reference. A shipping label may have been printed without the parcel leaving the building. Check the actual dispatch status before you decide whether to resend anything.
+
+If the warehouse already shipped the record, repair the missing link between the order and the shipment. Send the customer the verified tracking details through the usual channel.
+
+<ArticleImage
+  src="/images/insights/record-mailer-dispatch.webp"
+  width={1600}
+  height={900}
+  alt="A packing assistant scans a sealed record mailer beside a stack of outgoing parcels."
+/>
+
+## What to say to the customer
+
+The first reply should tell the customer what you know, what you’re checking and when they’ll hear from you. Give a time your team can meet. Spell out the date and time zone for an international customer.
+
+Here’s a first reply while the payment is still being checked.
+
+> Hi Lina, I’ve found your checkout for the blue pressing. I’m checking the payment with our provider and asking the warehouse whether a copy was set aside. Please hold off on placing another order while I check. I’ll email you by 14:00 UTC on 8 May, even if I’m still waiting for an answer.
+
+And here’s a follow-up if the shop confirms payment but can’t supply that edition.
+
+> Hi Lina, we received your US$48 payment. Your order stopped before it reached our packing team, and we’ve checked the shelves. We don’t have another blue copy. I’m sorry we let you down. I’ve issued a full refund to your original payment method and sent the refund receipt separately. If you’d like, I can also let you know if the distributor releases more copies.
+
+Use the second message only after the refund has actually been issued and the receipt sent. If the provider still shows a request in progress, say that instead.
+
+When several customers report the same problem, look for a shared detail. A particular delivery service, currency or payment method can narrow the search. If one checkout option keeps taking payments for orders the shop can’t create, pause that option while the team investigates.
+
+## Find missing orders before customers contact you
+
+Ask the person who closes the day’s sales to compare the payment list with the order list. This is often called reconciliation. The useful part is finding the individual purchases that don’t line up.
+
+Here’s a small example. Assume every record costs US$48 including delivery, each checkout should produce one order, and there are no split payments or refunds.
+
+| Checkout | Captured payments | Confirmed orders | What needs attention |
+| --- | ---: | ---: | --- |
+| C181 | 1 | 1 | Nothing |
+| C182 | 1 | 2 | Check for a duplicate packing request |
+| C183 | 1 | 1 | Nothing |
+| C184 | 1 | 0 | Find the paid checkout with no order |
+| Total | 4 | 4 | Two checkouts need review |
+
+<ArticleImage
+  src="/images/insights/duplicate-record-order.webp"
+  width={1600}
+  height={900}
+  alt="Two identical blue records sit at one packing station while the adjacent mailer is empty."
+/>
+
+Both reports show four transactions worth US$192. If the owner compares only the totals, the day looks perfect.
+
+The duplicate and the missing order cancel each other out on paper. On the packing bench, one customer could get two records and another could get none.
+
+Match the records using the purchase references. Compare amounts in the original currency before looking at bank deposits, which may combine several sales and reflect fees or currency conversion. Keep refunds, partial payments and split orders visible so expected differences don’t overwhelm the list.
+
+For a small shop, a daily review may be a reasonable starting point. For a limited release with ten-minute stock holds, a daily report arrives too late. Ask for a warning when a paid checkout remains unconfirmed close to the reservation deadline. Give someone the authority to investigate before the stock returns to sale.
+
+If the team already handles website enquiries in another system, our guide to [connecting a website to a CRM](/insights/website-crm-integration) explains how shared references can help staff follow a request across tools.
+
+## Six tests to run with your developer
+
+Use a test store, sandbox payments and a warehouse connection that can’t dispatch real goods. Ask to see the final records after each test. Watching the checkout page alone will miss most of the problems in this article.
+
+| Test | Expected result |
+| --- | --- |
+| Close the browser immediately after payment | A confirmed payment still reaches the order process |
+| Deliver the same payment update twice | The second delivery creates no additional order, stock deduction or shipment |
+| Start with a pending payment that later succeeds | The store waits for the required confirmation and completes the purchase once |
+| Make the warehouse connection temporarily unavailable | The order remains visible to staff and can be sent for packing when the connection recovers |
+| Retire a delivery option while a basket is open | The store offers a valid choice before payment or flags the paid exception for prompt review |
+| Send a delayed payment update after a completed refund | The refunded purchase stays closed and nothing ships |
+
+Both [Stripe](https://docs.stripe.com/webhooks) and [Adyen](https://docs.adyen.com/development-resources/webhooks/handle-webhook-events/) document duplicate notifications. Ask your developer how the shop recognises work it has already completed. You may hear the word *idempotency*. In this example it means the same request can be processed again without creating another sale.
+
+Keep these tests for the next time you change a shipping partner, redesign checkout or add a payment method. For the steps customers see before paying, use our [e-commerce conversion guide](/insights/ecommerce-conversion-rate). For the internal decisions about who handles exceptions, see [how to plan a business system](/insights/how-to-plan-a-business-system).
+
+One final question is worth asking at the end of the demo. “If this happened at midnight, who would know before the last copy went back on sale?”
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Should a customer try paying again if the order page freezes?">
+    First check whether the previous attempt succeeded or is still pending. If you’re the shopper, contact the store through its official support channel with the time, amount and reference. Wait for clarification before starting another payment.
+  </FAQItem>
+  <FAQItem question="Can payment succeed even if the customer never sees a confirmation page?">
+    Yes. A customer can lose their connection after payment. The store needs a way to confirm what happened independently of the browser returning to the website.
+  </FAQItem>
+  <FAQItem question="Does a missing email mean the order failed?">
+    No. The order may already be in the packing queue. Check the order record and email delivery history separately before taking any action.
+  </FAQItem>
+  <FAQItem question="Why did the payment provider mark the notification as delivered?">
+    The store may have acknowledged receipt before a separate task finished creating the order. Check the processing history after receipt, including any failed background work.
+  </FAQItem>
+  <FAQItem question="How long should a shop wait before investigating a pending payment?">
+    Start checking as soon as the customer contacts you. The time to a final result depends on the payment method and provider. Check the relevant guidance, agree on a follow-up time and consider whether a stock hold is about to expire.
+  </FAQItem>
+  <FAQItem question="Do small shops need custom software to catch missing orders?">
+    Start with the exception reports, payment history and alerts your platform already offers. A simple comparison by reference may be enough. Consider an integration when the team can’t catch problems before the next dispatch or stock release.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [Adyen, Payment result codes](https://docs.adyen.com/online-payments/build-your-integration/payment-result-codes/)
+2. [Stripe, Fulfil orders after Checkout](https://docs.stripe.com/checkout/fulfillment)
+3. [Stripe, Receive payment events through webhooks](https://docs.stripe.com/webhooks)
+4. [Adyen, Handle webhook events](https://docs.adyen.com/development-resources/webhooks/handle-webhook-events/)
+</References>
