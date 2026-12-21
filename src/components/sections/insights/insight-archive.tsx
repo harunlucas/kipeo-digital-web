@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -23,28 +23,70 @@ import { cardGridColumns, cardGridGaps } from "./editorial-styles";
  * filtered instantly in the browser. The state is mirrored into `?q=` and
  * `?category=` with `history.replaceState` so a filtered view can be shared;
  * those URLs canonicalise to /insights and add no indexable pages.
+ *
+ * The crawlable pages hold INSIGHTS_PAGE_SIZE cards (the desktop grid). On
+ * smaller screens the default view pages through the archive in the
+ * browser instead: 3 cards on mobile, 4 (a 2×2 grid) on tablet, starting at
+ * this URL's first card.
  */
 
 type Props = {
   all: InsightSummary[];
+  /** The archive without the featured article: every page's cards. */
+  rest: InsightSummary[];
   pageItems: InsightSummary[];
   categories: (InsightCategory & { count: number })[];
   page: number;
   pageCount: number;
 };
 
-const RESULTS_STEP = INSIGHTS_PAGE_SIZE;
 const pageHref = insightsPageHref;
 
-export function InsightArchive({ all, pageItems, categories, page, pageCount }: Props) {
+/** Tailwind's `sm` and `lg` breakpoints. */
+const TABLET_QUERY = "(min-width: 640px)";
+const DESKTOP_QUERY = "(min-width: 1024px)";
+const MOBILE_PAGE_SIZE = 3;
+const TABLET_PAGE_SIZE = 4;
+
+function subscribeToViewport(onChange: () => void) {
+  const queries = [window.matchMedia(TABLET_QUERY), window.matchMedia(DESKTOP_QUERY)];
+  queries.forEach((mql) => mql.addEventListener("change", onChange));
+  return () => queries.forEach((mql) => mql.removeEventListener("change", onChange));
+}
+
+function viewportPageSize(): number {
+  if (window.matchMedia(DESKTOP_QUERY).matches) return INSIGHTS_PAGE_SIZE;
+  if (window.matchMedia(TABLET_QUERY).matches) return TABLET_PAGE_SIZE;
+  return MOBILE_PAGE_SIZE;
+}
+
+/** Cards per page for this screen; the server (and first render) uses the desktop size. */
+function usePageSize(): number {
+  return useSyncExternalStore(subscribeToViewport, viewportPageSize, () => INSIGHTS_PAGE_SIZE);
+}
+
+export function InsightArchive({ all, rest, pageItems, categories, page, pageCount }: Props) {
+  const pageSize = usePageSize();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<InsightCategoryId | null>(null);
-  const [limit, setLimit] = useState(RESULTS_STEP);
+  /** Search results show this many screens' worth of cards ("Show more results" adds one). */
+  const [steps, setSteps] = useState(1);
+  /** Index of the first card in the default view; starts at this URL's first card. */
+  const [offset, setOffset] = useState((page - 1) * INSIGHTS_PAGE_SIZE);
+  const clientPaging = pageSize !== INSIGHTS_PAGE_SIZE;
+  const viewPageCount = clientPaging ? Math.max(1, Math.ceil(rest.length / pageSize)) : pageCount;
+  const viewPage = clientPaging ? Math.min(Math.floor(offset / pageSize) + 1, viewPageCount) : page;
   const deferredQuery = useDeferredValue(query);
   const inputId = useId();
   const statusId = useId();
   const resultsRef = useRef<HTMLHeadingElement>(null);
   const hydratedFromUrl = useRef(false);
+
+  const goToViewPage = (number: number) => {
+    setOffset((number - 1) * pageSize);
+    resultsRef.current?.focus({ preventScroll: true });
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  };
 
   // Restore a shared filtered view (?q= / ?category=) once, after hydration,
   // so the server HTML always matches the default state.
@@ -76,9 +118,14 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
   }, [deferredQuery, category]);
 
+  const defaultItems = useMemo(
+    () => (clientPaging ? rest.slice((viewPage - 1) * pageSize, viewPage * pageSize) : pageItems),
+    [clientPaging, rest, viewPage, pageSize, pageItems],
+  );
+
   const results = useMemo(
-    () => (filtering ? filterInsights(all, { query: deferredQuery, category }) : pageItems),
-    [filtering, all, deferredQuery, category, pageItems],
+    () => (filtering ? filterInsights(all, { query: deferredQuery, category }) : defaultItems),
+    [filtering, all, deferredQuery, category, defaultItems],
   );
 
   // Report a search once typing settles (no query text is sent, only the count).
@@ -91,21 +138,21 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
     return () => window.clearTimeout(timer);
   }, [deferredQuery, category, results.length]);
 
-  const shown = filtering ? results.slice(0, limit) : results;
+  const shown = filtering ? results.slice(0, steps * pageSize) : results;
   const categoryLabel = categories.find((item) => item.id === category)?.label;
 
   const reset = () => {
     setQuery("");
     setCategory(null);
-    setLimit(RESULTS_STEP);
+    setSteps(1);
   };
 
   const status = filtering
     ? `${results.length} ${results.length === 1 ? "article" : "articles"}${
         deferredQuery.trim() ? ` for “${deferredQuery.trim()}”` : ""
       }${categoryLabel ? ` in ${categoryLabel}` : ""}`
-    : pageCount > 1
-      ? `Page ${page} of ${pageCount}`
+    : viewPageCount > 1
+      ? `Page ${viewPage} of ${viewPageCount}`
       : `${all.length} ${all.length === 1 ? "article" : "articles"}`;
 
   return (
@@ -140,7 +187,7 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
-                setLimit(RESULTS_STEP);
+                setSteps(1);
               }}
               placeholder="Search articles"
               autoComplete="off"
@@ -153,7 +200,7 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
                 type="button"
                 onClick={() => {
                   setQuery("");
-                  setLimit(RESULTS_STEP);
+                  setSteps(1);
                   document.getElementById(inputId)?.focus();
                 }}
                 className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate hover:bg-paper-elevated hover:text-paper-foreground"
@@ -173,7 +220,7 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
             aria-label="Filter by category"
             className="relative flex gap-2 overflow-x-auto px-6 pb-2 [scrollbar-width:thin] sm:px-8 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
           >
-            <FilterChip label="All" count={all.length} pressed={category === null} onClick={() => { setCategory(null); setLimit(RESULTS_STEP); }} />
+            <FilterChip label="All" count={all.length} pressed={category === null} onClick={() => { setCategory(null); setSteps(1); }} />
             {categories.map((item) => (
               <FilterChip
                 key={item.id}
@@ -182,7 +229,7 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
                 pressed={category === item.id}
                 onClick={() => {
                   setCategory(category === item.id ? null : item.id);
-                  setLimit(RESULTS_STEP);
+                  setSteps(1);
                 }}
               />
             ))}
@@ -231,7 +278,7 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
         <div className="mt-12 flex justify-center">
           <button
             type="button"
-            onClick={() => setLimit((value) => value + RESULTS_STEP)}
+            onClick={() => setSteps((value) => value + 1)}
             className="inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-300 px-6 text-sm font-medium text-paper-foreground transition-colors hover:bg-paper-elevated"
           >
             Show more results
@@ -239,7 +286,13 @@ export function InsightArchive({ all, pageItems, categories, page, pageCount }: 
         </div>
       ) : null}
 
-      {!filtering && pageCount > 1 ? <Pagination page={page} pageCount={pageCount} /> : null}
+      {!filtering && viewPageCount > 1 ? (
+        <Pagination
+          page={viewPage}
+          pageCount={viewPageCount}
+          onNavigate={clientPaging ? goToViewPage : undefined}
+        />
+      ) : null}
     </div>
   );
 }
@@ -278,44 +331,77 @@ function FilterChip({
   );
 }
 
-function Pagination({ page, pageCount }: { page: number; pageCount: number }) {
+/**
+ * Page links. With `onNavigate` (mobile and tablet paging in the browser)
+ * the same controls are buttons that change the cards in place.
+ */
+function Pagination({
+  page,
+  pageCount,
+  onNavigate,
+}: {
+  page: number;
+  pageCount: number;
+  onNavigate?: (page: number) => void;
+}) {
   const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
   const linkBase =
     "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors";
 
+  const control = (to: number, className: string, children: ReactNode, current = false) => {
+    const ariaCurrent = current ? ("page" as const) : undefined;
+    return onNavigate ? (
+      <button type="button" onClick={() => onNavigate(to)} aria-current={ariaCurrent} className={className}>
+        {children}
+      </button>
+    ) : (
+      <Link href={pageHref(to)} aria-current={ariaCurrent} className={className}>
+        {children}
+      </Link>
+    );
+  };
+  const stepClass = cn(linkBase, "text-paper-foreground hover:bg-paper-elevated");
+
   return (
     <nav aria-label="Archive pages" className="mt-14 flex flex-wrap items-center justify-center gap-2 border-t border-neutral-200 pt-8">
-      {page > 1 ? (
-        <Link href={pageHref(page - 1)} className={cn(linkBase, "text-paper-foreground hover:bg-paper-elevated")}>
-          <ArrowLeft aria-hidden className="h-4 w-4" />
-          Previous
-        </Link>
-      ) : null}
+      {page > 1
+        ? control(
+            page - 1,
+            stepClass,
+            <>
+              <ArrowLeft aria-hidden className="h-4 w-4" />
+              Previous
+            </>,
+          )
+        : null}
       <ol className="flex flex-wrap items-center gap-1">
         {pages.map((number) => (
           <li key={number}>
-            <Link
-              href={pageHref(number)}
-              aria-current={number === page ? "page" : undefined}
-              className={cn(
+            {control(
+              number,
+              cn(
                 linkBase,
-                number === page
-                  ? "bg-teal-strong text-on-accent"
-                  : "text-paper-foreground hover:bg-paper-elevated",
-              )}
-            >
-              <span className="sr-only">Page </span>
-              {number}
-            </Link>
+                number === page ? "bg-teal-strong text-on-accent" : "text-paper-foreground hover:bg-paper-elevated",
+              ),
+              <>
+                <span className="sr-only">Page </span>
+                {number}
+              </>,
+              number === page,
+            )}
           </li>
         ))}
       </ol>
-      {page < pageCount ? (
-        <Link href={pageHref(page + 1)} className={cn(linkBase, "text-paper-foreground hover:bg-paper-elevated")}>
-          Next
-          <ArrowRight aria-hidden className="h-4 w-4" />
-        </Link>
-      ) : null}
+      {page < pageCount
+        ? control(
+            page + 1,
+            stepClass,
+            <>
+              Next
+              <ArrowRight aria-hidden className="h-4 w-4" />
+            </>,
+          )
+        : null}
     </nav>
   );
 }
