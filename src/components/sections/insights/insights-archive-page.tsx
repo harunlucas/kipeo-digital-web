@@ -50,7 +50,7 @@ export async function InsightsArchivePage({ page }: { page: number }) {
   const archive = await getInsightArchive(page);
   if (!archive) notFound();
 
-  const { featured, all, pageItems, pageCount, categories } = archive;
+  const { featured, all, rest, pageItems, pageCount, categories } = archive;
   const isFirst = page === 1;
   const url = `${siteConfig.url}${insightsPageHref(page)}`;
   const listed = isFirst && featured ? [featured, ...pageItems] : pageItems;
@@ -109,7 +109,7 @@ export async function InsightsArchivePage({ page }: { page: number }) {
           className={isFirst ? "border-t border-neutral-200 pb-16 pt-12 sm:pb-20 sm:pt-14" : "pb-16 pt-10 sm:pb-20"}
         >
           <Container>
-            <InsightArchive all={all} pageItems={pageItems} categories={categories} page={page} pageCount={pageCount} />
+            <InsightArchive all={all} rest={rest} pageItems={pageItems} categories={categories} page={page} pageCount={pageCount} />
           </Container>
         </section>
       ) : null}

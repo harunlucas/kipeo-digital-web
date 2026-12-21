@@ -232,6 +232,8 @@ export type InsightArchive = {
   featured?: InsightSummary;
   /** Every visible article (featured included), newest first — the search and filter data. */
   all: InsightSummary[];
+  /** The archive without the featured article, newest first (every page's cards). */
+  rest: InsightSummary[];
   /** This page's cards: the archive without the featured article, sliced by page. */
   pageItems: InsightSummary[];
   page: number;
@@ -255,6 +257,7 @@ export async function getInsightArchive(page: number): Promise<InsightArchive | 
   return {
     featured,
     all,
+    rest,
     pageItems: rest.slice((page - 1) * INSIGHTS_PAGE_SIZE, page * INSIGHTS_PAGE_SIZE),
     page,
     pageCount,
