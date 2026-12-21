@@ -1,0 +1,272 @@
+export const meta = {
+  id: "INS-2026-011",
+  title: "How to redesign your website without losing search traffic",
+  seoTitle: "Website redesign SEO checklist for business owners",
+  description: "Protect search traffic and enquiries during a website redesign. Learn which pages to keep, how to check redirects and what to test on launch day.",
+  excerpt: "A bakery’s lemon cake is still on the menu. So why does a customer’s saved link take her to the homepage?",
+  intro: "Use this checklist to protect the pages, links and order forms your customers rely on when you redesign your website.",
+  image: {
+    src: "/images/insights/website-redesign-seo.webp",
+    width: 1680,
+    height: 1200,
+    alt: "A teal paper path connects two cut-paper web pages to a lemon cake.",
+    focalPoint: "50% 50%",
+  },
+  category: "seo-digital-growth",
+  primaryService: "seo-and-digital-growth",
+  secondaryServices: [
+    "websites-and-commerce",
+  ],
+  tags: [
+    "website redesign",
+    "seo migration",
+    "redirects",
+    "google search console",
+  ],
+  publishedAt: "2026-12-21",
+  status: "published",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "Planning a website redesign?",
+    body: "Send Kipeo Digital your current website and a page that brings in business. We can help you plan the move and test the path from search to enquiry.",
+  },
+};
+
+A customer walks into a Nairobi bakery with a screenshot on her phone. She wants the lemon cake with the little yellow flowers. She’s already chosen the size. All she needs to know is whether she can collect it on Saturday.
+
+“I tried to order it last night,” she says. “The link just took me to your homepage.”
+
+The owner recognises the cake. It’s still on the menu. The photographer even came back to shoot it for the new website.
+
+The old link was on a price list the bakery had sent to hundreds of customers. When the team renamed the cake collection, nobody checked where those links would go.
+
+This bakery is fictional. But if you’re reviewing a website redesign, try the same test. **Find an old link a customer might have saved. Open it on your phone and see how far you get.**
+
+A redesign can change how people find you and what they can do once they arrive. You need to check both. Start by identifying which pages bring in business. Keep their addresses where possible, plan a destination for every page that moves and place a test enquiry before you sign off.
+
+<ArticleImage
+  src="/images/insights/bakery-saved-link.webp"
+  width={1600}
+  height={900}
+  alt="A customer shows a bakery owner a phone photo of the lemon cake in the display case."
+/>
+
+## How much of your website needs to change?
+
+Ask three people what they mean by a redesign and you might get three different answers. The owner wants a better first impression. The sales team wants fewer calls about prices. The developer wants to replace a publishing system that takes half an hour to update a menu.
+
+Each goal calls for a different change.
+
+| What you want to improve | What you could keep | What to check |
+| --- | --- | --- |
+| Photos, colours and layout | Page addresses, copy and navigation | Can people still read prices and use the order button on a phone? |
+| A confusing menu | Existing product addresses | Can customers reach each collection from the new menu? |
+| The system used to edit pages | The domain and most page addresses | Did the move preserve images, headings, links and forms? |
+| A new business name and domain | The purpose of each useful page | Does every old address lead to the right place on the new domain? |
+
+If the bakery wants customers to see available sizes, a clearer product page may solve the problem. Changing every product address would give the team extra work without helping anyone choose a cake.
+
+A useful question for the first design meeting is, “What can a customer do today that we need to protect?” Ask the person who answers the phone. They may know about a delivery map, a price list or a booking link that never appears in the main menu.
+
+## Find the pages that bring in business
+
+Before anyone edits the site, save a record of how it performs. Give the file a date and keep it somewhere the business can access after the project ends.
+
+Start with Google Search Console. In the search performance report, look at the pages people reached from Google and the searches that brought them there. Pick a period that reflects normal trading. For a seasonal business, look back at the previous peak as well.
+
+Then compare those pages with enquiries and orders. If you have no analytics history, use what you do have. Check links in quotes, customer emails, social profiles, your Google Business Profile and printed materials. Ask staff which pages they send to customers most often.
+
+Here’s what the bakery might find over four weeks. The figures are illustrative. Assume each enquiry is counted once and linked to the first page visited from Google.
+
+| First page visited | Google clicks | Enquiries | Confirmed orders |
+| --- | ---: | ---: | ---: |
+| How much cake do I need for 30 guests? | 1,200 | 12 | 3 |
+| Birthday cakes | 420 | 42 | 21 |
+| Office cake delivery | 85 | 17 | 10 |
+| Wedding cake tastings | 60 | 9 | 4 |
+
+<ArticleImage
+  src="/images/insights/bakery-order-review.webp"
+  width={1600}
+  height={900}
+  alt="A bakery owner compares an order book with boxed cakes prepared for an office delivery."
+/>
+
+The office delivery page brings in just 85 clicks. It also accounts for 10 of the 38 orders. If the designer only sees the traffic report, that page could easily disappear into a general delivery section.
+
+And the serving guide? Someone might read it at work, send it to a family group and come back a week later on another device. The table can’t tell you how often that happens. Give readers a clear route from the guide to cakes that serve 30 before you decide the page has little value.
+
+Keep a short list of pages that deserve personal attention on launch day. Include pages that bring in large orders, answer frequent questions or serve customers at a particular time of year.
+
+## Give each old link a destination
+
+A redirect sends someone who opens an old web address to a new one. A redirect map is simply the list of old addresses and where each should go.
+
+Start with the pages in your current sitemap. Add addresses from a scan of the website, Search Console and the links your staff collected. A scan can miss a page if nothing on the site links to it anymore. That’s how a working link in an old quote can escape notice.
+
+For the bakery, the first few rows might look like this.
+
+| Old address | Decision | Expected result |
+| --- | --- | --- |
+| /birthday-cakes | Keep | The same address opens the redesigned collection |
+| /cakes/lemon-flower | Move | A permanent redirect opens /birthday-cakes/lemon-flower |
+| /corporate-orders | Combine | /office-cakes covers delivery, invoicing and bulk orders |
+| /menu.pdf | Update | The original link opens the current menu |
+| /events/2023-tasting | Retire | A helpful missing-page message if there’s no replacement |
+
+A page you keep should open normally. Developers call that a 200 response. For a permanent move, ask for a server-side 301 or 308 redirect straight to the final page. If you retire a page with no suitable replacement, a 404 or 410 response tells search engines it’s gone.
+
+### Is the replacement really equivalent?
+
+Imagine the bakery merges corporate orders into its birthday collection. The new page has beautiful cakes, but it says nothing about invoices, office delivery times or ordering for several branches.
+
+A developer can make that redirect work perfectly. The office manager still has to call.
+
+Write one sentence beside any page you plan to combine. For example, “An office manager can check the minimum order, see delivery times and request an invoice.” If the proposed destination fails that test, improve it or keep the original page.
+
+Avoid sending every missing page to the homepage. Google’s [site migration guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) explains why unrelated redirects can be treated as missing pages.
+
+## Keep the answers customers came for
+
+A clean layout can make a website easier to use. Trouble starts when a short paragraph replaces the details people need to make a decision.
+
+Consider two versions of the same product description.
+
+> **First draft**  
+> Celebrate your special moments with our signature lemon cake. Get in touch to personalise your order.
+
+It sounds pleasant. A customer holding a birthday invitation still has to ask how many people it feeds and when to order.
+
+> **Revised draft**  
+> Our 2 kg lemon cake serves about 16 people. Choose vanilla buttercream or lemon icing. For Saturday collection, order by Thursday at noon. Add the name you’d like on the cake when you order.
+
+<ArticleImage
+  src="/images/insights/lemon-cake-serving-size.webp"
+  width={1600}
+  height={900}
+  alt="A slice beside a lemon cake shows the layers and the size of one portion."
+/>
+
+Those are example terms for the fictional bakery. The value comes from giving customers enough information to decide whether the offer suits them.
+
+On each important page, compare the old and new versions side by side. Read the page title, main heading and first few lines. Check the prices, sizes, locations, deadlines and exceptions. Then follow the next step.
+
+If the old page linked to a serving guide, put that link near the size options. If customers often ask about collection, show the collection details before they start filling in a form. Keep important information in readable text so people can find and copy it easily.
+
+For businesses that rely on nearby customers, our [local SEO guide for service businesses](/insights/local-seo-for-service-businesses) explains how to connect a search with a useful booking page.
+
+## Test the new site before launch
+
+Give someone outside the project a phone and a simple task. For the bakery, the task could be “Order a lemon cake for 16 people this Saturday. Find out what you’ll pay and where you’ll collect it.”
+
+Start them on the product page. Resist the urge to explain where the menu is. Watch where they hesitate and write down the words they use.
+
+Then ask them to start again from the homepage. A customer following a link and a customer browsing the catalogue should both be able to finish.
+
+### Check the parts customers can’t see
+
+Ask your developer to show you the following checks on a preview, then repeat the public checks after launch.
+
+- **Page access.** Keep the preview private. Confirm the live pages meant for search won’t inherit a password prompt, a crawler block or a noindex instruction that asks search engines to leave them out.
+- **Preferred addresses.** A canonical tag tells search engines which version of a page you prefer. Check that important pages point to the intended live addresses. Watch for preview domains copied into the design.
+- **Links and menus.** The new navigation should point straight to the final addresses. Check links inside older articles, the footer and downloadable documents too.
+- **Small screens.** Open the menu, select a size, dismiss any pop-ups and try the order button with the phone keyboard open.
+- **Order delivery.** With the team’s permission, place a clearly labelled test order using a test payment option. Check the order record, staff notification and customer confirmation. Exclude the test from sales reports.
+
+A success screen only tells you what the customer saw. Ask the person handling orders to read back the collection date and cake size. That catches a surprisingly awkward mistake. A form can arrive in the inbox with the customer’s name and phone number but none of the options they chose.
+
+If checkout is where shoppers hesitate, see [how to improve e-commerce conversion](/insights/ecommerce-conversion-rate) for a more detailed shopping test.
+
+## A launch checklist for the business owner
+
+Choose a time when the people who can fix problems are available. A quiet Sunday might look ideal until you discover that nobody can update a broken checkout until Monday.
+
+Agree in advance who can pause the launch, who can restore the previous site and how you’ll preserve orders received after the switch. Restoring yesterday’s database could erase this morning’s sales.
+
+| When | Who | What to confirm |
+| --- | --- | --- |
+| Before the switch | Project lead | Save the performance reports, page map and recovery plan |
+| Immediately after | Developer | Check the public site, old URLs, redirects and indexing settings |
+| First hour | Sales or reception | Open a saved customer link and complete an agreed test enquiry |
+| Same day | Site manager | Update profile links, check the sitemap and inspect priority URLs in Search Console |
+| First week | Owner and developer | Review missing pages, search clicks and genuine enquiries together |
+| First month | Business owner | Compare orders and revenue with a similar trading period |
+
+<ArticleImage
+  src="/images/insights/bakery-order-handover.webp"
+  width={1600}
+  height={900}
+  alt="The baker hands a boxed cake to a customer at the collection counter."
+/>
+
+Ask the developer to run the full redirect list automatically. Then check a handful of important links yourself. Use a real PDF, an old email and a saved social post. Those are the places where a tiny spelling difference or a forgotten file extension can break the journey.
+
+If you’ve moved pages, submit an updated sitemap containing the preferred live URLs in Search Console. A sitemap helps search engines discover pages. It doesn’t guarantee that every page will appear in search results.
+
+## What if traffic drops after the redesign?
+
+First find out **which number fell**. A fall in recorded visits, a fall in clicks from Google and a fall in paid orders each call for a different first check.
+
+Suppose the bakery compares two similar four-week periods.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Clicks from Google Search | 1,765 | 1,740 |
+| Visits recorded as Google organic traffic | 1,580 | 930 |
+| Confirmed online orders from all sources | 52 | 53 |
+
+The analytics report shows a drop of about 41% in recorded visits. Google Search clicks fell by about 1.4%. Total orders held steady.
+
+Check that analytics loads on every new page template. Review whether the consent settings changed and whether visits are being assigned to a different source. Search Console clicks and analytics visits are measured differently, so you wouldn’t expect the totals to match. The sharp change in the gap is what deserves attention.
+
+The order total covers all channels. It could hide a decline in Google orders if a social campaign brought in extra sales. Look at orders by source where reliable information is available.
+
+### When a single page loses traffic
+
+Compare the old and new addresses together. A report filtered to the old lemon cake URL will naturally look alarming once the new address starts receiving clicks.
+
+If the combined total is down, open the old link. Check where it lands. Inspect the new page in Search Console and compare its content with the old version. Did the new page lose the serving sizes or the collection details that matched the original searches?
+
+### When the whole site loses visibility
+
+Check whether the public website is reachable and whether a setting from the preview is blocking search engines. Look for errors across several types of pages. Compare devices and search queries, then check the same season last year if you have the data.
+
+Google’s [guide to investigating search traffic drops](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops) covers other possible causes, including changes in demand.
+
+### When clicks hold steady but enquiries fall
+
+Try the form on your own phone. Check where the message goes and who receives it. Look for a phone number that changed, a button hidden behind a banner or a required field customers can’t complete.
+
+Our guide to [website traffic without enquiries](/insights/website-traffic-but-no-enquiries) walks through that investigation in more detail.
+
+Back at the bakery, the owner can keep a copy of that old price list. When the next version of the website is ready, she has a useful acceptance test. Tap the lemon cake, choose Saturday and see whether the right order reaches the counter.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Can I redesign my website without losing Google rankings?">
+    You can reduce the risk by keeping useful pages, preserving their addresses and testing any changes. Rankings can still fluctuate as Google revisits the site. Ask your team how they’ll spot a problem and who will fix it.
+  </FAQItem>
+  <FAQItem question="Do I need redirects if I keep the same domain?">
+    Yes, if individual page addresses move. Changing /cakes to /shop/cakes is a move even on the same domain. A page that stays at its original address usually needs no redirect.
+  </FAQItem>
+  <FAQItem question="How long should I keep redirects after a redesign?">
+    Google recommends keeping redirects for at least a year in most site moves. Keep useful ones longer when customers still follow links from saved documents, printed materials or other websites.
+  </FAQItem>
+  <FAQItem question="Should I change my domain and redesign the site at the same time?">
+    Separate the changes when practical. It’s easier to investigate a drop when you know which change came first. For a domain move, verify both sites in Search Console and follow Google’s Change of Address guidance where applicable.
+  </FAQItem>
+  <FAQItem question="Do I need to keep every old blog post?">
+    Review what each article helps someone do. Update useful pieces, combine overlapping ones where a single page answers both questions and retire obsolete material with no useful replacement. Check incoming links before removing anything.
+  </FAQItem>
+  <FAQItem question="What should I ask a web designer to hand over?">
+    Ask for the old and new URL list, redirect test results, access to your accounts, a record of form and order checks, and a named contact for launch issues. Agree who will review traffic and enquiries after the first month.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [Google Search Central, Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+2. [Google Search Central, How URL canonicalisation works](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+3. [Google Search Central, Debugging drops in Google Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
+</References>

@@ -213,6 +213,25 @@ client work.
 | `loafer-fit-and-finish.webp` | 1600×900 | 116,574 B | Article image, "Show the details people inspect in person" |
 | `shoe-shop-order-collection.webp` | 1672×941 | 143,254 B | Article image, "Show the full cost and the earliest realistic delivery date" |
 
+## Website redesign SEO checklist (2026-12-21)
+
+Supplied by the Kipeo team through the image inbox for the Blog 11 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. The brief's suggested alt texts were checked
+against the pictures and used as written. The cover is a cut-paper still
+life with no lettering. The others are generated illustrations of a
+fictional Nairobi bakery, not Kipeo staff, clients, premises or products,
+and are not evidence of client work.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `website-redesign-seo.webp` | 1680×1200 (7:5) | 44,486 B | Cover of `website-redesign-seo-checklist` (cards, article header); `focalPoint` 50% 50%; the two page frames and the cake sit within x 320–1430, y 300–910, so they stay whole in the 3:2 card crop and the wide social crop |
+| `bakery-saved-link.webp` | 1600×900 | 156,576 B | Article image, after the opening, before "How much of your website needs to change?" |
+| `bakery-order-review.webp` | 1600×900 | 188,234 B | Article image, after the first orders table in "Find the pages that bring in business" |
+| `lemon-cake-serving-size.webp` | 1600×900 | 176,234 B | Article image, after the revised product description in "Keep the answers customers came for" |
+| `bakery-order-handover.webp` | 1600×900 | 151,208 B | Article image, after the launch checklist table in "A launch checklist for the business owner" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
