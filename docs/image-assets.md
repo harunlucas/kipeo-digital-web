@@ -302,6 +302,33 @@ blank and the receipt and mailer label carry no legible text.
 | `record-mailer-dispatch.webp` | 1600×900 | 131,206 B | Article image, at the end of "The warehouse already has the order" |
 | `duplicate-record-order.webp` | 1600×900 | 187,240 B | Article image, after the four-checkout reconciliation table in "Find missing orders before customers contact you" |
 
+## How to choose field service management software (2026-12-21)
+
+Supplied by the Kipeo team through the image inbox for the Blog 15 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+two were revised (the offline image's wording now makes clear the label is
+on the espresso machine, not the phone; the pilot review takes place at a
+workshop bench with the van parked outside rather than beside it). The
+cover is an aerial view with no people or lettering. The others are
+generated illustrations of a fictional coffee equipment service company,
+not Kipeo staff, clients, premises or products, and are not evidence of
+client work. The machine plates, the sheet on the bench and the phone and
+tablet screens carry no legible text. The cover is 594,284 B, roughly three
+times earlier covers; `next/image` serves resized variants, so it was left
+unchanged.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `field-service-dispatch-fork.webp` | 1680×1200 (7:5) | 594,284 B | Cover of `how-to-choose-field-service-management-software` (cards, article header); `focalPoint` 50% 50%; the van sits within x 750–915, y 600–960, so it stays whole in the 3:2 card crop and the wide social crop |
+| `espresso-service-call.webp` | 1600×900 | 168,428 B | Article image, after the roles table in "What should field service software do?" |
+| `service-van-spare-valve.webp` | 1600×900 | 140,660 B | Article image, after the technician schedule table in "Test the schedule with an urgent call" |
+| `offline-field-service-visit.webp` | 1600×900 | 117,290 B | Article image, after the offline test table in "Try it without a connection" |
+| `field-service-pilot-review.webp` | 1600×900 | 230,550 B | Article image, at the end of "Measure what changed", directly before "Make the buying decision together" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
