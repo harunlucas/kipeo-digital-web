@@ -1,0 +1,263 @@
+export const meta = {
+  id: "INS-2026-012",
+  title: "When has your business outgrown spreadsheets?",
+  seoTitle: "5 signs your business has outgrown spreadsheets",
+  description: "Learn when to improve a spreadsheet and when to replace it. Use a booking example, a cost comparison and a simple test for software suppliers.",
+  excerpt: "Two colleagues check the same spreadsheet and promise more chairs than they can deliver. What should the business change first?",
+  intro: "Follow a Saturday booking from the hire desk to the store, then work out what it would cost to fix the problem.",
+  image: {
+    src: "/images/insights/outgrown-spreadsheets.webp",
+    width: 1680,
+    height: 1200,
+    alt: "A single green chair stands on a spreadsheet grid between two competing reservation tags.",
+    focalPoint: "50% 50%",
+  },
+  category: "business-systems-automation",
+  primaryService: "software-and-business-systems",
+  tags: [
+    "spreadsheet alternatives",
+    "booking software",
+    "inventory management",
+    "business automation",
+  ],
+  publishedAt: "2026-12-21",
+  status: "published",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "What keeps sending you back to the spreadsheet?",
+    body: "Tell Kipeo Digital about one task your team keeps checking by hand. We can help you compare a simpler workflow, an integration and a new business system.",
+  },
+};
+
+“Can you keep six of the green chairs for me? I’ll pay the deposit this afternoon.”
+
+The woman at the hire desk checks Saturday’s bookings. There are 12 green chairs in the store and eight are booked for a garden lunch. On paper, she can offer four.
+
+“But your colleague said six were free when I called this morning.”
+
+The two colleagues open the same spreadsheet. One is looking at confirmed bookings. The other has counted the chairs that came back this morning. Both figures are correct. The customer is still two chairs short.
+
+This is a fictional Nairobi event hire business. If you’ve ever had to check a spreadsheet, scroll through a WhatsApp conversation and call a colleague before answering a simple customer question, you may recognise the problem.
+
+**You’ve probably outgrown your spreadsheet when your team can record what happened but can’t reliably decide what to promise next.** Before you pay for software, find out why. Sometimes a missing column is enough to explain it.
+
+## What does “available” mean?
+
+At the hire desk, the word means at least three things. A chair can be in the building, fit to use and free for a particular Saturday. A count of chairs in the building answers only the first question.
+
+Suppose the team takes half an hour to agree on a rule. A booking reserves chairs from the time they leave the store until they’re back and ready to go out again. A temporary hold reserves them too, until an agreed deadline.
+
+Now look at the same enquiry under that rule. Before taking the deposit, the team checks the store and finds a pair of chairs that need new seat covers.
+
+| Saturday’s stock check | Chairs |
+| --- | ---: |
+| Green chairs in the store | 12 |
+| Set aside for repairs | 2 |
+| Reserved for the garden lunch | 8 |
+| Free for another event | 2 |
+
+<ArticleImage
+  src="/images/insights/event-hire-stock-check.webp"
+  width={1600}
+  height={900}
+  alt="A worker inspects two green chairs with torn upholstery, set apart from the stacked hire stock."
+/>
+
+The shortage has grown from two to four. That’s uncomfortable news, but the team can still offer six matching chairs in another colour before the customer sends money.
+
+Would a booking app have helped? Only if someone had told it about the damaged seats and the garden lunch. A new tool can carry an old misunderstanding a surprisingly long way.
+
+## Five signs your spreadsheet is struggling
+
+Look at the last few times someone had to correct a promise. Where did the work leave the spreadsheet?
+
+### 1. Someone has to remember what a colour means
+
+A yellow row might mean “waiting for payment” to one person and “don’t hire these out” to another. Ask a colleague to cover the desk for an hour using only the file. Notice which rows they have to ask about.
+
+Give each status a name and a clear consequence. For example, an enquiry leaves chairs available. A hold reserves them until a stated time. You can still use yellow to make holds easy to spot.
+
+### 2. Two people can sell the same thing
+
+Two staff members each see six chairs available. They both take a booking for four. By the time the shared sheet shows both entries, the business has promised eight.
+
+This can happen even when everyone uses the same file. Seeing a current figure and reserving stock are separate actions. If they often happen at different desks, you need a reliable way to check the remaining quantity at the moment a booking is accepted.
+
+### 3. A small change means updating several lists
+
+A customer moves a party from Saturday to Sunday. The bookings tab changes, but the driver’s list was printed yesterday. The chairs leave a day early.
+
+Count how many times someone has to enter the new date. If the driver just needs a list of tomorrow’s deliveries, a view of the booking records may be enough. If a separate dispatch service needs the update, a connection between the two tools may be worth exploring.
+
+### 4. The owner has become the search function
+
+A staff member wants to know whether a customer can extend a hire until Monday. They call the owner, who remembers a school has asked for the same chairs.
+
+Find out what the owner knows that the file doesn’t. It could be a tentative booking, an agreement to collect late or the time needed to clean a return. Record that detail and see whether the next call is still necessary.
+
+### 5. The team finds mistakes after customers do
+
+At the end of the week, the totals balance. On Saturday morning, a driver had to borrow chairs from another supplier while the customer waited.
+
+A weekly report can explain the shortage. The hire desk needed a warning on Wednesday, before it accepted the deposit. Write down exactly when a warning would have changed the decision.
+
+## Try a better spreadsheet first
+
+<ArticleImage
+  src="/images/insights/hire-desk-booking.webp"
+  width={1600}
+  height={900}
+  alt="A hire coordinator checks a booking sheet while speaking to a caller."
+/>
+
+If one person takes bookings and most problems come from inconsistent entries, give the existing sheet a fair trial. Start with a copy and a few completed bookings so the team can practise without changing live orders.
+
+For the hire shop, we’d separate the list of equipment from the list of commitments. The equipment list tells you what the business owns. Each row in the booking list tells you how many units of one item a customer needs and for how long.
+
+| Field | Example | Why it matters |
+| --- | --- | --- |
+| Booking reference | H104 | Groups all the items for one event |
+| Item and quantity | Green chair, 8 | Identifies the stock to reserve |
+| Leaves the store | Saturday, 8 am | Starts the reservation |
+| Ready for hire again | Sunday, 11 am | Includes return and cleaning time |
+| Booking status | Confirmed | Shows whether to reserve stock |
+| Hold expires | Blank once confirmed | Frees a temporary reservation when it expires |
+| Responsible person | Amina | Identifies who can answer a query |
+
+A booking for eight chairs and two tables gets two rows with the same reference. That makes it possible to change the number of tables without disturbing the chair count.
+
+In Google Sheets, [dropdown lists](https://support.google.com/docs/answer/186103?hl=en) can keep status names consistent. You can also [restrict edits to formula cells](https://support.google.com/docs/answer/1218656?hl=en) so someone entering an order is less likely to overwrite a calculation.
+
+A dropdown won’t release a hold at noon by itself. Decide who checks expired holds, or set up and test a calculation that stops counting them after the deadline. Until the desk can trust the result, have one person approve final bookings.
+
+### Watch out for a misleading total
+
+Suppose ten chairs are fit for hire. Eight are out on Saturday morning and ready again at 2 pm. Six are due out at 4 pm. Can you take another booking for two chairs from 10 am to 6 pm?
+
+| Time | Already reserved | With the extra two | Within the limit of ten? |
+| --- | ---: | ---: | --- |
+| 10 am to 2 pm | 8 | 10 | Yes |
+| 2 pm to 4 pm | 0 | 2 | Yes |
+| 4 pm to 6 pm | 6 | 8 | Yes |
+
+<ArticleImage
+  src="/images/insights/event-hire-turnaround.webp"
+  width={1600}
+  height={900}
+  alt="A worker cleans returned green chairs while another prepares a stack for dispatch."
+/>
+
+Adding the day’s bookings gives 16 chair hires. The busiest moment needs only ten chairs. The business can take the order if the first eight really are ready at 2 pm.
+
+Now imagine the first group calls to say they’ll be late. If those eight chairs stay out until 5 pm, the shop needs 16 chairs between 4 and 5 pm. It has ten.
+
+That one-hour overlap is a good test for any spreadsheet or booking system you’re considering. Ask it to show the shortage before you approve the extension.
+
+## What does the extra work cost?
+
+For one normal week, have staff record the time they spend checking information, entering it again and fixing mistakes. Leave out the work they’d still do with excellent software, such as helping a customer choose colours.
+
+Here’s an example from a four-week trading period. The figures are invented for the exercise.
+
+| Avoidable task | Frequency each week | Time each week |
+| --- | --- | ---: |
+| Checking holds by phone | 18 calls at 5 minutes | 90 minutes |
+| Copying bookings to a delivery list | 25 bookings at 4 minutes | 100 minutes |
+| Resolving conflicting records | 3 cases at 20 minutes | 60 minutes |
+| Total | | 250 minutes |
+
+That comes to 1,000 minutes over four weeks, or 16 hours and 40 minutes. At an assumed staff cost of KSh 600 an hour, the time is worth KSh 10,000.
+
+It’s tempting to use that figure as the software budget. First, ask how much of the work would actually disappear. If a trial cuts the time in half, the team gets back 8 hours and 20 minutes, worth KSh 5,000 over four weeks.
+
+Suppose the software costs KSh 4,000 for the same period and setup costs KSh 20,000. The difference is KSh 1,000 per period. On those assumptions it takes 20 four-week periods to cover setup in staff time alone.
+
+If everyone still works the same paid hours, the wage bill stays the same. What would the team do with the extra time? Calling back customers who requested quotes could be valuable. Having fewer late evenings might matter just as much to the owner.
+
+Keep actual expenses in a separate column. If the shop paid another supplier to cover a shortage, record the extra cost once. Don’t also count the entire booking as a lost sale if the customer received the chairs and paid.
+
+## Which tool should replace the spreadsheet?
+
+Choose the smallest change that handles the failure you’ve observed.
+
+| What keeps going wrong | What to try | What to demonstrate |
+| --- | --- | --- |
+| Staff use different names for the same status | Improve the shared sheet | A colleague can cover the desk without a phone call |
+| Quotes go unanswered | A simple customer relationship management system | Every open quote has an owner and a follow-up date |
+| Equipment gets booked twice | Hire or reservation software | Two people can’t reserve the last chairs at once |
+| Confirmed orders are copied into another tool | Connect the existing tools | A date change reaches the driver’s list once |
+| Several branches share stock under unusual rules | Test configurable software, then consider a custom system | A transfer makes stock available at the right branch and time |
+
+A customer relationship management system, usually called a CRM, can help a team follow up on enquiries. Check whether the product you’re considering can reserve equipment by date and quantity. A sales pipeline alone won’t answer the chair question.
+
+If your trouble starts when someone fills in a form, our guide to [connecting your website to a CRM](/insights/website-crm-integration) covers that first handover. If you’re comparing a ready-made tool with a custom build, see [custom software versus off-the-shelf software](/insights/custom-software-vs-off-the-shelf).
+
+## Give the supplier a booking to solve
+
+A polished demo usually starts with an empty calendar. Bring a busy Saturday instead.
+
+Ask for two people to open the same test account on separate devices. Start with ten green chairs ready for hire and an existing booking for eight. Give both people the same job. Each should try to reserve the last two for a different customer at the same time.
+
+One booking should succeed. The other person should see that the chairs are gone before they promise them to a customer. Ask to see what each customer would receive.
+
+Then try three changes.
+
+1. **Cancel the successful booking.** Check whether exactly two chairs become available. Look for a record of who cancelled it and when.
+2. **Place a temporary hold.** Let the deadline pass. Check availability from the other device without having the first person manually delete the hold.
+3. **Delay a return.** Repeat the one-hour overlap from the earlier example. Ask the supplier to show which later booking is affected and how the team would contact that customer.
+
+Watch how the person at the desk recovers from a problem. A warning that says “insufficient stock” is useful. Knowing that six matching chairs in another colour are available gives them something to offer the caller.
+
+If you’re writing down requirements for a supplier, our guide on [planning a business system](/insights/how-to-plan-a-business-system) helps turn examples like these into checks your team can run.
+
+## How to move without losing current bookings
+
+Pick a small part of the business for a trial. The green chairs are a reasonable choice if you include every channel that can reserve them. A website booking, a walk-in and an order taken over the phone all draw from the same twelve chairs.
+
+Start by checking the equipment against what’s physically present, what’s out on hire and what’s under repair. Then bring across future commitments. Include deposits, live holds, collection times and any promises still sitting in staff messages.
+
+Keep one place where staff are authorised to confirm bookings. During the trial, the new system can calculate availability alongside the existing process. Compare the answers before you let it issue confirmations. Turn off automatic customer messages in the trial so nobody gets two receipts.
+
+Before switching over, ask a second person to check the next busy weekend line by line. Compare individual bookings as well as totals. A missing order for six and a duplicate order for six can leave the total looking perfect.
+
+Agree on the exact time the new system takes over. Save the old records, restrict further edits and check for changes made since the last import. Make sure someone knows how to export current bookings if the new service becomes unavailable.
+
+After the first busy weekend, ask the desk staff which questions still sent them back to WhatsApp. Their answers will tell you what to fix next.
+
+<ArticleImage
+  src="/images/insights/chair-colour-alternatives.webp"
+  width={1600}
+  height={900}
+  alt="A hire coordinator photographs an ivory chair beside a green one for a customer."
+/>
+
+For the customer who wanted six green chairs, the best outcome is a short conversation. “We have two green ones left for Saturday. I can hold six ivory ones until three. Would you like a photo?”
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="How many rows are too many for a business spreadsheet?">
+    There’s no useful universal cut-off. A list of thousands of completed orders may be easy to manage. A dozen items shared between two booking desks can be difficult if both desks can promise the last one.
+  </FAQItem>
+  <FAQItem question="Would moving from Excel to Google Sheets solve the problem?">
+    A shared online file can help if people keep emailing separate copies. Both tools support collaboration. Repeat your busiest booking scenario before switching. If two people can still confirm the same stock, you need another control.
+  </FAQItem>
+  <FAQItem question="Can we automate the spreadsheet instead?">
+    Yes. Start with a routine task such as preparing a daily collection list. Give someone responsibility for checking failures. For reservations, test simultaneous bookings, cancellations and late returns before relying on the automation.
+  </FAQItem>
+  <FAQItem question="Can we keep using spreadsheets for reports?">
+    Yes. Many teams prefer a spreadsheet for seasonal comparisons and one-off questions. Put the export date on each report so nobody mistakes it for live availability.
+  </FAQItem>
+  <FAQItem question="Do we need to transfer years of old records?">
+    Start with what staff need to serve current customers. Keep historical records accessible for reporting and any retention requirements that apply to your business. Test whether you can find an old booking before retiring the original tool.
+  </FAQItem>
+  <FAQItem question="What should we do if software costs more than the time it saves?">
+    Check whether it also prevents measurable expenses or lost work. If the benefit still looks small, improve the current sheet and revisit the decision after your next busy period.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [Google Docs Editors Help, Create an in-cell dropdown list](https://support.google.com/docs/answer/186103?hl=en)
+2. [Google Docs Editors Help, Protect, hide and edit sheets](https://support.google.com/docs/answer/1218656?hl=en)
+</References>

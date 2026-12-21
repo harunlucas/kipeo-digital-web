@@ -232,6 +232,28 @@ and are not evidence of client work.
 | `lemon-cake-serving-size.webp` | 1600×900 | 176,234 B | Article image, after the revised product description in "Keep the answers customers came for" |
 | `bakery-order-handover.webp` | 1600×900 | 151,208 B | Article image, after the launch checklist table in "A launch checklist for the business owner" |
 
+## When to replace spreadsheets (2026-12-21)
+
+Supplied by the Kipeo team through the image inbox for the Blog 12 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+one was revised (the stock-check image also shows a worker inspecting the
+torn seat). The cover is a still life with no lettering. The others are
+generated illustrations of a fictional Nairobi event hire business, not
+Kipeo staff, clients, premises or products, and are not evidence of client
+work.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `outgrown-spreadsheets.webp` | 1680×1200 (7:5) | 167,306 B | Cover of `when-to-replace-spreadsheets` (cards, article header); `focalPoint` 50% 50%; the chair and both tags sit within x 100–1570, y 190–1010, so the chair stays whole in the 3:2 card crop and the wide social crop |
+| `event-hire-stock-check.webp` | 1600×900 | 200,450 B | Article image, after the stock table in "What does “available” mean?" |
+| `hire-desk-booking.webp` | 1600×900 | 166,108 B | Article image, directly under "Try a better spreadsheet first" |
+| `event-hire-turnaround.webp` | 1600×900 | 247,414 B | Article image, after the time overlap table in "Watch out for a misleading total" |
+| `chair-colour-alternatives.webp` | 1600×900 | 152,290 B | Article image, before the closing customer reply in "How to move without losing current bookings" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
