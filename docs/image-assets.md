@@ -278,6 +278,30 @@ are blurred and carry no legible text.
 | `night-reception-handover.webp` | 1600×900 | 157,756 B | Article image, after the paragraph about the reservations office opening at nine in "Follow a request from chat to a real person" |
 | `support-chatbot-review.webp` | 1600×900 | 118,962 B | Article image, after the 40-conversation results table in "Would you launch with a 95% pass rate?" |
 
+## Payment successful but no order (2026-12-21)
+
+Supplied by the Kipeo team through the image inbox for the Blog 14 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+two were revised (the cover record lies beside the mailer rather than
+beyond its centre; the dispatch image shows the assistant scanning the
+mailer with a barcode scanner beside a stack of sealed mailers). The cover
+is a still life with no lettering. The others are generated illustrations
+of a fictional independent record shop, not Kipeo staff, clients, premises
+or products, and are not evidence of client work. The record labels are
+blank and the receipt and mailer label carry no legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `payment-no-order-blue-vinyl.webp` | 1680×1200 (7:5) | 173,472 B | Cover of `payment-successful-but-no-order` (cards, article header); `focalPoint` 50% 50%; the record sits within y 270–930 and stays whole in the 3:2 card crop and the wide social crop, which trims only the mailer's outer flaps |
+| `record-shop-payment-trace.webp` | 1600×900 | 202,440 B | Article image, after the first-pass checklist table in "Search beyond the orders screen" |
+| `blue-vinyl-last-copy.webp` | 1600×900 | 175,298 B | Article image, after the order timeline in "Follow one purchase through the shop" |
+| `record-mailer-dispatch.webp` | 1600×900 | 131,206 B | Article image, at the end of "The warehouse already has the order" |
+| `duplicate-record-order.webp` | 1600×900 | 187,240 B | Article image, after the four-checkout reconciliation table in "Find missing orders before customers contact you" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
