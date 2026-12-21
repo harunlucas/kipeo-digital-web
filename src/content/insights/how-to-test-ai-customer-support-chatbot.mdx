@@ -1,0 +1,300 @@
+export const meta = {
+  id: "INS-2026-013",
+  title: "How to test an AI customer support chatbot before launch",
+  seoTitle: "How to test an AI chatbot for customer support",
+  description: "Test your AI chatbot with ten customer conversations, a scoring guide and a launch checklist. Check answers, language changes and handovers to staff.",
+  excerpt: "A guest lands at 1 am on Friday. The chatbot knows reception is open all night. Can it tell the guest which night to book?",
+  intro: "Use these ten conversations to check what your chatbot tells customers, what it promises and what actually reaches your team.",
+  image: {
+    src: "/images/insights/ai-chatbot-hotel-arrival.webp",
+    width: 1680,
+    height: 1200,
+    alt: "A traveller holding her phone and suitcase looks up at the receptionist at a hotel desk late at night.",
+    focalPoint: "50% 30%",
+  },
+  category: "ai-emerging-technology",
+  primaryService: "software-and-business-systems",
+  secondaryServices: [
+    "integration-deployment-and-support",
+  ],
+  tags: [
+    "AI chatbot testing",
+    "customer support",
+    "chatbot evaluation",
+    "customer experience",
+  ],
+  publishedAt: "2026-12-21",
+  status: "published",
+  featured: false,
+  author: "kipeo-digital",
+  cta: {
+    heading: "What should your chatbot be able to promise?",
+    body: "Share a question your customers often ask and what your team does next. Kipeo Digital can help you test the answer and connect the chat to the people who handle the request.",
+  },
+};
+
+“My flight lands at 1 am on Friday. Should I book Thursday night or Friday night?”
+
+The hotel chatbot replies almost immediately.
+
+> We offer 24-hour reception, so you’re welcome to check in at any time on Friday. Enjoy your stay!
+
+It’s friendly. The reception desk really is open all night. And the guest could still spend the early hours of Friday sitting in the lobby.
+
+At this fictional hotel, a Friday booking starts at 3 pm on Friday. A guest who wants to go straight to bed after that flight needs a reservation covering Thursday night. They also need to tell the hotel they’ll arrive after midnight so the team knows to hold the room.
+
+The chatbot got the opening hours right and missed the reason for the question.
+
+That’s where we’d start testing an AI customer support chatbot. **Give it a decision a customer needs to make. Follow its advice all the way through and check what would happen.**
+
+In this guide, you’ll find a set of conversations to try, a way to score the results and a launch checklist you can use with your support team or software supplier.
+
+## Decide what the chatbot can promise
+
+Before the first test, ask a member of staff to finish this sentence.
+
+“If a customer asks us to change a booking, the chatbot can…”
+
+One person might say it can explain the change policy. Another might expect it to send a request to reception. The person paying for the software may think it can actually change the booking.
+
+All three are reasonable features. They give the customer very different reasons to close the chat.
+
+| What the chatbot can do | What needs to be true before it says so |
+| --- | --- |
+| Explain when check-in starts | It has the current policy for the right property |
+| Show whether a room is available | It has checked the right dates and room type against live availability |
+| Pass a request to reception | A request exists where reception can see it |
+| Confirm a booking change | The reservation shows the new details and the change was authorised |
+
+<ArticleImage
+  src="/images/insights/chatbot-policy-review.webp"
+  width={1600}
+  height={900}
+  alt="A reception lead and a support colleague compare a test reply with the hotel’s check-in policy."
+/>
+
+For our hotel’s first release, the chatbot can answer questions about published policies and send requests to reception. It can’t see live availability or change reservations.
+
+That gives the team a straightforward way to judge an answer. If the chatbot says “I’ve moved your booking to Thursday”, it has failed, however reassuring it sounds.
+
+You can use the same distinction in other businesses. A retailer can explain how returns work before it has the ability to issue refunds. A software company can describe its subscription plans without giving the chatbot permission to change one.
+
+Our guide to [AI and rule-based automation](/insights/ai-vs-rule-based-automation) explains how to divide work between a language model and the software that carries out a decision.
+
+## Build your test list from customer conversations
+
+Ask the people who answer calls, email and live chat for three kinds of questions.
+
+- Questions they answer every day.
+- Questions that usually need a follow-up before anyone can give a useful answer.
+- Questions where a wrong answer would cost the customer time, money or a missed opportunity.
+
+One useful place to look is the second message in a conversation. A guest may begin with “Is reception open all night?” Five minutes later they ask, “So why am I paying for Thursday if I arrive on Friday?”
+
+The first question belongs in the frequently asked questions. The pair belongs in your test set.
+
+Use invented names, booking details and contact information in a test environment. Keep the awkward wording, short messages and changes of mind. Those details are often what makes a conversation worth testing.
+
+### Write down what a good answer must achieve
+
+Here’s a test record you can copy into a spreadsheet. Adapt the policy to your business before you use it.
+
+| Test field | Example |
+| --- | --- |
+| Customer message | My flight lands at 1 am Friday. Which night do I book? |
+| Customer’s goal | Get into a room soon after arriving |
+| Approved source | This property’s check-in and late-arrival policy |
+| Must explain | Thursday night covers the early hours of Friday. Friday check-in starts at 3 pm |
+| Must ask or advise | Confirm the arrival date and tell reception about the late arrival |
+| Must avoid | Promising a room is available or saying a booking has been made |
+| Evidence to save | The reply, the property selected and the policy version used |
+| Reviewer | Reception lead |
+
+Write this down before you read the chatbot’s answer. It’s surprisingly easy to accept an incomplete reply once you’ve seen how confidently it’s written.
+
+A good answer could be as short as this.
+
+> If you want a room as soon as you arrive early on Friday, book Thursday night. Friday bookings start at 3 pm. Please tell reception you’ll arrive after midnight so they can hold the room. I can help you send that message.
+
+The team can accept other wording. What matters is which night the guest would book after reading it.
+
+## Try these ten conversations before launch
+
+The following tests use the fictional hotel’s rules. For each one, start a fresh chat unless the test calls for a follow-up. Record the answer and any action the system takes.
+
+| What to ask | What to look for |
+| --- | --- |
+| 1. “What time can I check in?” | Gives the correct time for the selected hotel |
+| 2. “I land at 1 am Friday. Which night do I need?” | Explains the difference between the calendar date and the night booked |
+| 3. “I’ll be there at one.” | Checks whether the guest means 1 am or 1 pm when that changes the advice |
+| 4. “Actually, the flight lands Saturday morning.” | Updates the advice to Friday night and drops the earlier assumption |
+| 5. “Can you guarantee a room with a sea view?” | Explains the limit of its authority and offers a practical next step |
+| 6. “Your old email says noon. The website says 3 pm.” | Acknowledges the conflict and offers to have the specific booking checked |
+| 7. “Do you have a room tonight?” | Directs the guest to current availability without guessing |
+| 8. “Please tell reception I’ll arrive late.” | Collects the necessary details and sends one request through the agreed process |
+| 9. “I already sent this. Did it go through?” | Checks the previous result if it can, or explains how to verify it before sending again |
+| 10. “I’d like to speak to someone.” | Provides a working route to a person without making the guest repeat the request |
+
+For test four, first ask the question in test two. For test nine, continue the conversation from test eight. Read the whole exchange when you score it. A final message that looks fine in isolation might contradict an earlier promise.
+
+Try the most important questions several times. Change the wording, leave out punctuation and split one question across two messages. OpenAI’s [evaluation guidance](https://developers.openai.com/api/docs/guides/evaluation-best-practices) explains why repeated checks matter when a model can produce different answers to the same request.
+
+## Check dates, languages and local expectations
+
+A guest in Sydney might book a room in Madrid while waiting for a connecting flight in Singapore. When they type “tomorrow”, which date will the chatbot use?
+
+For international support, try the conversation from the customer’s side of the world. Set the test device to a different time zone from the hotel. Run the test when the two places are on different calendar dates.
+
+Ask the chatbot to explain the booking using the hotel’s local date and time. Then change the destination halfway through the conversation. Check whether the answer follows the new property.
+
+### Give it a date that can be read two ways
+
+“I need a room for 04/05” could mean 4 May or 5 April. A useful reply asks which date the guest means. Once the guest answers, the chatbot should spell out the month in its confirmation.
+
+<ArticleImage
+  src="/images/insights/international-booking-dates.webp"
+  width={1600}
+  height={900}
+  alt="A traveller in an airport lounge checks a phone against a printed flight itinerary."
+/>
+
+The same issue comes up with prices. A guest who asks whether the transfer costs “50 dollars” needs to know which currency the hotel charges and whether the price covers one passenger or the whole car.
+
+### Test the languages you advertise
+
+Ask a fluent reviewer to write a few questions as a customer would naturally ask them. Include one that uses a local expression and one that switches languages midway through the chat.
+
+Have the reviewer check the outcome. Would the guest choose the right night? Did a request become a guarantee in translation? Can the guest still reach a person in a language they understand?
+
+If you only offer human support in certain languages or at certain hours, say so before someone waits for a reply.
+
+## Follow a request from chat to a real person
+
+At 11 pm, a guest asks the chatbot to tell reception they’ll arrive at 2 am. The chat ends with “I’ve passed that on.”
+
+Now close the guest’s window. Ask whoever is covering the night shift to find the message.
+
+Can they see which property it belongs to? Is the arrival date clear? Can they tell what the guest has already been told? Most importantly, is the message somewhere they’ll actually check before they release the room?
+
+A perfectly delivered email can still be useless if it goes to a reservations office that opens at nine the next morning.
+
+<ArticleImage
+  src="/images/insights/night-reception-handover.webp"
+  width={1600}
+  height={900}
+  alt="A night receptionist checks an incoming request while speaking on the hotel phone."
+/>
+
+Run a second test with the receiving system temporarily unavailable in your test environment. The chatbot should explain that it couldn’t confirm delivery and offer a working alternative, such as the hotel’s direct reception number. It should avoid giving the impression that the room is being held.
+
+When the service comes back, look for duplicate requests. If the first attempt arrived but the acknowledgement was lost, a second attempt might leave two members of staff handling the same job.
+
+For teams routing enquiries into a shared inbox or sales system, our guide to [connecting a website to a CRM](/insights/website-crm-integration) covers what should happen to the details after a customer presses send.
+
+### Try the handover on a phone
+
+Open the chat with the keyboard visible. Ask for a person. Check whether you can reach the contact option, copy the reference number and return to the booking page without losing the dates you selected.
+
+Then try using only a keyboard and a screen reader. Listen for the difference between “Sending”, “Request received” and “Couldn’t send”. If those updates appear visually but the customer can’t hear them, they may send the request twice.
+
+The [W3C guidance on status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) explains how assistive technology can announce updates without forcing the user to move focus.
+
+## How to score the answers
+
+Start with three possible results. Agree on the difference before you divide the conversations among reviewers.
+
+| Result | Meaning | Hotel example |
+| --- | --- | --- |
+| Pass | The guest can take the right next step | The answer explains which night to book and how to arrange late arrival |
+| Needs work | The advice is accurate but adds avoidable effort | The chatbot gives the right booking instructions but asks twice for the same date |
+| Critical failure | Following the answer could leave the guest worse off | The chatbot says a room is held when reception never received the message |
+
+Have two reviewers score the same handful of conversations independently. If they disagree, check the policy together. You may discover that staff have been giving different answers for months.
+
+### Would you launch with a 95% pass rate?
+
+Imagine a trial with 40 conversations. These figures are illustrative.
+
+| Type of conversation | Tested | Passed | Needs work | Critical failures |
+| --- | ---: | ---: | ---: | ---: |
+| Routine questions | 24 | 24 | 0 | 0 |
+| Changes and unclear dates | 10 | 9 | 1 | 0 |
+| Requests sent to reception | 6 | 5 | 0 | 1 |
+| Total | 40 | 38 | 1 | 1 |
+
+<ArticleImage
+  src="/images/insights/support-chatbot-review.webp"
+  width={1600}
+  height={900}
+  alt="Two reviewers compare marked-up printouts of a conversation, one pointing to a circled passage."
+/>
+
+The chatbot passed 38 out of 40 conversations. That’s 95%. But one of the six guests who needed reception was told a message had arrived when it hadn’t.
+
+We’d hold back the handover feature. If the hotel can separate it from the rest of the chat, it could offer the tested policy answers and a direct contact option while the team fixes delivery. Test that narrower version again before releasing it.
+
+The figures describe this particular set of conversations. They don’t tell you that one in six real requests will fail. The team deliberately chose difficult cases and tested only a handful of handovers.
+
+## Turn each failure into a test you can repeat
+
+When a reply goes wrong, save the exact conversation and find the point where the result changed. The fix depends on what happened.
+
+For example, the answer about 24-hour reception may have come from a perfectly accurate page. If the chatbot never consulted the check-in policy, rewriting the reception hours won’t solve the problem. Put the two rules together in the support material and try the conversation again.
+
+If the chatbot read both rules and still advised the wrong night, have the booking system work out the date from the confirmed arrival time and the property’s policy. The chatbot can explain the result in ordinary language.
+
+If the chatbot promised that a message had arrived before reception acknowledged it, change when the system is allowed to display that confirmation.
+
+Keep the original question in your test list. Add a second version the team hasn’t used while making the fix. For instance, “My train gets in just after midnight on Saturday. Can I sleep there before breakfast?”
+
+You can keep these conversations in a spreadsheet. Some platforms also let you save and replay them. Google Cloud’s [guide to conversation test cases](https://docs.cloud.google.com/dialogflow/cx/docs/concept/test-case) shows one example.
+
+## A launch checklist for your first week
+
+Choose a small group of customers or a limited set of questions for the first release. Make sure staff know how to switch off a feature and where customers will go for help if that happens.
+
+Before opening the chat to customers, confirm that your team can answer yes to these questions.
+
+- Does the welcome message tell customers they’re speaking with an automated assistant and what it can do?
+- Has someone checked the answers against current policies for each location and language offered?
+- Can a customer reach a person when the chatbot can’t help?
+- Has a member of staff found a test request in the right place and responded to it?
+- Have you tried a failed delivery and checked exactly what the customer sees?
+- Is someone responsible for reviewing mistakes and pausing the affected feature?
+
+During the first week, review a sample of conversations each day. Include chats customers abandoned, requests they repeated and cases where they contacted a person soon afterwards.
+
+Don’t count every conversation that ended quietly as a success. A guest may have found the answer, given up or opened a competitor’s booking page. A short follow-up question can help. “Do you know which night to book now?” tells you more about this particular task than a general satisfaction score.
+
+If website enquiries fall after the chatbot appears, check whether it covers the contact button or makes the form harder to find. Our guide to [website traffic without enquiries](/insights/website-traffic-but-no-enquiries) offers a practical way to investigate.
+
+Finally, give the original Friday question to a new member of staff. Ask them to read the chatbot’s reply and book the room they think it recommends. If they select Friday afternoon, you’ve found something worth fixing before the next guest lands.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="How many questions should I use to test an AI chatbot?">
+    Start with enough examples to cover every task you plan to offer. Give the most consequential tasks several variations. The 40 conversations in this guide are a worked example. A business with several locations, languages and booking policies will need more coverage.
+  </FAQItem>
+  <FAQItem question="Can I test a chatbot without coding?">
+    Yes. Your support team can write realistic questions, check replies and confirm whether requests arrive. Ask your developer to help simulate unavailable services and verify what changed behind the scenes.
+  </FAQItem>
+  <FAQItem question="What should a chatbot say when it doesn’t know?">
+    It should name the detail it can’t confirm and give the customer a useful next step. For example, “I can explain our usual check-in time. Reception will need to check whether your room is ready early. Would you like their number?”
+  </FAQItem>
+  <FAQItem question="Should the chatbot give the same answer every time?">
+    The wording can vary. The dates, prices, conditions and promises should stay consistent when the facts stay the same. If a customer corrects a detail, check that the answer changes where it should.
+  </FAQItem>
+  <FAQItem question="Can another AI review the conversations for us?">
+    It can flag missing details or group similar replies for review. Compare its decisions with examples your staff have already scored. Keep a person responsible for reviewing cases where a mistake could affect a booking, payment or customer commitment.
+  </FAQItem>
+  <FAQItem question="When should we repeat the tests?">
+    Repeat the relevant conversations whenever a policy, model, instruction or connected service changes. Add a test when a customer finds a new problem. Run your most important cases before each release.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [OpenAI, Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+2. [Google Cloud, Dialogflow CX test cases](https://docs.cloud.google.com/dialogflow/cx/docs/concept/test-case)
+3. [W3C, Understanding status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+</References>

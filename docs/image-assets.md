@@ -254,6 +254,30 @@ work.
 | `event-hire-turnaround.webp` | 1600×900 | 247,414 B | Article image, after the time overlap table in "Watch out for a misleading total" |
 | `chair-colour-alternatives.webp` | 1600×900 | 152,290 B | Article image, before the closing customer reply in "How to move without losing current bookings" |
 
+## How to test an AI customer support chatbot (2026-12-21)
+
+Supplied by the Kipeo team through the image inbox for the Blog 13 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+three were revised (the cover traveller is looking up at the receptionist,
+not at her phone; the airport traveller holds the itinerary; the review
+image shows two pairs of hands on marked-up printouts, not two whole
+reviewers). All five are generated illustrations of a fictional hotel and
+its guests, not Kipeo staff, clients, premises or products, and are not
+evidence of client work. The printed pages in the policy and review images
+are blurred and carry no legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `ai-chatbot-hotel-arrival.webp` | 1680×1200 (7:5) | 193,852 B | Cover of `how-to-test-ai-customer-support-chatbot` (cards, article header); `focalPoint` 50% 30%; the traveller's face sits within y 130–330, so the higher focal point keeps it in the 3:2 card crop and the wide social crop |
+| `chatbot-policy-review.webp` | 1600×900 | 129,770 B | Article image, after the first table in "Decide what the chatbot can promise" |
+| `international-booking-dates.webp` | 1600×900 | 128,634 B | Article image, after the 04/05 example in "Give it a date that can be read two ways" |
+| `night-reception-handover.webp` | 1600×900 | 157,756 B | Article image, after the paragraph about the reservations office opening at nine in "Follow a request from chat to a real person" |
+| `support-chatbot-review.webp` | 1600×900 | 118,962 B | Article image, after the 40-conversation results table in "Would you launch with a 95% pass rate?" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
