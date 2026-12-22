@@ -329,6 +329,32 @@ unchanged.
 | `offline-field-service-visit.webp` | 1600×900 | 117,290 B | Article image, after the offline test table in "Try it without a connection" |
 | `field-service-pilot-review.webp` | 1600×900 | 230,550 B | Article image, at the end of "Measure what changed", directly before "Make the buying decision together" |
 
+## International SEO: which pages to translate first (draft, 2026-12-22)
+
+Supplied by the Kipeo team through the image inbox for the Blog 16 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+three were revised (the cover's curtains don't overlap: a hand draws back
+the indigo panel to reveal a courtyard; the sample-selection image shows
+string-tie sample envelopes and fabric rolls rather than sample requests at
+a cutting table; the shopping-test image names the ochre sample held up to
+the window light beside indigo curtains). The cover shows only a hand and
+fabric. The others are generated illustrations of a fictional curtain
+maker and its customers, not Kipeo staff, clients, premises or products,
+and are not evidence of client work. None contains legible text; the
+shopper's phone screen faces away.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `international-seo-linen.webp` | 1680×1200 (7:5) | 338,346 B | Cover of `international-seo-which-pages-to-translate` (cards, article header); `focalPoint` 50% 50%; the hand sits within x 790–1000, y 420–660, so it stays whole in the 3:2 card crop and the wide social crop |
+| `curtain-sample-selection.webp` | 1600×900 | 185,962 B | Article image, after the market comparison table in "Find the first market worth testing" |
+| `curtains-sold-as-pair.webp` | 1600×900 | 281,810 B | Article image, after the revised product description in "Fix the original wording before translating it" |
+| `multilingual-shopping-test.webp` | 1600×900 | 231,288 B | Article image, after the reviewer task in "Test the website with a customer task" |
+| `linen-sample-orders.webp` | 1600×900 | 205,462 B | Article image, after the sample request results table in "Decide whether to expand" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
