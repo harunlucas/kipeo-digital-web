@@ -329,7 +329,7 @@ unchanged.
 | `offline-field-service-visit.webp` | 1600×900 | 117,290 B | Article image, after the offline test table in "Try it without a connection" |
 | `field-service-pilot-review.webp` | 1600×900 | 230,550 B | Article image, at the end of "Measure what changed", directly before "Make the buying decision together" |
 
-## International SEO: which pages to translate first (draft, 2026-12-22)
+## International SEO: which pages to translate first (2026-12-22)
 
 Supplied by the Kipeo team through the image inbox for the Blog 16 brief.
 All five images arrived as WebP, named as in the brief, and were moved
@@ -354,6 +354,34 @@ shopper's phone screen faces away.
 | `curtains-sold-as-pair.webp` | 1600×900 | 281,810 B | Article image, after the revised product description in "Fix the original wording before translating it" |
 | `multilingual-shopping-test.webp` | 1600×900 | 231,288 B | Article image, after the reviewer task in "Test the website with a customer task" |
 | `linen-sample-orders.webp` | 1600×900 | 205,462 B | Article image, after the sample request results table in "Decide whether to expand" |
+
+## Does your business need a client portal? (2026-12-22)
+
+Supplied by the Kipeo team through the image inbox for the Blog 17 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+three were revised (the cover now also names the ground-coffee symbol on
+the second tin, which is the point of the comparison; the team-approval
+proof carries no visible marks, so it is described as printed, with one
+colleague pointing to the bean symbol; the production check shows only a
+gloved hand). The phone-review alt says "a phone" rather than "her phone".
+The cover is a still life with no people or lettering. The others are
+generated illustrations of a fictional packaging studio, its client and
+its production team, not Kipeo staff, clients, premises or products, and
+are not evidence of client work. The tin artwork is a coffee-plant
+illustration with a bean or ground-coffee symbol and no brand name; none
+of the images contains legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `client-portal-proof-approval.webp` | 1680×1200 (7:5) | 102,984 B | Cover of `does-your-business-need-a-client-portal` (cards, article header); `focalPoint` 50% 50%; both tins sit within y 210–950, so they stay whole in the 3:2 card crop and the wide social crop |
+| `packaging-studio-proof-selection.webp` | 1600×900 | 125,898 B | Article image, after the sample approval email in "Would a better email or shared folder do the job?" |
+| `mobile-client-proof-review.webp` | 1600×900 | 181,090 B | Article image, at the end of "Design the first screen around one decision", directly before "What if the designer uploads a new version?" |
+| `packaging-team-approval.webp` | 1600×900 | 177,512 B | Article image, after the roles table in "Decide who can see, comment and approve" |
+| `coffee-tin-production-check.webp` | 1600×900 | 138,478 B | Article image, in "Run a pilot with three different clients", directly before "At the end of the pilot, check four things." and the four measures |
 
 ## SafetyOS dashboard previews (2026-12-20)
 
