@@ -47,14 +47,26 @@ Two emails per submission, both from `CONTACT_FROM_EMAIL`:
 1. **Internal notification** to `CONTACT_TO_EMAIL`, Reply-To set to the
    visitor's validated address. If Brevo doesn't accept it, the submission
    fails (`kind: "delivery"`) and no acknowledgement is sent.
-   - Enquiries: `New Project Enquiry | <Service> | <Name>`
-   - Applications: `New Impact Build Application | <Organisation>`
+   - Enquiries: `New Project Enquiry (<Contact page | Start a Project>) | <Service> | <Name> | KD-XXXXXX`
+     (no source tag if an old cached page sent it without one)
+   - Applications: `New Impact Build Application | <Organisation> | KIB-XXXXXX`
 2. **Acknowledgement** to the visitor, Reply-To `CONTACT_TO_EMAIL`. Sent only
    after the internal notification was accepted. If it fails, the
    submission still succeeds with `acknowledgementSent: false`, and the form
    tells the visitor their submission arrived and needn't be resent.
-   - Enquiries: `We've received your enquiry | Kipeo Digital`
-   - Applications: `Application received | Kipeo Impact Build`
+   - Enquiries: `We've received your enquiry (Ref. KD-XXXXXX)`
+   - Applications: `Application received | Kipeo Impact Build (Ref. KIB-XXXXXX)`
+
+Each submission gets one random, non-sequential reference
+(`src/lib/generate-reference.ts`), quoted in both emails and returned to the
+form as `reference`. The enquiry form also sends `source`
+(`contact-page` or `start-project-panel`) so the notification names the form
+it came from.
+
+The templates render from a normalised submission record
+(`src/lib/submission-record.ts`): reference, kind, source, ISO timestamp and
+the submitted answers, never tokens or IPs. That shape is meant to be reused
+as-is if submissions are later stored in a CRM or dashboard.
 
 Templates (`src/lib/email/*-email-templates.ts`, layout in
 `template-helpers.ts`) are table-based HTML with inline styles plus a
@@ -62,6 +74,11 @@ plain-text part. All visitor content is HTML-escaped; subjects and display
 names have line breaks and control characters stripped
 (`header-safety.ts`). The logo is a PNG served from `/email/logo.png`
 (`src/app/email/logo.png/route.tsx`), because most clients block SVG.
+
+To review the designs without sending anything, run
+`node scripts/preview-emails.mjs` and open `.email-previews/index.html`
+(gitignored): every email rendered from fictional submissions at desktop and
+phone widths, with subjects and plain-text parts.
 
 Server logs name what failed (e.g. `internal notification failed
 (status=401 code=unauthorized)`), never keys, tokens or form contents.

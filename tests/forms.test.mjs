@@ -14,6 +14,9 @@ const { sanitizeHeaderText } = await import("../src/lib/email/header-safety.ts")
 const contactTemplates = await import("../src/lib/email/contact-email-templates.ts");
 const impactTemplates = await import("../src/lib/email/impact-build-email-templates.ts");
 const { resetSubmissionGuard } = await import("../src/lib/submission-guard.ts");
+const { buildProjectEnquiryRecord, buildImpactBuildRecord } = await import("../src/lib/submission-record.ts");
+const { contactFormSchema } = await import("../src/lib/contact-schema.ts");
+const { greetingName } = await import("../src/lib/email/greeting-name.ts");
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const BREVO = "https://api.brevo.com/v3/smtp/email";
@@ -219,7 +222,21 @@ for (const form of [
       assert.equal(calls.brevo[0].headers["api-key"], TEST_ENV.BREVO_API_KEY);
       assert.ok(!JSON.stringify(calls.brevo.map((c) => c.body)).includes(TEST_ENV.BREVO_API_KEY));
       assert.ok(!JSON.stringify(body).includes(TEST_ENV.BREVO_API_KEY));
+      // One reference, returned to the form and quoted in both emails.
+      assert.match(body.reference, form.action === "contact" ? /^KD-[A-HJ-NP-Z2-9]{6}$/ : /^KIB-[A-HJ-NP-Z2-9]{6}$/);
+      for (const email of [internal, ack]) {
+        assert.ok(email.subject.includes(body.reference) && email.htmlContent.includes(body.reference) && email.textContent.includes(body.reference));
+      }
     });
+
+    if (form.action === "contact") {
+      test("the form's source reaches the internal notification", async () => {
+        await form.POST(request(form.path, form.valid({ source: "start-project-panel" })));
+        assert.match(calls.brevo[0].body.subject, /^New Project Enquiry \(Start a Project\)/);
+        const rejected = await form.POST(request(form.path, form.valid({ source: "elsewhere" })));
+        assert.equal(rejected.status, 422);
+      });
+    }
 
     test("failed verification: no email, a `verification` failure the form can recover from", async () => {
       siteverify = () => json(200, { success: false, "error-codes": ["invalid-input-response"] });
@@ -416,51 +433,130 @@ describe("Brevo client", () => {
 
 describe("Email templates", () => {
   const hostile = '<script>alert("x")</script> & <b>bold</b>';
+  const at = new Date("2026-12-17T10:00:00Z");
+  const enquiryRecord = (overrides = {}, reference = "KD-ABC234") =>
+    buildProjectEnquiryRecord(contactFormSchema.parse(enquiry(overrides)), reference, at);
+  const applicationRecord = (overrides = {}, reference = "KIB-ABC234") =>
+    buildImpactBuildRecord(validApplication(overrides), reference, at);
 
   test("enquiry: subjects, escaping, plain text and branding", () => {
-    const data = enquiry({ fullName: `Amina ${hostile}`, projectSummary: `Details ${hostile}`, service: "" });
-    const internal = contactTemplates.buildInternalNotificationEmail(data, new Date("2026-12-17T10:00:00Z"));
-    assert.match(internal.subject, /^New Project Enquiry \| Service not selected \| Amina /);
+    const record = enquiryRecord({ fullName: `Amina ${hostile}`, projectSummary: `Details ${hostile}`, service: "" });
+    const internal = contactTemplates.buildInternalNotificationEmail(record);
+    assert.match(internal.subject, /^New Project Enquiry \| Service not selected \| Amina .* \| KD-ABC234$/);
     assert.doesNotMatch(internal.html, /<script>/);
     assert.match(internal.html, /&lt;script&gt;/);
     assert.match(internal.html, /#f8f3ea/i, "warm ivory background");
     assert.match(internal.html, /https:\/\/kipeodigital\.com\/email\/logo\.png/);
     assert.match(internal.text, /Details <script>/, "plain text carries the raw text, not HTML");
+    assert.doesNotMatch(internal.html, /In their words/);
 
-    const ack = contactTemplates.buildConfirmationEmail(data);
-    assert.equal(ack.subject, "We've received your enquiry | Kipeo Digital");
+    const ack = contactTemplates.buildConfirmationEmail(record);
+    assert.equal(ack.subject, "We've received your enquiry (Ref. KD-ABC234)");
     assert.doesNotMatch(ack.html, /<script>/);
     assert.match(ack.html, /href="https:\/\/kipeodigital\.com"/);
     assert.match(ack.text, /hello@kipeodigital\.com/);
     assert.doesNotMatch(`${ack.text} ${ack.html}`, /within \d+ (hours|days|business)/i, "no response-time promise");
   });
 
+  test("enquiry: internal notification is laid out for review", () => {
+    const record = enquiryRecord({ service: "websites-and-commerce", source: "start-project-panel" });
+    const internal = contactTemplates.buildInternalNotificationEmail(record);
+    assert.equal(internal.subject, "New Project Enquiry (Start a Project) | Websites & e-commerce | Amina Otieno | KD-ABC234");
+    assert.match(internal.html, /Start a Project panel/);
+    assert.match(internal.html, /href="mailto:amina@example\.org\?subject=[^"]*KD-ABC234[^"]*"[^>]*>Reply to client</);
+    assert.match(internal.html, /href="mailto:amina@example\.org"/, "clickable email");
+    assert.match(internal.html, /13:00 EAT/);
+    assert.match(internal.html, /10:00 UTC/);
+    for (const part of [internal.text]) assert.match(part, /13:00 EAT[\s\S]*10:00 UTC/);
+
+    const page = contactTemplates.buildInternalNotificationEmail(enquiryRecord({ source: "contact-page" }));
+    assert.match(page.subject, /^New Project Enquiry \(Contact page\) \|/);
+    const unknown = contactTemplates.buildInternalNotificationEmail(enquiryRecord());
+    assert.match(unknown.subject, /^New Project Enquiry \| /, "older clients without a source still work");
+  });
+
+  test("enquiry: UTC names its own date when it differs from Nairobi's", () => {
+    const record = buildProjectEnquiryRecord(contactFormSchema.parse(enquiry()), "KD-ABC234", new Date("2026-12-17T22:30:00Z"));
+    const { text } = contactTemplates.buildInternalNotificationEmail(record);
+    assert.match(text, /Date: Fri, 18 Dec 2026/);
+    assert.match(text, /Nairobi time: 01:30 EAT/);
+    assert.match(text, /UTC: 22:30 UTC, Thu, 17 Dec 2026/);
+  });
+
+  test("enquiry: message formatting is kept in HTML and plain text", () => {
+    const message = "Line one\n\n  - indented point\r\nLast line";
+    const record = enquiryRecord({ projectSummary: message });
+    const internal = contactTemplates.buildInternalNotificationEmail(record);
+    assert.match(internal.html, /Line one<br><br>&nbsp;&nbsp;- indented point<br>Last line/);
+    assert.ok(internal.text.includes(message.trim()));
+  });
+
+  test("enquiry acknowledgement: reference, contact options and work link", () => {
+    const ack = contactTemplates.buildConfirmationEmail(enquiryRecord());
+    assert.match(ack.html, /KD-ABC234/);
+    assert.match(ack.text, /KD-ABC234/);
+    assert.match(ack.html, /href="https:\/\/kipeodigital\.com\/work"/);
+    assert.match(ack.text, /https:\/\/kipeodigital\.com\/work/);
+    assert.match(ack.html, /href="https:\/\/wa\.me\/254768386988\?text=[^"]*KD-ABC234/);
+    assert.match(ack.html, /href="tel:\+254768386988"/);
+  });
+
+  test("greeting: lowercase names are capitalised, intentional formatting kept", () => {
+    assert.equal(greetingName("amina otieno"), "Amina");
+    assert.equal(greetingName("mary-jane o'brien"), "Mary-Jane");
+    assert.equal(greetingName("o'brien"), "O'Brien");
+    assert.equal(greetingName("McKenzie Ochieng"), "McKenzie");
+    assert.equal(greetingName("DeShawn Lee"), "DeShawn");
+    assert.equal(greetingName("AMINA"), "AMINA");
+    assert.equal(greetingName("dr otieno"), "Dr Otieno");
+    assert.equal(greetingName("Dr. Wanjiru Kamau"), "Dr. Kamau");
+    assert.equal(greetingName("élodie martin"), "Élodie");
+    assert.equal(greetingName("   "), "");
+    const ack = contactTemplates.buildConfirmationEmail(enquiryRecord({ fullName: "amina otieno" }));
+    assert.match(ack.text, /^Hello Amina,/);
+  });
+
   test("enquiry subject names the chosen service", async () => {
     const { enquiryServiceIds, enquiryServiceLabels } = await import("../src/content/enquiry.ts");
     const id = enquiryServiceIds[0];
-    const { subject } = contactTemplates.buildInternalNotificationEmail(enquiry({ service: id }), new Date());
-    assert.equal(subject, `New Project Enquiry | ${enquiryServiceLabels[id]} | Amina Otieno`);
+    const { subject } = contactTemplates.buildInternalNotificationEmail(enquiryRecord({ service: id }));
+    assert.equal(subject, `New Project Enquiry | ${enquiryServiceLabels[id]} | Amina Otieno | KD-ABC234`);
   });
 
   test("Impact Build: sections, escaping, no-guarantee wording", () => {
-    const data = validApplication({ organisationName: `Trust ${hostile}`, problemToSolve: `Problem ${hostile} long enough` });
-    const internal = impactTemplates.buildInternalNotificationEmail(data, "KIB-ABC234", new Date());
-    assert.match(internal.subject, /^New Impact Build Application \| Trust /);
+    const record = applicationRecord({ organisationName: `Trust ${hostile}`, problemToSolve: `Problem ${hostile} long enough` });
+    const internal = impactTemplates.buildInternalNotificationEmail(record);
+    assert.match(internal.subject, /^New Impact Build Application \| Trust .* \| KIB-ABC234$/);
     assert.doesNotMatch(internal.html, /<script>/);
+    assert.match(internal.html, /Reply to applicant/);
     for (const section of ["Applicant", "Organisation or initiative", "Project", "Readiness", "Declarations"]) {
       assert.ok(internal.html.includes(section) && internal.text.includes(section.toUpperCase()), section);
     }
 
-    const ack = impactTemplates.buildConfirmationEmail(data, "KIB-ABC234");
-    assert.equal(ack.subject, "Application received | Kipeo Impact Build");
+    const ack = impactTemplates.buildConfirmationEmail(record);
+    assert.equal(ack.subject, "Application received | Kipeo Impact Build (Ref. KIB-ABC234)");
     assert.match(ack.text, /does not guarantee selection/);
     assert.match(ack.html, /does not guarantee selection/);
     assert.match(ack.text, /KIB-ABC234/);
+    assert.match(ack.html, /Kipeo Impact Build/);
+    assert.match(ack.html, /href="https:\/\/kipeodigital\.com\/work"/);
     assert.doesNotMatch(ack.html, /<script>/);
   });
 
+  test("Impact Build record never carries the token, honeypot or submission id", () => {
+    const record = buildImpactBuildRecord(
+      validApplication({ submissionId: "6f1c2b8a-1111-4222-8333-944455556666" }),
+      "KIB-ABC234",
+      at,
+    );
+    const json = JSON.stringify(record);
+    assert.doesNotMatch(json, /DUMMY\.TOKEN|turnstileToken|honeypot|submissionId/);
+    assert.equal(record.version, 1);
+    assert.equal(record.submittedAt, "2026-12-17T10:00:00.000Z");
+  });
+
   test("subjects cannot carry header line breaks", () => {
-    const internal = contactTemplates.buildInternalNotificationEmail(enquiry({ fullName: "Amina\r\nBcc: x@evil.example" }), new Date());
+    const internal = contactTemplates.buildInternalNotificationEmail(enquiryRecord({ fullName: "Amina\r\nBcc: x@evil.example" }));
     assert.doesNotMatch(internal.subject, /[\r\n]/);
   });
 });

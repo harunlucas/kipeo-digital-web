@@ -1,118 +1,161 @@
-import type { ContactFormValues } from "@/lib/contact-schema";
-import { enquiryServiceLabels } from "@/content/enquiry";
 import { escapeHtml } from "@/lib/escape-html";
 import {
-  calloutHtml,
+  buttonHtml,
+  contactOptionsHtml,
+  contactOptionsText,
   detailsTableHtml,
   detailsText,
+  emailColors,
   emailLayout,
   footerText,
-  formatSubmittedAt,
-  linkHtml,
+  formatSubmissionTimes,
   longAnswerHtml,
+  messageHtml,
+  panelHtml,
   paragraphHtml,
+  referenceChipHtml,
   sectionHeadingHtml,
   sectionText,
+  signOffHtml,
+  signOffText,
+  spacerHtml,
+  type DetailRow,
   type EmailContent,
 } from "@/lib/email/template-helpers";
+import { greetingLine } from "@/lib/email/greeting-name";
 import { sanitizeHeaderText } from "@/lib/email/header-safety";
+import { submissionSourceLabels, type ProjectEnquiryRecord } from "@/lib/submission-record";
 import { siteConfig } from "@/content/site-config";
 
 export type { EmailContent };
 
-function serviceLabel(data: ContactFormValues): string {
-  return data.service ? enquiryServiceLabels[data.service] : "";
-}
+/** Short source tag for the internal subject line, so the inbox tells the forms apart. */
+const subjectSourceTag: Record<ProjectEnquiryRecord["source"], string> = {
+  "contact-page": " (Contact page)",
+  "start-project-panel": " (Start a Project)",
+  "impact-build-form": "",
+  unknown: "",
+};
 
 /**
- * Sent to Kipeo. The outer email's Reply-To is the enquirer's validated
- * address, so replying goes straight to them.
+ * Sent to Kipeo, laid out for reviewing a lead quickly: the service first,
+ * then who, when and where from, then the message exactly as written. The
+ * outer email's Reply-To is the enquirer's validated address (see
+ * deliver-form-emails.ts), so replying goes straight to them; the button
+ * does the same with the reference in the subject.
  */
-export function buildInternalNotificationEmail(data: ContactFormValues, submittedAt: Date): EmailContent {
-  const service = serviceLabel(data);
-  const subject = sanitizeHeaderText(
-    `New Project Enquiry | ${service || "Service not selected"} | ${data.fullName}`,
-  );
+export function buildInternalNotificationEmail(record: ProjectEnquiryRecord): EmailContent {
+  const { reference, contact } = record;
+  const service = record.service?.label ?? "Service not selected";
+  const source = submissionSourceLabels[record.source];
+  const times = formatSubmissionTimes(record.submittedAt);
 
-  const rows: [string, string][] = [
-    ["Name", data.fullName],
-    ["Email", data.email],
-    ["Service of interest", service || "Not selected"],
-    ["Submitted", formatSubmittedAt(submittedAt)],
+  const subject = sanitizeHeaderText(
+    `New Project Enquiry${subjectSourceTag[record.source]} | ${service} | ${contact.fullName} | ${reference}`,
+  );
+  const replyHref = `mailto:${contact.email}?subject=${encodeURIComponent(`Re: Your enquiry to ${siteConfig.name} (Ref. ${reference})`)}`;
+
+  const rows: DetailRow[] = [
+    { label: "Client", value: contact.fullName },
+    { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+    { label: "Service", value: service },
+    { label: "Reference", value: reference, mono: true },
+    { label: "Form", value: source },
+    { label: "Date", value: times.date },
+    { label: "Nairobi time", value: times.nairobi },
+    { label: "UTC", value: times.utc },
   ];
 
   const html = emailLayout({
-    title: "New project enquiry",
-    preheader: `${data.fullName}${service ? ` · ${service}` : ""}`,
+    variant: "internal",
+    eyebrow: `New enquiry · ${source}`,
+    title: service,
+    preheader: `${contact.fullName} · ${source} · ${reference}`,
     bodyHtml: [
-      paragraphHtml(`Reply to this email to respond to ${escapeHtml(data.fullName)} directly.`, { muted: true, small: true }),
-      sectionHeadingHtml("Contact"),
-      detailsTableHtml(rows),
-      sectionHeadingHtml("Project details"),
-      longAnswerHtml("In their words", data.projectSummary),
+      paragraphHtml(
+        `from <strong style="color:${emailColors.charcoal};">${escapeHtml(contact.fullName)}</strong>&nbsp;&nbsp;${referenceChipHtml(reference)}`,
+        { spacing: 20 },
+      ),
+      buttonHtml(replyHref, "Reply to client"),
+      spacerHtml(24),
+      panelHtml(detailsTableHtml(rows, { compact: true })),
+      sectionHeadingHtml("Message"),
+      messageHtml(record.message),
+      spacerHtml(20),
+      paragraphHtml(`Replying to this email also reaches ${escapeHtml(contact.fullName)} directly.`, { muted: true, small: true, spacing: 0 }),
     ].join(""),
   });
 
   const text = [
-    "New project enquiry",
-    "Reply to this email to respond to the enquirer directly.",
-    sectionText("Contact"),
-    detailsText(rows),
-    sectionText("Project details"),
-    data.projectSummary,
+    `NEW ENQUIRY · ${source.toUpperCase()}`,
+    service,
+    `from ${contact.fullName} · ${reference}`,
     "",
-    footerText(),
+    `Reply to client: ${contact.email}`,
+    sectionText("Details"),
+    detailsText(rows),
+    sectionText("Message"),
+    record.message,
+    "",
+    `Replying to this email also reaches ${contact.fullName} directly.`,
+    "",
+    footerText("internal"),
   ].join("\n");
 
   return { subject, html, text };
 }
 
 /**
- * Sent to the enquirer. Warm and plain; no promised response time and no
- * marketing-subscription language.
+ * Sent to the enquirer. Warm and brief: a thank-you, the reference, what they
+ * sent, and how to add to it. No promised response time and no marketing.
  */
-export function buildConfirmationEmail(data: ContactFormValues): EmailContent {
-  const service = serviceLabel(data);
-  const subject = `We've received your enquiry | ${siteConfig.name}`;
-  const firstName = data.fullName.split(/\s+/)[0] || data.fullName;
+export function buildConfirmationEmail(record: ProjectEnquiryRecord): EmailContent {
+  const { reference } = record;
+  const service = record.service?.label ?? "Not selected";
+  const greeting = greetingLine(record.contact.fullName);
+  const subject = `We've received your enquiry (Ref. ${reference})`;
+
+  const intro = "Thank you for telling us about your project. It's now with our team, and we'll read it properly before replying to this email address.";
+  const nextStep = "The first conversation is free. If the project looks like a good fit, we'll follow up with a written proposal, also without obligation.";
+  const optionsIntro = "Want to add something?";
+
+  const rows: DetailRow[] = [
+    { label: "Reference", value: reference, mono: true },
+    { label: "Service", value: service },
+  ];
 
   const html = emailLayout({
-    title: "We've received your enquiry",
-    preheader: `Thank you for getting in touch with ${siteConfig.name}.`,
+    eyebrow: "Project enquiry",
+    title: "Thanks for getting in touch",
+    preheader: `Your enquiry is with our team. Your reference is ${reference}.`,
     bodyHtml: [
-      paragraphHtml(`Hello ${escapeHtml(firstName)},`),
-      paragraphHtml(
-        `Thank you for getting in touch with ${escapeHtml(siteConfig.name)}. Your enquiry has reached our team, and we'll read it carefully and reply to this email address.`,
-      ),
-      paragraphHtml(
-        "The first conversation is free. If the project is a good fit, we'll follow it with a written proposal, also without obligation.",
-      ),
-      sectionHeadingHtml("What you sent us"),
-      detailsTableHtml([["Service of interest", service || "Not selected"]]),
-      longAnswerHtml("Project details", data.projectSummary),
-      calloutHtml(
-        `Want to add something? Simply reply to this email, call ${linkHtml(siteConfig.phoneHref, siteConfig.phone)} or ${linkHtml(siteConfig.whatsappHref, "message us on WhatsApp")}.`,
-      ),
-      paragraphHtml(`Warm regards,<br>The ${escapeHtml(siteConfig.name)} team`),
+      paragraphHtml(escapeHtml(greeting)),
+      paragraphHtml(escapeHtml(intro)),
+      paragraphHtml(escapeHtml(nextStep), { spacing: 8 }),
+      sectionHeadingHtml("Your enquiry"),
+      panelHtml(detailsTableHtml(rows, { compact: true })),
+      longAnswerHtml("Project details", record.message),
+      contactOptionsHtml(reference, optionsIntro),
+      spacerHtml(24),
+      signOffHtml(),
     ].join(""),
   });
 
   const text = [
-    `Hello ${firstName},`,
+    greeting,
     "",
-    `Thank you for getting in touch with ${siteConfig.name}. Your enquiry has reached our team, and we'll read it carefully and reply to this email address.`,
+    intro,
     "",
-    "The first conversation is free. If the project is a good fit, we'll follow it with a written proposal, also without obligation.",
-    sectionText("What you sent us"),
-    `Service of interest: ${service || "Not selected"}`,
+    nextStep,
+    sectionText("Your enquiry"),
+    detailsText(rows),
     "",
     "Project details:",
-    data.projectSummary,
+    record.message,
     "",
-    `Want to add something? Simply reply to this email, call ${siteConfig.phone} or message us on WhatsApp: ${siteConfig.whatsappHref}`,
+    contactOptionsText(optionsIntro),
     "",
-    "Warm regards,",
-    `The ${siteConfig.name} team`,
+    signOffText(),
     "",
     footerText(),
   ].join("\n");

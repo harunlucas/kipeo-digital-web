@@ -150,7 +150,13 @@ export function EnquiryForm({ context, onClose }: EnquiryFormProps) {
     if (submittingRef.current) return;
 
     submissionIdRef.current ??= newSubmissionId();
-    const candidate = { ...draft, honeypot, turnstileToken, submissionId: submissionIdRef.current };
+    const candidate = {
+      ...draft,
+      honeypot,
+      turnstileToken,
+      submissionId: submissionIdRef.current,
+      source: context === "page" ? ("contact-page" as const) : ("start-project-panel" as const),
+    };
     const local = contactFormSchema.safeParse(candidate);
     if (!local.success) {
       const fieldErrors = collectErrors(local.error.issues);

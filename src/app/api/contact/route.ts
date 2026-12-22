@@ -1,5 +1,6 @@
 import { contactFormSchema } from "@/lib/contact-schema";
 import { handleFormSubmission } from "@/lib/form-route";
+import { generateEnquiryReference } from "@/lib/generate-reference";
 import { sendContactEmails } from "@/lib/email/send-contact-emails";
 
 export const runtime = "nodejs";
@@ -13,8 +14,9 @@ export async function POST(request: Request) {
     schema: contactFormSchema,
     maxBodyBytes: 20_000,
     deliver: async (data) => {
-      const { acknowledgementSent } = await sendContactEmails(data, new Date());
-      return { acknowledgementSent };
+      const reference = generateEnquiryReference();
+      const { acknowledgementSent } = await sendContactEmails(data, reference, new Date());
+      return { reference, acknowledgementSent };
     },
   });
 }

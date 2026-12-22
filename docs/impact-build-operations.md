@@ -55,7 +55,7 @@ When a recipient is selected:
 
 No new variables. `/api/impact-build` reuses exactly what `/api/contact` already uses: `BREVO_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_FROM_NAME`, `CONTACT_TO_EMAIL`, and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` (required in production). See `.env.example` and `docs/contact-form-setup.md` for what each does and how to provision them — nothing here is Impact-Build-specific.
 
-Application notifications land in the same inbox as ordinary contact enquiries (`CONTACT_TO_EMAIL`). Distinguish them by subject line (`New Impact Build Application | <Organisation name>`); the `KIB-XXXXXX` reference is the first row of the email. The applicant's acknowledgement is titled `Application received | Kipeo Impact Build`.
+Application notifications land in the same inbox as ordinary contact enquiries (`CONTACT_TO_EMAIL`). Distinguish them by subject line (`New Impact Build Application | <Organisation name> | KIB-XXXXXX`); the reference is also at the top of the email. The applicant's acknowledgement is titled `Application received | Kipeo Impact Build (Ref. KIB-XXXXXX)`, and enquiries carry their own `KD-XXXXXX` references.
 
 ## Reviewing applications
 

@@ -1,93 +1,103 @@
-import type { ImpactBuildApplicationValues } from "@/lib/impact-build-schema";
 import { escapeHtml } from "@/lib/escape-html";
 import {
-  calloutHtml,
+  buttonHtml,
+  contactOptionsHtml,
+  contactOptionsText,
   detailsTableHtml,
   detailsText,
+  emailColors,
   emailLayout,
   footerText,
-  formatSubmittedAt,
+  formatSubmissionTimes,
   linkHtml,
   longAnswerHtml,
+  noteHtml,
+  panelHtml,
   paragraphHtml,
+  referenceChipHtml,
   sectionHeadingHtml,
   sectionText,
+  signOffHtml,
+  signOffText,
+  spacerHtml,
+  type DetailRow,
   type EmailContent,
 } from "@/lib/email/template-helpers";
+import { greetingLine } from "@/lib/email/greeting-name";
 import { sanitizeHeaderText } from "@/lib/email/header-safety";
+import { submissionSourceLabels, type ImpactBuildRecord } from "@/lib/submission-record";
 import { siteConfig } from "@/content/site-config";
 import { impactBuildConfig } from "@/content/impact-build";
 
 export type { EmailContent };
 
-type Row = readonly [string, string];
-type Section = { title: string; rows?: Row[]; answers?: Row[] };
+type Section = { title: string; rows?: DetailRow[]; answers?: [string, string][] };
 
 const yesNo = (value: boolean) => (value ? "Yes" : "No");
 
+/** A tel: link for a phone number with enough digits to dial; otherwise none. */
+function telHref(phone: string): string | undefined {
+  const digits = phone.replace(/[^\d+]/g, "");
+  return digits.replace(/\D/g, "").length >= 7 ? `tel:${digits}` : undefined;
+}
+
 /** The application in reading order, grouped the same way as the form's steps. */
-function applicationSections(data: ImpactBuildApplicationValues, reference: string, submittedAt: Date): Section[] {
+function applicationSections(record: ImpactBuildRecord): Section[] {
+  const a = record.application;
   return [
-    {
-      title: "Application",
-      rows: [
-        ["Reference", reference],
-        ["Submitted", formatSubmittedAt(submittedAt)],
-      ],
-    },
     {
       title: "Applicant",
       rows: [
-        ["Full name", data.fullName],
-        ["Email", data.email],
-        ["Phone / WhatsApp", data.phone],
-        ["Country", data.country],
-        ["Preferred contact", data.preferredContact],
+        { label: "Full name", value: a.fullName },
+        { label: "Email", value: a.email, href: `mailto:${a.email}` },
+        { label: "Phone / WhatsApp", value: a.phone, href: telHref(a.phone) },
+        { label: "Country", value: a.country },
+        { label: "Preferred contact", value: a.preferredContact },
       ],
     },
     {
       title: "Organisation or initiative",
       rows: [
-        ["Name", data.organisationName],
-        ["Type", data.organisationType],
-        ["Existing website", data.existingWebsite || ""],
-        ["Primary area of work", data.primaryAreaOfWork],
+        { label: "Name", value: a.organisationName },
+        { label: "Type", value: a.organisationType },
+        { label: "Existing website", value: a.existingWebsite || "" },
+        { label: "Primary area of work", value: a.primaryAreaOfWork },
       ],
-      answers: [["Description", data.organisationDescription]],
+      answers: [["Description", a.organisationDescription]],
     },
     {
       title: "Project",
       rows: [
-        ["Requested project type", data.requestedProjectType],
-        ["Content currently available", data.contentAvailable],
-        ["Preferred timeline", data.preferredTimeline],
+        { label: "Requested project type", value: a.requestedProjectType },
+        { label: "Content currently available", value: a.contentAvailable },
+        { label: "Preferred timeline", value: a.preferredTimeline },
       ],
       answers: [
-        ["Problem to be solved", data.problemToSolve],
-        ["Who will use or benefit", data.intendedUsers],
-        ["Why the project matters", data.whyItMatters],
-        ["What currently exists", data.whatCurrentlyExists || ""],
-        ["Desired result", data.desiredResult],
-        ["Essential features", data.essentialFeatures],
+        ["Problem to be solved", a.problemToSolve],
+        ["Who will use or benefit", a.intendedUsers],
+        ["Why the project matters", a.whyItMatters],
+        ["What currently exists", a.whatCurrentlyExists || ""],
+        ["Desired result", a.desiredResult],
+        ["Essential features", a.essentialFeatures],
       ],
     },
     {
       title: "Readiness",
       rows: [
-        ["Decision-maker", data.decisionMakerRole],
-        ["Can take part in discovery and reviews", data.canParticipateInDiscovery],
-        ["Can provide content", data.canProvideContent],
-        ["Can cover approved third-party costs", data.canCoverThirdPartyCosts],
-        ["Can maintain after handover", data.canMaintainAfterHandover],
+        { label: "Decision-maker", value: a.decisionMakerRole },
+        { label: "Can take part in discovery and reviews", value: a.canParticipateInDiscovery },
+        { label: "Can provide content", value: a.canProvideContent },
+        { label: "Can cover approved third-party costs", value: a.canCoverThirdPartyCosts },
+        { label: "Can maintain after handover", value: a.canMaintainAfterHandover },
       ],
-      answers: [["Anything else", data.anythingElse || ""]],
+      answers: a.anythingElse ? [["Anything else", a.anythingElse]] : [],
     },
     {
       title: "Declarations",
       rows: [
-        ["Privacy notice acknowledged", yesNo(data.privacyAcknowledged)],
-        ["Programme terms accepted", yesNo(data.termsAccepted)],
-        ["Information declared accurate", yesNo(data.accuracyDeclared)],
+        { label: "Privacy notice acknowledged", value: yesNo(a.privacyAcknowledged) },
+        { label: "Programme terms accepted", value: yesNo(a.termsAccepted) },
+        { label: "Information declared accurate", value: yesNo(a.accuracyDeclared) },
       ],
     },
   ];
@@ -95,100 +105,142 @@ function applicationSections(data: ImpactBuildApplicationValues, reference: stri
 
 /**
  * Sent to Kipeo. Never includes Turnstile tokens, IP addresses or other
- * secrets — those never reach this function. The outer email's Reply-To is
- * the applicant's validated address.
+ * secrets: the record never holds them. The outer email's Reply-To is the
+ * applicant's validated address.
  */
-export function buildInternalNotificationEmail(
-  data: ImpactBuildApplicationValues,
-  reference: string,
-  submittedAt: Date,
-): EmailContent {
-  const subject = sanitizeHeaderText(`New Impact Build Application | ${data.organisationName}`);
-  const sections = applicationSections(data, reference, submittedAt);
+export function buildInternalNotificationEmail(record: ImpactBuildRecord): EmailContent {
+  const { reference, contact, organisation } = record;
+  const projectType = record.application.requestedProjectType;
+  const source = submissionSourceLabels[record.source];
+  const times = formatSubmissionTimes(record.submittedAt);
+  const sections = applicationSections(record);
+
+  const subject = sanitizeHeaderText(`New Impact Build Application | ${organisation.name} | ${reference}`);
+  const replyHref = `mailto:${contact.email}?subject=${encodeURIComponent(`Re: Your Kipeo Impact Build application (Ref. ${reference})`)}`;
+
+  const meta: DetailRow[] = [
+    { label: "Reference", value: reference, mono: true },
+    { label: "Form", value: source },
+    { label: "Date", value: times.date },
+    { label: "Nairobi time", value: times.nairobi },
+    { label: "UTC", value: times.utc },
+  ];
 
   const html = emailLayout({
-    title: "New Impact Build application",
-    preheader: `${data.organisationName} · ${reference}`,
+    variant: "internal",
+    accent: true,
+    eyebrow: "Impact Build application",
+    title: organisation.name,
+    preheader: `${projectType} · ${contact.fullName} · ${reference}`,
     bodyHtml: [
       paragraphHtml(
-        `${escapeHtml(data.fullName)} applied on behalf of <strong>${escapeHtml(data.organisationName)}</strong>. Reply to this email to respond to them directly.`,
-        { small: true, muted: true },
+        `${escapeHtml(projectType)} · from <strong style="color:${emailColors.charcoal};">${escapeHtml(contact.fullName)}</strong>&nbsp;&nbsp;${referenceChipHtml(reference)}`,
+        { spacing: 20 },
       ),
+      buttonHtml(replyHref, "Reply to applicant"),
+      spacerHtml(24),
+      panelHtml(detailsTableHtml(meta, { compact: true })),
       ...sections.map((section) =>
         [
           sectionHeadingHtml(section.title),
-          section.rows ? detailsTableHtml(section.rows) : "",
+          section.rows ? detailsTableHtml(section.rows, { compact: true }) : "",
           ...(section.answers ?? []).map(([label, value]) => longAnswerHtml(label, value)),
         ].join(""),
       ),
+      spacerHtml(20),
+      paragraphHtml(`Replying to this email also reaches ${escapeHtml(contact.fullName)} directly.`, { muted: true, small: true, spacing: 0 }),
     ].join(""),
   });
 
   const text = [
-    "New Impact Build application",
-    `${data.fullName} applied on behalf of ${data.organisationName}. Reply to this email to respond to them directly.`,
+    "NEW IMPACT BUILD APPLICATION",
+    organisation.name,
+    `${projectType} · from ${contact.fullName} · ${reference}`,
+    "",
+    `Reply to applicant: ${contact.email}`,
+    sectionText("Submission"),
+    detailsText(meta),
     ...sections.flatMap((section) => [
       sectionText(section.title),
       ...(section.rows ? [detailsText(section.rows)] : []),
       ...(section.answers ?? []).flatMap(([label, value]) => ["", `${label}:`, value || "—"]),
     ]),
     "",
-    footerText(),
+    `Replying to this email also reaches ${contact.fullName} directly.`,
+    "",
+    footerText("internal"),
   ].join("\n");
 
   return { subject, html, text };
 }
 
 /**
- * Sent to the applicant. States plainly that an application does not
+ * Sent to the applicant. Distinct from a project enquiry acknowledgement
+ * (programme eyebrow, teal band), states plainly that applying does not
  * guarantee selection, and promises no decision date unless a review period
  * is configured in src/content/impact-build.ts.
  */
-export function buildConfirmationEmail(data: ImpactBuildApplicationValues, reference: string): EmailContent {
-  const subject = "Application received | Kipeo Impact Build";
-  const firstName = data.fullName.split(/\s+/)[0] || data.fullName;
-  const reviewNote = impactBuildConfig.reviewPeriod
-    ? ` Applications are typically reviewed within ${impactBuildConfig.reviewPeriod}.`
-    : "";
+export function buildConfirmationEmail(record: ImpactBuildRecord): EmailContent {
+  const { reference, organisation } = record;
+  const greeting = greetingLine(record.contact.fullName);
+  const subject = `Application received | Kipeo Impact Build (Ref. ${reference})`;
   const termsUrl = `${siteConfig.url}/impact-build/terms`;
 
+  const thanks = `Thank you for applying to the Kipeo Impact Build on behalf of ${organisation.name}, and for the care you've taken in explaining your work.`;
+  const review = `We'll assess your application against the published programme criteria.${
+    impactBuildConfig.reviewPeriod ? ` Applications are typically reviewed within ${impactBuildConfig.reviewPeriod}.` : ""
+  }`;
+  /** Follows "Please note:". */
+  const notice =
+    "submitting an application does not guarantee selection. Shortlisted applicants may be contacted for more information, and no project begins until a written Impact Build agreement has been accepted.";
+  const optionsIntro = "Need to update something?";
+
+  const rows: DetailRow[] = [
+    { label: "Reference", value: reference, mono: true },
+    { label: "Organisation", value: organisation.name },
+    { label: "Requested project", value: record.application.requestedProjectType },
+  ];
+
   const html = emailLayout({
+    accent: true,
+    eyebrow: "Kipeo Impact Build",
     title: "Your application has been received",
     preheader: `Thank you for applying to the Kipeo Impact Build. Your reference is ${reference}.`,
     bodyHtml: [
-      paragraphHtml(`Hello ${escapeHtml(firstName)},`),
-      paragraphHtml(
-        `Thank you for applying to the Kipeo Impact Build, and for taking the time to explain the problem and the work behind ${escapeHtml(data.organisationName)}. We'll assess your application carefully against the published Impact Build criteria.${escapeHtml(reviewNote)}`,
-      ),
-      calloutHtml(`Your application reference is <strong style="font-family:Menlo,Consolas,monospace;">${escapeHtml(reference)}</strong>. Please quote it if you contact us about your application.`),
-      sectionHeadingHtml("What happens next"),
-      paragraphHtml(
-        "Receiving your application does not guarantee selection. Shortlisted applicants may be contacted for further information. No project exists, and development does not begin, until a written Impact Build agreement has been accepted.",
-      ),
-      paragraphHtml(`The full programme terms are at ${linkHtml(termsUrl, "kipeodigital.com/impact-build/terms")}.`),
-      paragraphHtml(
-        `If anything essential changes before a decision is made, reply to this email quoting reference ${escapeHtml(reference)}.`,
-      ),
-      paragraphHtml(`Warm regards,<br>The ${escapeHtml(siteConfig.name)} team`),
+      paragraphHtml(escapeHtml(greeting)),
+      paragraphHtml(escapeHtml(thanks)),
+      paragraphHtml(escapeHtml(review)),
+      noteHtml(`<strong>Please note:</strong> ${escapeHtml(notice)}`),
+      sectionHeadingHtml("Your application"),
+      panelHtml(detailsTableHtml(rows, { compact: true })),
+      spacerHtml(8),
+      paragraphHtml(`The full programme terms are at ${linkHtml(termsUrl, "kipeodigital.com/impact-build/terms")}.`, {
+        small: true,
+        muted: true,
+        spacing: 0,
+      }),
+      contactOptionsHtml(reference, optionsIntro),
+      spacerHtml(24),
+      signOffHtml(),
     ].join(""),
   });
 
   const text = [
-    `Hello ${firstName},`,
+    greeting,
     "",
-    `Thank you for applying to the Kipeo Impact Build, and for taking the time to explain the problem and the work behind ${data.organisationName}. We'll assess your application carefully against the published Impact Build criteria.${reviewNote}`,
+    thanks,
     "",
-    `Your application reference: ${reference}`,
-    "Please quote it if you contact us about your application.",
-    sectionText("What happens next"),
-    "Receiving your application does not guarantee selection. Shortlisted applicants may be contacted for further information. No project exists, and development does not begin, until a written Impact Build agreement has been accepted.",
+    review,
+    "",
+    `Please note: ${notice}`,
+    sectionText("Your application"),
+    detailsText(rows),
     "",
     `The full programme terms: ${termsUrl}`,
     "",
-    `If anything essential changes before a decision is made, reply to this email quoting reference ${reference}.`,
+    contactOptionsText(optionsIntro),
     "",
-    "Warm regards,",
-    `The ${siteConfig.name} team`,
+    signOffText(),
     "",
     footerText(),
   ].join("\n");

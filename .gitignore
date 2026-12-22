@@ -46,3 +46,6 @@ next-env.d.ts
 # Image inbox: uploads awaiting use, and images no page uses.
 # Local only, never committed, so never deployed. See docs/insights/PUBLISHING_GUIDE.md.
 /public/images/draft images/
+
+# Local email previews (node scripts/preview-emails.mjs)
+/.email-previews/

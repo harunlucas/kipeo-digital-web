@@ -6,7 +6,7 @@ export type FormSuccessBody = {
   ok: true;
   /** Whether the visitor's acknowledgement email was accepted for delivery. */
   acknowledgementSent: boolean;
-  /** Impact Build only: the application reference. */
+  /** The submission reference (`KD-…` enquiry, `KIB-…` application), as quoted in both emails. */
   reference?: string;
   /** True when this repeats a submission that had already been delivered. */
   duplicate?: boolean;
