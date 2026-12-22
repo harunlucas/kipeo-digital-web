@@ -383,6 +383,33 @@ of the images contains legible text.
 | `packaging-team-approval.webp` | 1600×900 | 177,512 B | Article image, after the roles table in "Decide who can see, comment and approve" |
 | `coffee-tin-production-check.webp` | 1600×900 | 138,478 B | Article image, in "Run a pilot with three different clients", directly before "At the end of the pilot, check four things." and the four measures |
 
+## How to compare website design quotes (2026-12-22)
+
+Supplied by the Kipeo team through the image inbox for the Blog 18 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+four were revised (the cover now names the one, two and three fins on the
+red, yellow and white boards; the lesson-brief notebook shows no visible
+schedule; the family-booking phone screen faces away, so no lesson options
+are visible, and the children wait with rolled towels; in the morning
+session the yellow-board surfer walks in front of the group rather than
+leading it, and nobody is identifiable as an instructor). The cover shows
+only boards and water. The others are generated illustrations of a
+fictional surf school, its staff and customers, not Kipeo staff, clients,
+premises or products, and are not evidence of client work. The proposal
+sheets and calculator display carry no legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `compare-website-design-quotes.webp` | 1680×1200 (7:5) | 233,144 B | Cover of `how-to-compare-website-design-quotes` (cards, article header); `focalPoint` 50% 55%; the boards and fins sit within y 380–1000, so all three fin sets stay whole in the 3:2 card crop and the wide social crop |
+| `surf-school-lesson-brief.webp` | 1600×900 | 207,104 B | Article image, after the sample brief in "Give every designer the same brief" |
+| `family-mobile-surf-booking.webp` | 1600×900 | 155,956 B | Article image, after the booking test table in "Ask to see the booking work" |
+| `surf-school-website-costs.webp` | 1600×900 | 170,350 B | Article image, after the quote comparison table in "Compare the first-year cost" |
+| `surf-instructor-morning-session.webp` | 1600×900 | 166,138 B | Article image, at the end of "Send the same follow-up to every supplier", directly before "Which quote should the surf school choose?" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
