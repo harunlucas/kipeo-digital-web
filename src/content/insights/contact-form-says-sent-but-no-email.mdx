@@ -1,0 +1,312 @@
+export const meta = {
+  "id": "INS-2026-019",
+  "title": "Why our contact form said “sent” but no email arrived",
+  "seoTitle": "Contact form says sent but no email arrives? What to check",
+  "description": "See how Kipeo Digital traced a missing enquiry. Check the sender, recipient and delivery history, then test both inboxes and the reply address.",
+  "excerpt": "Our website thanked us for an enquiry. Neither email arrived. A direct message reached the inbox. Here’s where we looked next.",
+  "intro": "A first-hand account of a missing enquiry, with a two-inbox test you can use on your own website.",
+  "image": {
+    "src": "/images/insights/contact-form-missing-email.webp",
+    "width": 1680,
+    "height": 1200,
+    "alt": "An ivory envelope is caught halfway through a brass letter slot in a deep green door.",
+    "focalPoint": "50% 50%"
+  },
+  "category": "studio-insights",
+  "primaryService": "integration-deployment-and-support",
+  "secondaryServices": [
+    "websites-and-commerce"
+  ],
+  "tags": [
+    "contact form email delivery",
+    "transactional email",
+    "website testing",
+    "studio notes"
+  ],
+  "publishedAt": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "author": "kipeo-digital",
+  "cta": {
+    "heading": "Where did your enquiry stop?",
+    "body": "Tell Kipeo Digital what your form showed and which email went missing. Leave out passwords, API keys and customer messages. We can help trace the delivery path."
+  }
+};
+
+“Thanks, we’ve received your enquiry.”
+
+For a few minutes, that was the most convincing thing on our website.
+
+We’d just submitted a test enquiry through Kipeo Digital’s Start a Project panel. The security check had passed. The website thanked us and said it had sent a confirmation.
+
+We opened the inbox where our team receives enquiries. Nothing.
+
+We checked the address we’d used as the customer. Nothing there either.
+
+Then we sent an ordinary email directly to our business address. It arrived.
+
+If you’re trying to work out **why your contact form says success but no email arrives**, that last test is a useful clue. It tells you the mailbox can receive a message. The website still has to send one, and it may be using an entirely different service to do it.
+
+Here’s how we traced the problem on our own site, what finally fixed it and a test you can run on yours.
+
+## The first place to look when a form says “sent”
+
+Find the email service your website uses to send form notifications. Open its delivery history and look for the time of your test. If someone else manages the website, ask them to show you what happened to that specific message.
+
+You’re looking for three details. Who sent it? Where was it going? What was the last recorded event?
+
+In our case, the first two answers were a surprise. The sender belonged to an earlier website setup. The recipient was also an old address. The email service had rejected the sender.
+
+We could have spent the afternoon checking spam folders in the right inbox for an email addressed to the wrong one.
+
+If you need a quick starting point, use the row below that best matches what you can see.
+
+| What you see | Where to look next |
+| --- | --- |
+| The form won’t submit | Check the fields, the security check and whether the website received the request |
+| The form shows success but there’s no matching email event | Check which email account the live site uses and whether the site actually requested a send |
+| The email service reports an error | Open the individual message and read the reason |
+| The message went to an old address | Check the live form’s recipient settings, including any rules for that particular form |
+| The service reports delivery to the correct address | Check the receiving mailbox, spam, filters and any forwarding route |
+| The team received the message but the customer didn’t | Trace the customer confirmation separately |
+
+<ArticleImage
+  src="/images/insights/contact-form-test-inboxes.webp"
+  width={1600}
+  height={900}
+  alt="A person holds a phone showing an inbox beside a laptop with another inbox open, next to a notebook with two ticks."
+/>
+
+A busy site may have dozens of similar entries. Run a fresh test with a distinctive phrase in the name or subject if the form allows it. Note the time and time zone. An email log set to UTC and a phone showing local time can make the same enquiry look like two unrelated events.
+
+## Why our first fix changed the message on screen
+
+The first time our form failed, it told us it couldn’t send the enquiry. That was easier to investigate. At least the person filling it in knew something had gone wrong.
+
+Our website uses Cloudflare Turnstile to help filter automated submissions. An earlier test had stopped at that check. Once it was working, we could see a different failure in the website logs.
+
+The email service was returning a 401 error. In our case, the website couldn’t authenticate its request to Brevo, the service we use to send these emails.
+
+We updated the credential the website uses to connect to Brevo and deployed the change. That’s when the green tick and the friendly thank-you message appeared.
+
+For someone testing only the front of the website, the job looked finished.
+
+### Two emails leave the same form
+
+A project enquiry on our site should produce two messages. They have different jobs.
+
+| Message | Who receives it | What we want to happen next |
+| --- | --- | --- |
+| New project enquiry | The Kipeo team | We can read the project details and reply directly to the person who wrote to us |
+| Enquiry confirmation | The visitor | They know what they submitted and can add a detail by replying |
+
+The website had received a positive response when it asked Brevo to send the messages. Later, the delivery history showed an error on both.
+
+Opening one of those entries revealed the old sender address. We’d fixed the website’s ability to connect to the email service. We still needed to correct the identity it was using to send mail.
+
+That distinction matters when you’re looking at a dashboard. A row labelled “Sent” and another labelled “Error” can describe two events in the life of one email. Open the history for that message before counting either row as a separate enquiry.
+
+## Check the sender, recipient and reply address
+
+A contact form usually gives you several places to enter an email address. They look similar enough that it’s easy to update one and miss another.
+
+Here’s the arrangement we wanted for our internal notification.
+
+| Email field | What belongs there | Why it matters |
+| --- | --- | --- |
+| From | Kipeo Digital using hello@kipeodigital.com | Identifies the business sending the notification |
+| To | hello@kipeodigital.com | Routes the enquiry to the inbox our team monitors |
+| Reply-To | The visitor’s email address | Lets our team use Reply to answer the visitor |
+
+<ArticleImage
+  src="/images/insights/enquiry-reply-address-check.webp"
+  width={1600}
+  height={900}
+  alt="A person studies an open email on a desktop monitor."
+/>
+
+The acknowledgement goes in the other direction. It comes from Kipeo Digital, goes to the visitor and directs replies back to our team.
+
+That last detail deserves a test of its own. Open a notification and press Reply. Look at the address in the draft before sending anything. If your own business address appears there, someone could spend twenty minutes writing a proposal and send it straight back to the office.
+
+The same test works for a shared sales inbox, a support desk or a booking service. Choose an address somebody checks, then confirm that the person responsible for the next step can actually see the message.
+
+### Where the old address was hiding
+
+The public contact details on our website already showed the Kipeo address. Behind the scenes, the form read its email settings from our hosting platform.
+
+That meant we could change every visible email link on the website and the form would still use the old sender.
+
+In our setup, the relevant settings were called `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_NAME`. Your website might put the same details inside a form plugin, a booking tool or an automation that runs after submission.
+
+If you’ve changed your domain, moved away from a personal inbox or taken over a website from another agency, ask someone to check the values used by the live form. A setup guide showing the right example address doesn’t tell you what’s running today.
+
+## We saved the right settings and still saw the old sender
+
+This was the part that made us question whether we’d changed the right thing.
+
+We updated the sender, recipient and display name. A fresh enquiry appeared in Brevo a few minutes later. It still showed the old sender.
+
+The explanation was one screen away. The new website deployment had failed while installing software dependencies. The previous working version was still serving visitors.
+
+Our hosting provider, Vercel, explains in its [environment variable documentation](https://vercel.com/docs/environment-variables/managing-environment-variables) that changing a setting applies to new deployments. Existing deployments keep their previous values.
+
+We ran the deployment again. Once the updated version was live, we submitted another enquiry and confirmed that both the business notification and the customer acknowledgement arrived.
+
+The practical lesson is to check three times when a change appears to have done nothing.
+
+1. When did you save the setting?
+2. When did the version using that setting go live?
+3. When did you send the test you’re looking at?
+
+The order matters. An email sent before the new version went live will always show what the old version did.
+
+<ArticleImage
+  src="/images/insights/website-deployment-timeline.webp"
+  width={1600}
+  height={900}
+  alt="A hand pencils a three-point timeline in a notebook, with a three-item list open on a laptop behind."
+/>
+
+We can confirm what happened to our test enquiries. Those tests alone can’t tell us whether any genuine customer messages were missed. That would take a separate review of the records available for the affected period.
+
+## Run a contact form test from both sides
+
+You can do most of this with a phone and two inboxes. Use a visitor address you control, preferably one that’s separate from your business inbox. If your site forwards mail to another account, have that account open too.
+
+Tell anyone monitoring the shared inbox that you’re running a test. If the form triggers a sales sequence or books an appointment, agree on how to keep the test out of genuine customer work.
+
+### Use a message you can recognise
+
+Here’s a simple example. Change the reference each time you test.
+
+> **Name**  
+> Website Test 042
+>
+> **Service**  
+> Website design
+>
+> **Project details**  
+> This is an internal delivery test. Please leave it out of the sales pipeline.
+>
+> We’d like to check whether the message keeps this second paragraph and the reference TEST-042.
+
+Choose a real option from your form. The wording above is illustrative. If your form routes different services to different teams, repeat the test for each route.
+
+### Check what happens after you press Send
+
+| Check | What counts as a pass |
+| --- | --- |
+| Website response | The page tells you what happened and what to expect next |
+| Team inbox | One notification arrives with the right service, reference and complete message |
+| Team reply | Pressing Reply opens a draft addressed to the test visitor |
+| Visitor inbox | The expected acknowledgement arrives with the correct business name |
+| Visitor reply | A short test reply reaches the monitored business inbox |
+| Follow-up | The person who normally handles the enquiry can find it and knows it’s theirs |
+
+<ArticleImage
+  src="/images/insights/contact-form-mobile-reply.webp"
+  width={1600}
+  height={900}
+  alt="A person reads a phone at a desk beside an open laptop."
+/>
+
+Look closely at the message itself. Did the second paragraph survive? Are the characters in the visitor’s name displayed correctly? Can you read a long email address on a small screen?
+
+For an international business, try a name with an accent, a phone number with a country code if the form requests one, and a message written in a language you support. You want to learn about a broken field before a customer has to explain why they can’t complete it.
+
+### Test every way a visitor can contact you
+
+A full contact page and a slide-out project form may use the same code. They can still collect different details or behave differently on a phone. An application form may have an entirely separate email template.
+
+On a site like ours, a sensible test list includes the Contact page, the Start a Project panel and the Impact Build application. Each needs its own result. Receiving a project enquiry tells you very little about the application a community organisation might submit next week.
+
+If enquiries also go into a customer relationship management system, follow one through to the person assigned to it. Our guide to [connecting a website to a CRM](/insights/website-crm-integration) covers that extra step.
+
+## What if the email service says “delivered”?
+
+Once the provider shows delivery, check the exact recipient before changing anything else.
+
+[Brevo’s explanation of delivery events](https://help.brevo.com/hc/en-us/articles/35699922048146-View-and-export-your-event-logs) makes an important distinction. Delivered means the receiving mail server accepted the message. The message can still end up somewhere other than the main inbox.
+
+Search for the test reference across all folders, including spam and archived mail. Check any rules that automatically move messages from your own domain. If you use a shared mailbox, ask whether another team member has already filed the test.
+
+Forwarding adds another step. Suppose mail addressed to your public enquiry address goes to a separate mailbox that you read on your phone. Check the original mailbox if one exists. If the address is only a forwarding alias, ask the forwarding provider what happened to the message.
+
+Give support the sender, intended recipient, timestamp and message ID through a private support channel. Leave out the customer’s project description unless it’s necessary to investigate the issue.
+
+## Write a success message you can stand behind
+
+Our experience changed the way we read the sentence “We’ve received your enquiry.”
+
+To a customer, it means someone at the business has their message. The software might only know that an email service accepted a request. If the business relies entirely on email, those two events can be minutes apart, and the second one may never happen.
+
+Here are three messages we’d use for different situations.
+
+### The enquiry is safely recorded
+
+> Thank you. We’ve received your enquiry. Your reference is TEST-042. If you’d like to add anything, please include that reference when you contact us.
+
+Use this wording only if the team can retrieve the enquiry using that reference. In this example the reference is fictional.
+
+### The enquiry is recorded but the confirmation email failed
+
+> We’ve received your enquiry, but we couldn’t send your confirmation email. You don’t need to submit the form again. Please keep your reference, TEST-042.
+
+That last sentence saves the customer from starting over. It also prevents the team from investigating two copies of the same request.
+
+### The website couldn’t confirm submission
+
+> We couldn’t confirm that your enquiry reached us. Your message is still here. You can copy it and email us directly at hello@kipeodigital.com.
+
+Only promise that the message is still there if the form actually preserves it. Try a failed submission in a test environment and check what remains on screen.
+
+The [W3C guide to form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/) explains how to make success and error messages clear and useful to people using different devices and assistive technology.
+
+## Make the next failure easier to spot
+
+If you only discover missing enquiries when a customer calls to complain, you’re relying on someone who has already tried once to try again.
+
+For a small business, start by assigning the test to one person. Repeat it after a domain move, a change of email provider, a website release that affects forms or an update to forwarding rules. Pick a routine interval that reflects how much business comes through the form.
+
+For a team that depends heavily on online enquiries, we’d add three things.
+
+- **A retrievable enquiry record.** Save the submission before sending notifications. Give it a reference the team can use. Limit access to the people who handle enquiries and decide how long the information needs to be kept.
+- **A separate delivery history.** Track the internal notification and customer acknowledgement independently. Providers such as Brevo can [send delivery updates back to your application](https://developers.brevo.com/docs/transactional-webhooks).
+- **An alert that can reach someone another way.** If the email service stops working, a warning sent through that same service can disappear with everything else. A monitored dashboard or another team channel gives staff a second place to check.
+
+These are recommendations for a more resilient setup. Our own incident was resolved by correcting the email configuration and getting the updated deployment live.
+
+If you’re planning a new site, include the two-inbox test in your launch plan alongside our [website redesign checklist](/insights/website-redesign-seo-checklist). If delivery works but few visitors start the form, our guide to [website traffic without enquiries](/insights/website-traffic-but-no-enquiries) looks at what happens earlier.
+
+The next time someone shows you a green tick and says the contact form works, ask them to open the email and press Reply. That extra minute tells you whether a customer can actually start a conversation with your business.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Why do direct emails arrive while website enquiries go missing?">
+    Direct email and website forms can use different sending services. The form may have its own sender, recipient, login credentials and routing rules. Start with the delivery history for a specific test submission.
+  </FAQItem>
+  <FAQItem question="Can a form show success if the email is rejected later?">
+    Yes. A website can receive an initial acknowledgement from the email service before the final delivery result is available. Check the message history for later events.
+  </FAQItem>
+  <FAQItem question="Why did a customer get a confirmation when our team received nothing?">
+    The two emails have different recipients and may follow different rules. Find the internal notification and check its destination and latest event. The customer’s copy can help identify the time of submission.
+  </FAQItem>
+  <FAQItem question="Can I recover enquiries that never reached my inbox?">
+    Check your form platform, website records, CRM and email provider for retained submissions or message copies. A log may contain only a timestamp and delivery status. If no system kept the message, the original text may be unrecoverable.
+  </FAQItem>
+  <FAQItem question="Should I ask the customer to submit the form again?">
+    First check whether your team already has the enquiry. If you can retrieve it, confirm receipt directly. If you can’t find it, offer a reliable alternative and ask only for the details you still need.
+  </FAQItem>
+  <FAQItem question="How often should we test our contact forms?">
+    Start with a check after every relevant change. For a small site, a weekly test may be a practical starting point. If missing even a day of enquiries would disrupt the business, consider more frequent monitoring.
+  </FAQItem>
+</FAQ>
+
+<References>
+1. [Vercel, Managing environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables)
+2. [Brevo, View and export your event logs](https://help.brevo.com/hc/en-us/articles/35699922048146-View-and-export-your-event-logs)
+3. [W3C, User notifications for forms](https://www.w3.org/WAI/tutorials/forms/notifications/)
+4. [Brevo, Transactional webhooks](https://developers.brevo.com/docs/transactional-webhooks)
+</References>

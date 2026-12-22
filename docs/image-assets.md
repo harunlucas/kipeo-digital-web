@@ -410,6 +410,34 @@ sheets and calculator display carry no legible text.
 | `surf-school-website-costs.webp` | 1600×900 | 170,350 B | Article image, after the quote comparison table in "Compare the first-year cost" |
 | `surf-instructor-morning-session.webp` | 1600×900 | 166,138 B | Article image, at the end of "Send the same follow-up to every supplier", directly before "Which quote should the surf school choose?" |
 
+## Why our contact form said "sent" but no email arrived (2026-12-22)
+
+Supplied by the Kipeo team through the image inbox for the Blog 19 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format (VP8) WebPs with no
+embedded EXIF or XMP metadata, so this entry is their only provenance
+record. The brief's suggested alt texts were checked against the pictures;
+four were revised to describe only what is visible (the two-inbox phone is
+held rather than set down, beside a notebook with two ticks; the reply
+check's screen is blurred, so no recipient field can be seen; the timeline
+image shows a hand pencilling a three-point line with no written times;
+the mobile-reply phone screen faces away). "Team member" and "reviewer"
+were dropped because the article is a first-hand Kipeo story and the
+people pictured are not Kipeo staff. The cover is a still life with no
+people or lettering. The others are generated illustrations, not Kipeo
+staff, premises or real screens: every screen shows blurred placeholder
+rows with no legible addresses, logs, credentials or message content, so
+nothing from the real incident is exposed.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `contact-form-missing-email.webp` | 1680×1200 (7:5) | 262,250 B | Cover of `contact-form-says-sent-but-no-email` (cards, article header); `focalPoint` 50% 50%; the letter plate and envelope sit within y 330–900, so they stay whole in the 3:2 card crop and the wide social crop |
+| `contact-form-test-inboxes.webp` | 1600×900 | 116,708 B | Article image, after the first troubleshooting table in "The first place to look when a form says "sent"" |
+| `enquiry-reply-address-check.webp` | 1600×900 | 72,888 B | Article image, after the sender and reply address table in "Check the sender, recipient and reply address" |
+| `website-deployment-timeline.webp` | 1600×900 | 91,228 B | Article image, after the three timing checks and "The order matters" paragraph in "We saved the right settings and still saw the old sender" |
+| `contact-form-mobile-reply.webp` | 1600×900 | 113,586 B | Article image, after the two-inbox test table in "Check what happens after you press Send" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
