@@ -438,7 +438,7 @@ nothing from the real incident is exposed.
 | `website-deployment-timeline.webp` | 1600×900 | 91,228 B | Article image, after the three timing checks and "The order matters" paragraph in "We saved the right settings and still saw the old sender" |
 | `contact-form-mobile-reply.webp` | 1600×900 | 113,586 B | Article image, after the two-inbox test table in "Check what happens after you press Send" |
 
-## How to calculate the ROI of business automation (draft, 2026-12-23)
+## How to calculate the ROI of business automation (2026-12-23)
 
 Supplied by the Kipeo team through the image inbox for the Blog 20 brief.
 All five images arrived as WebP, named as in the brief, and were moved
@@ -466,7 +466,7 @@ shows legible text.
 | `bouquet-order-margin.webp` | 1600×900 | 226,816 B | Article image, after the per-delivery cost table in "More orders the team can actually fulfil" |
 | `flower-studio-delivery-capacity.webp` | 1600×900 | 225,472 B | Article image, after the break-even scenarios table in "How many extra orders make the project worthwhile?" |
 
-## Which marketing channels bring in paying clients? (draft, 2026-12-23)
+## Which marketing channels bring in paying clients? (2026-12-23)
 
 Supplied by the Kipeo team through the image inbox for the Blog 21 brief.
 All five images arrived as WebP, named as in the brief, and were moved
@@ -494,6 +494,34 @@ legible text.
 | `venue-photography-referral.webp` | 1600×900 | 92,184 B | Article image, after the shortlist question and hotel example in "Ask a question that gives you a useful answer" |
 | `conference-photography-brief.webp` | 1600×900 | 117,368 B | Article image, after the paragraph about 31 portrait enquiries in "Read the enquiries that didn't turn into work" |
 | `studio-product-photography-day.webp` | 1600×900 | 135,124 B | Article image, before the photographer-day comparison in "Which clients leave enough to cover the work?" (placed ahead of its lead-in question so the question and answer stay together) |
+
+## How to take pre-orders online without overselling (2026-12-23)
+
+Supplied by the Kipeo team through the image inbox for the Blog 22 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format WebPs with no embedded
+EXIF, XMP or ICC metadata, so this entry is their only provenance record.
+The brief's suggested alt texts were checked against the pictures and all
+five were revised to describe only what is visible: the cobalt platter
+stands mid-rack, not in the last open slot; the glaze-test platter already
+looks fired, so "freshly glazed" was dropped; only a hand is visible in the
+packing image, adjusting a honeycomb paper insert beside flat cartons; the
+four bowls are stacked, cream rather than blue, beside an empty box, under
+an unglazed platter; the quality check shows light under one end of the
+platter on a stone slab rather than a visible raised edge. The cream bowls
+differ from the "four blue bowls" in the article text; the brief approved
+the image for that placement. All five are generated illustrations of a
+fictional ceramics studio from the article's worked example, not Kipeo
+staff, clients, premises or products, and nothing shows legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `pre-order-blue-platter.webp` | 1680×1200 (7:5) | 295,752 B | Cover of `how-to-take-pre-orders-online` (cards, article header); `focalPoint` 50% 45%; the cobalt platter sits within x 520–1140, y 50–1000, so it stays whole in the 3:2 card crop and its centre stays in the wide social crop |
+| `blue-glaze-test.webp` | 1600×900 | 257,674 B | Article image, directly before "A month later, the studio has completed two small runs" in "Should you take pre-orders or start a waiting list?" |
+| `platter-packing-capacity.webp` | 1600×900 | 317,852 B | Article image, directly before "This is an easy detail to miss" in "Calculate how many pre-orders you can accept" |
+| `split-delivery-bowls.webp` | 1600×900 | 176,482 B | Article image, directly before "For a shop that handles a handful of pre-orders" in "Decide what happens to mixed baskets" |
+| `platter-quality-check.webp` | 1600×900 | 176,090 B | Article image, directly before "The owner checks the affected order numbers" in "Tell customers early when a batch will be late" |
 
 ## SafetyOS dashboard previews (2026-12-20)
 
