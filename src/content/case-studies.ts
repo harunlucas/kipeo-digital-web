@@ -8,7 +8,19 @@
  * is the feature). Entries without it keep their published `/work/[slug]`
  * page and sitemap entry but are not promoted on the index, because their
  * contributor credit is not documented well enough to state on the page.
+ *
+ * `group: "growth"` entries are digital-marketing and SEO engagements for
+ * clients. They use the `client`, `engagement` and `growth` fields instead of
+ * `listing`/`story`, and only ever credit Kipeo with the marketing and SEO
+ * work: never with a client's website design or build. Every optional field
+ * (dates, gallery, metrics, testimonial…) renders only when it is filled in
+ * with confirmed, client-approved material. `publication: "draft"` keeps an
+ * entry off every public surface until the client has approved it
+ * (`src/lib/work-visibility.ts`). The shape is deliberately flat and
+ * serialisable so a future content dashboard can read and write it.
  */
+
+import type { ServiceGroupId } from "@/content/service-groups";
 
 export type WorkStatus = "live" | "in-development" | "maintained" | "completed";
 
@@ -86,10 +98,131 @@ export type ImagePair = {
 
 export type CaseStudyLink = { label: string; href: string; host: string };
 
+/* ------------------------------------------------------------------ */
+/* Portfolio grouping, publication and engagement                      */
+/* ------------------------------------------------------------------ */
+
+/** The two sections of the Work index. Entries without `group` are software. */
+export type PortfolioGroup = "software" | "growth";
+
+export const portfolioGroupLabels: Record<PortfolioGroup, string> = {
+  software: "Software & Digital Products",
+  growth: "SEO & Digital Growth",
+};
+
+/**
+ * `draft` entries are hidden everywhere public (Work index, homepage,
+ * Services, sitemap, their own URL) unless work preview is on; see
+ * `src/lib/work-visibility.ts`. Entries without it are published.
+ */
+export type PublicationStatus = "draft" | "published";
+
+export type EngagementStatus = "ongoing" | "completed" | "paused";
+
+export const engagementStatusLabels: Record<EngagementStatus, string> = {
+  ongoing: "Ongoing",
+  completed: "Completed",
+  paused: "Paused",
+};
+
+/** The client a piece of work was done for. Only facts the client states publicly or has approved. */
+export type ClientDetails = {
+  /** Display name, e.g. "Lorex Enterprises". */
+  name: string;
+  /** Registered name as the client writes it, e.g. "Lorex Enterprises Limited". */
+  legalName: string;
+  website?: { href: string; host: string };
+  industry?: string;
+  location?: string;
+  /** Approved client logo; only with written permission. */
+  logo?: { src: string; width: number; height: number; alt: string };
+};
+
+export type Engagement = {
+  status: EngagementStatus;
+  /** ISO dates (YYYY-MM-DD). Shown only when set; never estimated. */
+  startDate?: string;
+  endDate?: string;
+  /** What Kipeo provides, in the client-facing words agreed with the client. */
+  services: string[];
+  /** Services-page families this work belongs to (anchors on /services). */
+  serviceGroups: ServiceGroupId[];
+};
+
+/** An authentic creative or screenshot supplied by the client or produced by Kipeo for them. */
+export type GalleryItem = {
+  kind: "campaign" | "social" | "website" | "analytics" | "branded";
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+};
+
+/** One measured result. Rendered only when `verified` is true. */
+export type PerformanceMetric = {
+  label: string;
+  value: string;
+  /** e.g. "+38% vs previous period". */
+  change?: string;
+  /** Where the number comes from, e.g. "Google Search Console". */
+  source: string;
+  verified: boolean;
+};
+
+export type MeasurementPeriod = { start: string; end: string; label?: string };
+
+/** Rendered only when the client has approved the exact wording (`approved: true`). */
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role?: string;
+  approved: boolean;
+};
+
+export type SeoOverrides = {
+  /** Full `<title>`; defaults to "<title> | Kipeo Digital". */
+  title?: string;
+  description?: string;
+  /** 1200×630 PNG/JPG under /images/projects/. */
+  ogImage?: string;
+};
+
+/**
+ * The account on a marketing/SEO case-study page. Every field is optional
+ * except the overview: a section renders only when its field has content,
+ * so unconfirmed sections simply do not appear.
+ */
+export type GrowthStory = {
+  /** Who the client is, from their own public website. */
+  overview: string;
+  /** Source of the overview, so the claim can be checked. */
+  overviewSource: CaseStudyLink;
+  objectives?: string[];
+  approach?: string[];
+  delivered?: string[];
+  gallery?: GalleryItem[];
+  results?: { metrics: PerformanceMetric[]; period: MeasurementPeriod; note?: string };
+  testimonial?: Testimonial;
+  /** Insights article slugs; only published articles are shown. */
+  relatedInsights?: string[];
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
   category: string;
+  /** Work-index section; defaults to "software". */
+  group?: PortfolioGroup;
+  /** Defaults to "published". */
+  publication?: PublicationStatus;
+  /** Candidate for the homepage Selected Work section (selection itself lives in `home-work.ts`). */
+  featured?: boolean;
+  client?: ClientDetails;
+  engagement?: Engagement;
+  seo?: SeoOverrides;
+  /** The marketing/SEO account; present for `group: "growth"` entries. */
+  growth?: GrowthStory;
   outcomeHeadline: string;
   summary: string;
   image?: string;
@@ -462,8 +595,130 @@ export const caseStudies: CaseStudy[] = [
     externalHref: "https://harunlucas.com",
     externalLabel: "Visit HarunLucas.com",
   },
+  {
+    slug: "lorex-enterprises",
+    title: "Digital Marketing and SEO for an Engineering and HSE Consultancy",
+    category: "Digital marketing & SEO",
+    group: "growth",
+    publication: "published",
+    featured: true,
+    outcomeHeadline:
+      "Ongoing digital marketing and search engine optimisation for a Nairobi engineering, construction and HSE consultancy.",
+    summary:
+      "Kipeo Digital provides ongoing digital marketing and SEO for Lorex Enterprises Limited, a Nairobi-based engineering, construction and health, safety and environment consultancy.",
+    tags: ["Digital marketing", "SEO"],
+    status: "live",
+    statusLabel: "Ongoing",
+    disclosure:
+      "Kipeo Digital’s role is digital marketing and SEO. The design and development of the Lorex Enterprises website are not credited to Kipeo Digital.",
+    externalHref: "https://lorex.co.ke",
+    externalLabel: "Visit the Lorex Enterprises website",
+    client: {
+      name: "Lorex Enterprises",
+      legalName: "Lorex Enterprises Limited",
+      website: { href: "https://lorex.co.ke", host: "lorex.co.ke" },
+      industry: "Engineering, construction and HSE consultancy",
+      location: "Nairobi, Kenya",
+    },
+    engagement: {
+      status: "ongoing",
+      services: ["Digital marketing", "Search engine optimisation (SEO)"],
+      serviceGroups: ["seo-and-digital-growth"],
+    },
+    seo: {
+      title: "Lorex Enterprises: Digital Marketing and SEO | Kipeo Digital",
+      description:
+        "How Kipeo Digital supports Lorex Enterprises Limited, a Nairobi engineering, construction and HSE consultancy, with ongoing digital marketing and SEO.",
+    },
+    growth: {
+      overview:
+        "Lorex Enterprises Limited is a Kenyan company headquartered in Nairobi. Its work is primarily consultancy, complemented by construction: health, safety and environment services such as occupational health and safety training, risk assessments and compliance audits, alongside road works, civil and structural engineering, general construction and the supply of construction materials.",
+      overviewSource: {
+        label: "About Lorex Enterprises, on lorex.co.ke",
+        href: "https://lorex.co.ke/about",
+        host: "lorex.co.ke",
+      },
+      relatedInsights: [
+        "local-seo-for-service-businesses",
+        "website-traffic-but-no-enquiries",
+        "which-marketing-channels-bring-paying-clients",
+      ],
+    },
+  },
+  {
+    slug: "safetec-solutions",
+    title: "Digital Marketing and SEO for a Safety and Environmental Consultancy",
+    category: "Digital marketing & SEO",
+    group: "growth",
+    publication: "published",
+    outcomeHeadline:
+      "Ongoing digital marketing and search engine optimisation for a Kenyan safety, health and environmental consultancy.",
+    summary:
+      "Kipeo Digital provides ongoing digital marketing and SEO for Safetec Solutions Limited, a Kenyan environment, health and safety consultancy.",
+    tags: ["Digital marketing", "SEO"],
+    status: "live",
+    statusLabel: "Ongoing",
+    disclosure:
+      "Kipeo Digital’s role is digital marketing and SEO. The design and development of the Safetec Solutions website are not credited to Kipeo Digital.",
+    externalHref: "https://safetec.co.ke",
+    externalLabel: "Visit the Safetec Solutions website",
+    client: {
+      name: "Safetec Solutions",
+      legalName: "Safetec Solutions Limited",
+      website: { href: "https://safetec.co.ke", host: "safetec.co.ke" },
+      industry: "Safety, health and environmental consultancy",
+      location: "Kenya",
+    },
+    engagement: {
+      status: "ongoing",
+      services: ["Digital marketing", "Search engine optimisation (SEO)"],
+      serviceGroups: ["seo-and-digital-growth"],
+    },
+    seo: {
+      title: "Safetec Solutions: Digital Marketing and SEO | Kipeo Digital",
+      description:
+        "How Kipeo Digital supports Safetec Solutions Limited, a Kenyan safety, health and environmental consultancy, with ongoing digital marketing and SEO.",
+    },
+    growth: {
+      overview:
+        "Safetec Solutions Limited, incorporated in Kenya in 2008, is an environment, health and safety consultancy. Its services include occupational safety and health audits and risk assessments, fire safety audits and training, environmental audits and assessments, air-quality, noise and stack-emission measurement, statutory training and the examination of plant and equipment, for sectors ranging from manufacturing and construction to healthcare, education and government.",
+      overviewSource: {
+        label: "Safetec Solutions, on safetec.co.ke",
+        href: "https://safetec.co.ke",
+        host: "safetec.co.ke",
+      },
+      relatedInsights: [
+        "local-seo-for-service-businesses",
+        "website-redesign-seo-checklist",
+        "website-traffic-but-no-enquiries",
+      ],
+    },
+  },
 ];
+
+export function groupFor(study: CaseStudy): PortfolioGroup {
+  return study.group ?? "software";
+}
+
+/** The name to show on cards, breadcrumbs and links: the client for growth work, otherwise the project. */
+export function displayNameFor(study: CaseStudy): string {
+  return study.client?.name ?? study.title;
+}
 
 export const indexedCaseStudies = caseStudies.filter(
   (study): study is CaseStudy & { listing: NonNullable<CaseStudy["listing"]> } => Boolean(study.listing),
 );
+
+export type GrowthCaseStudy = CaseStudy & {
+  group: "growth";
+  client: ClientDetails;
+  engagement: Engagement;
+  growth: GrowthStory;
+};
+
+export function isGrowthStudy(study: CaseStudy): study is GrowthCaseStudy {
+  return study.group === "growth" && Boolean(study.client && study.engagement && study.growth);
+}
+
+/** Marketing and SEO engagements, in array order (drafts included; filter with `work-visibility`). */
+export const growthCaseStudies = caseStudies.filter(isGrowthStudy);

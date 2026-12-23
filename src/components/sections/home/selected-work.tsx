@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { pairLabelFor, statusLabelFor } from "@/content/case-studies";
+import { displayNameFor, isGrowthStudy, pairLabelFor, statusLabelFor } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
-import { featuredWork } from "@/content/home-work";
+import { getFeaturedWork } from "@/content/home-work";
+import { GrowthPanel } from "@/components/sections/work/growth-panel";
 import { AnimatedLink } from "./animated-link";
 
 /**
@@ -44,7 +45,9 @@ const PINNED_SIZES = "(min-width: 1280px) 180px, (min-width: 1024px) 14vw, (min-
 /**
  * "Selected work": up to three featured projects (`src/content/home-work.ts`),
  * each drawn from its Work page entry: category, image pair, linked name,
- * one-line teaser, and status with the image label (`pairLabelFor`).
+ * one-line teaser, and status with the image label (`pairLabelFor`). A
+ * marketing/SEO engagement shows its `GrowthPanel` in place of the pair,
+ * the client's name, the case-study title and "Client engagement".
  *
  * The project name is the link; its `::after` stretches over the whole entry
  * so the images are clickable too, while the accessible name stays the
@@ -53,6 +56,8 @@ const PINNED_SIZES = "(min-width: 1280px) 180px, (min-width: 1024px) 14vw, (min-
  * JavaScript; width/height on every image reserve its space.
  */
 export function SelectedWork() {
+  const featuredWork = getFeaturedWork();
+
   return (
     <section aria-labelledby="selected-work-heading" className="bg-ivory py-8 sm:py-10 lg:py-12">
       <Container>
@@ -68,50 +73,59 @@ export function SelectedWork() {
 
         <ul className="mt-8 grid gap-y-10 lg:mt-10 lg:grid-cols-3 lg:gap-x-8">
           {featuredWork.map((study) => {
-            const { listing } = study;
             const headingId = `selected-work-${study.slug}`;
+            const growth = isGrowthStudy(study) ? study : undefined;
+            const listing = study.listing;
 
             return (
               <li key={study.slug}>
                 <article aria-labelledby={headingId} className="sw-entry group relative border-t border-neutral-300 pt-5">
                   <p className="sw-entry-category text-sm text-slate">{study.category}</p>
 
-                  <figure
-                    className={cn(
-                      "sw-entry-media work-pair work-pair--right",
-                      listing.pair.mainOnlyOnPhones && "work-pair--main-only-phone",
-                    )}
-                    style={pinStyleFor(listing.pair.pinned)}
-                  >
-                    <div className="work-pair-stage">
-                      <Image
-                        src={listing.pair.main.src}
-                        alt={listing.pair.main.alt}
-                        width={listing.pair.main.width}
-                        height={listing.pair.main.height}
-                        sizes={MAIN_SIZES}
-                        quality={90}
-                        loading="lazy"
-                        className="work-pair-main"
-                      />
-                      <div className="work-pair-pin">
-                        <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                          <div className="work-pair-frame">
-                            <Image
-                              src={listing.pair.pinned.src}
-                              alt={listing.pair.pinned.alt}
-                              width={listing.pair.pinned.width}
-                              height={listing.pair.pinned.height}
-                              sizes={PINNED_SIZES}
-                              quality={90}
-                              loading="lazy"
-                              className="block h-auto w-full rounded-[6px]"
-                            />
+                  {growth ? (
+                    <div className="sw-entry-media">
+                      <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                        <GrowthPanel study={growth} sizes={MAIN_SIZES} />
+                      </div>
+                    </div>
+                  ) : listing ? (
+                    <figure
+                      className={cn(
+                        "sw-entry-media work-pair work-pair--right",
+                        listing.pair.mainOnlyOnPhones && "work-pair--main-only-phone",
+                      )}
+                      style={pinStyleFor(listing.pair.pinned)}
+                    >
+                      <div className="work-pair-stage">
+                        <Image
+                          src={listing.pair.main.src}
+                          alt={listing.pair.main.alt}
+                          width={listing.pair.main.width}
+                          height={listing.pair.main.height}
+                          sizes={MAIN_SIZES}
+                          quality={90}
+                          loading="lazy"
+                          className="work-pair-main"
+                        />
+                        <div className="work-pair-pin">
+                          <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                            <div className="work-pair-frame">
+                              <Image
+                                src={listing.pair.pinned.src}
+                                alt={listing.pair.pinned.alt}
+                                width={listing.pair.pinned.width}
+                                height={listing.pair.pinned.height}
+                                sizes={PINNED_SIZES}
+                                quality={90}
+                                loading="lazy"
+                                className="block h-auto w-full rounded-[6px]"
+                              />
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </figure>
+                    </figure>
+                  ) : null}
 
                   <div className="sw-entry-body">
                     <h3 id={headingId} className="font-display text-xl font-semibold leading-snug sm:text-2xl">
@@ -119,20 +133,22 @@ export function SelectedWork() {
                         href={`/work/${study.slug}`}
                         className="inline-flex items-center gap-1.5 text-paper-foreground transition-colors after:absolute after:inset-0 after:content-[''] hover:text-teal-strong"
                       >
-                        {study.title}
+                        {displayNameFor(study)}
                         <ArrowUpRight
                           aria-hidden
                           className="h-5 w-5 shrink-0 text-teal-strong transition-transform duration-200 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
                         />
                       </Link>
                     </h3>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-slate sm:text-base">{listing.teaser}</p>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-slate sm:text-base">
+                      {growth ? growth.title : listing?.teaser}
+                    </p>
                     <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate">
                       <span className="font-medium text-paper-foreground">{statusLabelFor(study)}</span>
                       <span aria-hidden className="text-neutral-300">
                         ·
                       </span>
-                      <span>{pairLabelFor(listing.pair)}</span>
+                      <span>{growth ? "Client engagement" : listing ? pairLabelFor(listing.pair) : null}</span>
                     </p>
                   </div>
                 </article>

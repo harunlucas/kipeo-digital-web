@@ -200,3 +200,44 @@ export function breadcrumbListSchema(items: { name: string; url: string }[]) {
     })),
   };
 }
+
+/**
+ * A client case-study page: a WebPage published by Kipeo Digital, about the
+ * client organisation, naming only the services Kipeo provides. No ratings,
+ * reviews or figures are added here; those would have to be visible on the
+ * page and approved by the client first.
+ */
+export function caseStudyPageSchema({
+  url,
+  title,
+  description,
+  client,
+  services,
+}: {
+  url: string;
+  title: string;
+  description: string;
+  client: { legalName: string; website?: string };
+  services: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: siteConfig.name, url: siteConfig.url },
+    about: {
+      "@type": "Organization",
+      name: client.legalName,
+      ...(client.website ? { url: client.website } : {}),
+    },
+    mentions: services.map((service) => ({
+      "@type": "Service",
+      name: service,
+      provider: { "@type": "Organization", "@id": ORGANIZATION_ID },
+    })),
+  };
+}

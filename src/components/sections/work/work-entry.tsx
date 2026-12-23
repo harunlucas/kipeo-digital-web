@@ -17,10 +17,19 @@ type IndexedStudy = (typeof indexedCaseStudies)[number];
  * rows top-align theirs. Genuine evidence (screenshot, workflow, engine
  * output) stays on each case-study page.
  */
-export function WorkEntry({ study, variant }: { study: IndexedStudy; variant: "feature" | "row" }) {
+export function WorkEntry({
+  study,
+  variant,
+  headingLevel,
+}: {
+  study: IndexedStudy;
+  variant: "feature" | "row";
+  /** Defaults to h2 for the feature and h3 for rows; grouped pages pass h3 for both. */
+  headingLevel?: "h2" | "h3";
+}) {
   const { listing } = study;
   const isFeature = variant === "feature";
-  const Heading = isFeature ? "h2" : "h3";
+  const Heading = headingLevel ?? (isFeature ? "h2" : "h3");
   const headingId = `work-${study.slug}`;
 
   return (

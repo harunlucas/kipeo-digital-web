@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { analyticsAttributes } from "@/lib/analytics";
 import { serviceGroups, type ServiceGroupId } from "@/content/service-groups";
 import { serviceNavLabels } from "@/content/navigation";
-import { caseStudies, statusLabelFor } from "@/content/case-studies";
+import { caseStudies, displayNameFor, statusLabelFor } from "@/content/case-studies";
+import { isVisible } from "@/lib/work-visibility";
 import { titleLinkClass } from "./editorial-styles";
 import { slugify } from "@/lib/mdx/rehype-insight-outline.mjs";
 
@@ -114,9 +115,11 @@ export function RelatedProject({ slug, note, articleId }: { slug: string; note?:
     if (process.env.NODE_ENV !== "production") throw new Error(`RelatedProject: unknown case study "${slug}"`);
     return null;
   }
+  // A draft case study has no public page yet: show nothing rather than a link that 404s.
+  if (!isVisible(study)) return null;
 
   return (
-    <aside aria-label={`Related project: ${study.title}`} className="group relative my-10 flex gap-5 rounded-2xl border border-neutral-300 p-5 sm:p-6">
+    <aside aria-label={`Related project: ${displayNameFor(study)}`} className="group relative my-10 flex gap-5 rounded-2xl border border-neutral-300 p-5 sm:p-6">
       {study.image ? (
         <div className="relative hidden aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-xl bg-mist sm:block">
           <Image src={study.image} alt="" fill sizes="144px" className="object-cover object-top" />
@@ -136,7 +139,7 @@ export function RelatedProject({ slug, note, articleId }: { slug: string; note?:
             className={titleLinkClass}
             {...analyticsAttributes("related_project_click", { article_id: articleId, project_slug: study.slug })}
           >
-            {study.title}
+            {displayNameFor(study)}
           </Link>
         </p>
         <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-slate">{note ?? study.summary}</p>

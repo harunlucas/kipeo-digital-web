@@ -77,3 +77,68 @@ from. Copy lives in `src/content/case-studies.ts`. Checked on 2026-11-20.
 ## Work index image pairs
 
 Each indexed project shows two generated interface concepts on /work, captioned "Interface concepts". The genuine evidence (the BushLite portal screenshot, the SafetyOS workflow and the CNC engine output) stays on each case-study page. See `docs/asset-sources.md`.
+
+## SEO & Digital Growth engagements (added 2026-12-23)
+
+Two ongoing client engagements. Both clients approved their case studies on
+2026-12-23 (per the site owner), and both are `publication: "published"`.
+If an entry is ever set back to `"draft"`, it is hidden as follows. Drafts are hidden from
+/work, the homepage, /services Related Work, the sitemap and their own URL
+unless `WORK_PREVIEW_DRAFTS=true` on a non-production build
+(`src/lib/work-visibility.ts`). Previewed drafts carry `noindex` and an
+"Unpublished preview" notice. The homepage keeps its existing line-up
+(BushLite, SafetyOS, CNC) until every slug in the new line-up (SafetyOS,
+Lorex, BushLite) is published (`src/content/home-work.ts`).
+
+### Lorex Enterprises Limited (`/work/lorex-enterprises`)
+
+- **Engagement**: ongoing digital marketing and SEO, per the site owner
+  (2026-12-23). No start date, deliverables, objectives or results have been
+  confirmed, so none are shown.
+- **Credit**: Kipeo is credited with digital marketing and SEO only. The
+  client's website carries no designer/developer credit; the case study says
+  its design and development are "not credited to Kipeo Digital".
+- **Client overview**: from https://lorex.co.ke and https://lorex.co.ke/about
+  (read 2026-12-23): "headquartered in Nairobi, Kenya", "registered as a
+  Kenyan company", "primarily consultancy services, complemented by robust
+  expertise in construction"; the services list (HSE training, risk
+  assessments and OHS compliance audits, road works, civil and structural
+  engineering, general construction, construction-materials supply).
+- **Not used**: the partner logos on the client's site (they are not
+  described as clients), and the homepage counters (all show 0).
+
+### Safetec Solutions Limited (`/work/safetec-solutions`)
+
+- **Engagement**: ongoing digital marketing and SEO, per the site owner
+  (2026-12-23). Nothing further confirmed, so nothing further shown.
+- **Credit**: as above. The client's footer credits no agency.
+- **Client overview**: from https://safetec.co.ke (read 2026-12-23):
+  "incorporated in Kenya in 2008", the EHS service list and the "Industries
+  We Serve" list.
+- **Not used**: years of experience (the site says both "Over 17 Years" and
+  "more than 18 years"), the partner/affiliate logos, ISO and regulator
+  references (no accreditation is explicitly claimed), and the counters
+  (all show 0).
+
+### Before publishing either case study
+
+Set `publication: "published"` only once the client has approved, in
+writing, the wording on the page, any metrics (with source and measurement
+period, `verified: true`), any testimonial (`approved: true`) and any
+gallery images or logos. See the asset requirements below.
+
+### Asset requirements (none supplied yet)
+
+Nothing for Lorex or Safetec was in `public/images/draft images/`; until
+assets arrive, the cards show a typographic panel built from confirmed facts.
+Put approved files in `public/images/projects/<slug>/` as lossless WebP and
+add them to `growth.gallery` (the first item becomes the card image).
+
+| File | Size | Placement |
+| --- | --- | --- |
+| `<slug>-cover.webp` | 1536×1024 (3:2) | Work index, homepage card, first gallery item |
+| `<slug>-campaign-<n>.webp` | 1080×1080 or 1080×1350 | Campaign and creative gallery |
+| `<slug>-search-console.webp` | 1600×1000, client data, approved | Verified results / gallery |
+| `<slug>-analytics.webp` | 1600×1000, client data, approved | Verified results / gallery |
+| `<slug>-logo.svg` or `.webp` | ≥ 400px wide, transparent | `client.logo` (with permission) |
+| `<slug>-og.png` | 1200×630 | `seo.ogImage` (optional; one is generated otherwise) |

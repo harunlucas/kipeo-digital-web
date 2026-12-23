@@ -12,19 +12,31 @@ import { Reveal } from "@/components/motion/reveal";
 import { AnimatedLink } from "@/components/sections/home/animated-link";
 import { ProjectMedia } from "@/components/sections/work/project-media";
 import { ProjectImagePair } from "@/components/sections/work/project-image-pair";
-import { caseStudies, indexedCaseStudies, statusLabelFor, type CaseStudy } from "@/content/case-studies";
+import { GrowthCaseStudyView } from "@/components/sections/work/growth-case-study";
+import { Fact, StoryBlock } from "@/components/sections/work/story-block";
+import {
+  caseStudies,
+  displayNameFor,
+  indexedCaseStudies,
+  isGrowthStudy,
+  statusLabelFor,
+  type CaseStudy,
+} from "@/content/case-studies";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbListSchema } from "@/lib/schema";
+import { breadcrumbListSchema, caseStudyPageSchema } from "@/lib/schema";
+import { isPublished, isVisible, visibleCaseStudies } from "@/lib/work-visibility";
 import { siteConfig } from "@/content/site-config";
 
 export const dynamicParams = false;
 
+/** Drafts resolve only with work preview on (`src/lib/work-visibility.ts`); otherwise they 404. */
 function getCaseStudy(slug: string) {
-  return caseStudies.find((study) => study.slug === slug);
+  const study = caseStudies.find((item) => item.slug === slug);
+  return study && isVisible(study) ? study : undefined;
 }
 
 export function generateStaticParams() {
-  return caseStudies.map((study) => ({ slug: study.slug }));
+  return visibleCaseStudies().map((study) => ({ slug: study.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -32,18 +44,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const study = getCaseStudy(slug);
   if (!study) return {};
 
+  const title = study.seo?.title ?? `${study.title} | Kipeo Digital`;
+  const description = study.seo?.description ?? study.summary;
+  // Growth case studies lead with the client in share cards: "Lorex Enterprises: Digital Marketing…".
+  const shareTitle = isGrowthStudy(study) ? `${study.client.name}: ${study.title}` : study.title;
+  const ogImages = study.seo?.ogImage ? [{ url: study.seo.ogImage, width: 1200, height: 630 }] : undefined;
+
   return buildMetadata({
-    title: { absolute: `${study.title} | Kipeo Digital` },
-    description: study.summary,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/work/${study.slug}` },
+    // Previewed drafts must never be indexed.
+    ...(isPublished(study) ? {} : { robots: { index: false, follow: false } }),
     openGraph: {
       url: `/work/${study.slug}`,
-      title: study.title,
-      description: study.summary,
+      title: shareTitle,
+      description,
+      ...(ogImages ? { images: ogImages } : {}),
     },
     twitter: {
-      title: study.title,
-      description: study.summary,
+      title: shareTitle,
+      description,
+      ...(ogImages ? { images: ogImages } : {}),
     },
   });
 }
@@ -62,13 +84,31 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             breadcrumbListSchema([
               { name: "Home", url: siteConfig.url },
               { name: "Work", url: `${siteConfig.url}/work` },
-              { name: study.title, url: `${siteConfig.url}/work/${study.slug}` },
+              { name: displayNameFor(study), url: `${siteConfig.url}/work/${study.slug}` },
             ]),
           ),
         }}
       />
 
-      {study.listing && study.story ? (
+      {isGrowthStudy(study) ? (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(
+                caseStudyPageSchema({
+                  url: `${siteConfig.url}/work/${study.slug}`,
+                  title: study.title,
+                  description: study.seo?.description ?? study.summary,
+                  client: { legalName: study.client.legalName, website: study.client.website?.href },
+                  services: study.engagement.services,
+                }),
+              ),
+            }}
+          />
+          <GrowthCaseStudyView study={study} />
+        </>
+      ) : study.listing && study.story ? (
         <ProjectStory study={study as StoryStudy} />
       ) : (
         <LegacyCaseStudy study={study} />
@@ -81,29 +121,6 @@ type StoryStudy = CaseStudy & {
   listing: NonNullable<CaseStudy["listing"]>;
   story: NonNullable<CaseStudy["story"]>;
 };
-
-function StoryBlock({ id, heading, children }: { id: string; heading: string; children: React.ReactNode }) {
-  return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-3 border-t border-neutral-300/70 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14"
-    >
-      <h2 id={id} className="font-display text-xl font-semibold tracking-[-0.01em] text-paper-foreground">
-        {heading}
-      </h2>
-      <div className="max-w-[65ch] text-base leading-relaxed text-slate sm:text-[1.0625rem]">{children}</div>
-    </section>
-  );
-}
-
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
-      <dt className="text-slate-muted">{label}</dt>
-      <dd className="font-medium text-paper-foreground">{children}</dd>
-    </div>
-  );
-}
 
 /**
  * The case-study page for a project on the Work index.
