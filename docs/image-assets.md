@@ -438,6 +438,34 @@ nothing from the real incident is exposed.
 | `website-deployment-timeline.webp` | 1600×900 | 91,228 B | Article image, after the three timing checks and "The order matters" paragraph in "We saved the right settings and still saw the old sender" |
 | `contact-form-mobile-reply.webp` | 1600×900 | 113,586 B | Article image, after the two-inbox test table in "Check what happens after you press Send" |
 
+## How to calculate the ROI of business automation (draft, 2026-12-23)
+
+Supplied by the Kipeo team through the image inbox for the Blog 20 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format WebPs with no embedded
+EXIF, XMP or ICC metadata, so this entry is their only provenance record.
+The brief's suggested alt texts were checked against the pictures; the cover
+text was kept and four were revised to describe only what is visible (the
+packing scene shows two florists bunching bouquets beside buckets set in
+crates, not sorting labelled subscriptions into them; the doorway handover
+shows a florist passing a paper-wrapped bouquet to a courier, with a cargo
+bike outside; the margin image shows twine and a stack of kraft paper rather
+than "cut paper"; the van image shows a driver kneeling to strap buckets into
+wooden racks, with the studio's blue door behind). All five are generated
+illustrations of a fictional flower studio from the article's worked example,
+not Kipeo staff, clients, premises or products, and are not evidence of
+client work. The scale dial carries no numbers and nothing in the images
+shows legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `business-automation-roi.webp` | 1680×1200 (7:5) | 234,534 B | Cover of `how-to-calculate-business-automation-roi` (cards, article header); `focalPoint` 50% 40%; the bouquet and scale pan sit within y 0–560 and the dial below, so the 3:2 card crop keeps the flowers and the wide social crop keeps the bouquet, pan and upper dial |
+| `flower-subscription-packing.webp` | 1600×900 | 262,866 B | Article image, after the staff time table in "Measure the work that's still there" |
+| `florist-delivery-costs.webp` | 1600×900 | 211,742 B | Article image, after the courier savings calculation in "Fewer extra courier trips" |
+| `bouquet-order-margin.webp` | 1600×900 | 226,816 B | Article image, after the per-delivery cost table in "More orders the team can actually fulfil" |
+| `flower-studio-delivery-capacity.webp` | 1600×900 | 225,472 B | Article image, after the break-even scenarios table in "How many extra orders make the project worthwhile?" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
