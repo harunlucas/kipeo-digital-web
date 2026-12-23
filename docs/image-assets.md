@@ -523,6 +523,36 @@ staff, clients, premises or products, and nothing shows legible text.
 | `split-delivery-bowls.webp` | 1600×900 | 176,482 B | Article image, directly before "For a shop that handles a handful of pre-orders" in "Decide what happens to mixed baskets" |
 | `platter-quality-check.webp` | 1600×900 | 176,090 B | Article image, directly before "The owner checks the affected order numbers" in "Tell customers early when a batch will be late" |
 
+## Should you use AI to sort your shared inbox? (2026-12-23)
+
+Supplied by the Kipeo team through the image inbox for the Blog 23 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format WebPs with no embedded
+EXIF, XMP or ICC metadata, so this entry is their only provenance record.
+The inbox also held `evening-ticket-collection (1).webp`, a byte-identical
+duplicate (same MD5); it was left in the inbox, not published.
+The brief's suggested alt texts were checked against the pictures and four
+were revised to describe only what is visible: the cover shows two blank
+full tickets with notched ends, not stubs, crossed by a band of light; at the
+entrance, the staff member's role is shown only by a burgundy jacket, and the
+visitor's phone screen is blank; the organiser and staff member stand inside
+the foyer while pupils line up beside the coach outside the window; the two
+box office colleagues are looking at a computer screen (its content is
+blurred), and nothing shows that it is between performances; the ticket
+windows image shows no sign of the time of day, so "before a show" was dropped.
+All five appear to be generated illustrations of a fictional theatre from the
+article's worked example, not Kipeo staff, clients, premises or a real venue,
+and nothing shows legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `theatre-tickets-inbox.webp` | 1680×1200 (7:5) | 133,086 B | Cover of `ai-email-triage-shared-inbox` (cards, article header); `focalPoint` 47% 55%; the tickets sit within x 360–1205, y 440–890, so they stay whole in the 3:2 card crop and the wide social crop |
+| `theatre-door-assistance.webp` | 1600×900 | 166,584 B | Article image, directly before "The theatre wants the first message" in "What should AI do in a shared inbox?" |
+| `school-group-arrival.webp` | 1600×900 | 304,248 B | Article image, directly before "The theatre can settle this" in "Agree on who owns difficult messages" |
+| `box-office-shift-review.webp` | 1600×900 | 163,982 B | Article image, directly before "Imagine three of the five" in "Read the five missed messages" |
+| `evening-ticket-collection.webp` | 1600×900 | 241,264 B | Article image, directly before "Check the estimate again" in "Work out how much time the team would get back" |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image

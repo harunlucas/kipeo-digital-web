@@ -1,0 +1,301 @@
+export const meta = {
+  "id": "INS-2026-023",
+  "title": "Should you use AI to sort your shared inbox?",
+  "seoTitle": "AI email triage for shared inboxes | How to test it",
+  "description": "Compare AI email triage with inbox rules. Test urgent requests, measure routing errors and calculate how much staff time your team could save.",
+  "excerpt": "The box office got the email. The show had started. A theatre’s shared inbox shows why getting a message to the right person is only half the job.",
+  "intro": "Use a theatre’s evening rush to test whether AI can help your team spot urgent emails, assign an owner and keep track of unfinished work.",
+  "image": {
+    "src": "/images/insights/theatre-tickets-inbox.webp",
+    "width": 1680,
+    "height": 1200,
+    "alt": "Two blank ivory tickets rest on a red velvet theatre seat, crossed by a narrow band of light.",
+    "focalPoint": "47% 55%"
+  },
+  "category": "ai-emerging-technology",
+  "primaryService": "software-and-business-systems",
+  "secondaryServices": [
+    "integration-deployment-and-support"
+  ],
+  "tags": [
+    "AI email triage",
+    "shared inbox",
+    "email routing",
+    "customer service"
+  ],
+  "publishedAt": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "author": "kipeo-digital",
+  "cta": {
+    "heading": "Where do customer requests get stuck?",
+    "body": "Tell Kipeo Digital about one request that often changes hands. We can help you trace it from the inbox to the person who finishes the work."
+  }
+};
+
+“Could we swap the two tickets for tonight? My parents can still come. It’s my sister and me who can’t make it.”
+
+At a small theatre, this email arrives at 3.40 pm. The subject line says “Re: Your receipt”. The show starts at seven.
+
+The finance team will see the message when they check receipts tomorrow morning.
+
+That’s a perfectly reasonable time to answer a question about an invoice. It’s a terrible time to discover two people wanted to change their tickets.
+
+Could AI have sent the email to the box office instead? Probably. But a simpler change might have worked too. The theatre could have sent replies to ticket receipts straight to the box office in the first place.
+
+**AI email triage is worth testing when people have to read a message to work out who should act on it.** If the address, form or booking record already tells you where it belongs, start there.
+
+We’ll use a fictional theatre to work through the decision. It has a shared inbox, several teams and a deadline that changes every evening. The same questions come up at travel agencies, hire companies and businesses that book appointments.
+
+## What should AI do in a shared inbox?
+
+Email triage means deciding who needs to look at a message and how soon. In a shared inbox, those two decisions can be surprisingly far apart.
+
+Consider two requests for a replacement ticket.
+
+> My phone died and I’m standing by the entrance. Can I collect a paper ticket?
+
+> I’ve bought seats for my grandparents in October. Can you post the tickets to them?
+
+Both messages could carry the label “Ticket delivery”. Only one customer is waiting outside.
+
+<ArticleImage
+  src="/images/insights/theatre-door-assistance.webp"
+  width={1600}
+  height={900}
+  alt="Outside a theatre entrance at dusk, a staff member in a burgundy jacket listens to a visitor holding a phone with a blank screen."
+/>
+
+The theatre wants the first message to appear in front of someone at the venue while there’s still time to help. The second can join the ordinary box office queue. If the software simply puts both emails into the right folder, the customer at the door may still miss the opening scene.
+
+A useful suggestion for the first message would look like this.
+
+| Detail | Suggested entry |
+| --- | --- |
+| Who should see it? | Front of house |
+| When? | Now |
+| Why? | “I’m standing by the entrance.” |
+| What needs checking? | Which entrance and which booking? |
+
+The quoted phrase matters. A supervisor can see why the message moved up the list and decide whether to interrupt a colleague. They can also check that the phrase came from the customer’s latest reply.
+
+For the first trial, let the software suggest an owner and highlight the relevant words. Leave the original message visible. The person on duty can accept the suggestion or choose another route.
+
+## Fix the route into the inbox first
+
+Take ten messages your team passed around last week. For each one, find the earliest point where you knew who should receive it.
+
+A school group enquiry might have come from a dedicated page where a teacher entered a preferred performance and the number of pupils. If the website turns those answers into a generic email called “New website enquiry”, the organisation has thrown away a useful distinction.
+
+The fix could be as small as passing the form name through to the inbox.
+
+| How the message arrived | What you already know | First change to try |
+| --- | --- | --- |
+| School booking form | The visitor wants a group booking | Assign it to group sales |
+| Reply to a ticket receipt | The conversation began with a purchase | Send replies to the box office for initial review |
+| Supplier invoice address | The sender used a dedicated accounts channel | Put it in the accounts queue |
+| General email with the subject “Saturday” | Very little | Read the latest message before assigning it |
+
+Check the exceptions as well. A teacher may use the group booking form to ask about a bag left behind yesterday. Make it easy for group sales to pass the message on.
+
+If your website already collects useful details, our guide to [connecting a website to a CRM](/insights/website-crm-integration) explains how to carry them into the record your team works from.
+
+After these changes, count the emails that still need someone to interpret the wording. That smaller pile is the one to use when deciding whether AI is worth the expense.
+
+## Agree on who owns difficult messages
+
+Before comparing software, give two experienced colleagues the same short list of emails. Ask them to choose the first person who should act, independently of each other.
+
+One email reads like this.
+
+> Our coach is running late. Can you hold our seats? Also, could we have the invoice made out to the school?
+
+Group sales arranged the visit. Accounts can change the invoice. Front of house knows what happens when a group arrives after the performance begins.
+
+If three colleagues choose three different teams, ask what each person expects to happen next. The accounts clerk may assume someone else has already called the venue. The venue manager may expect group sales to contact the driver.
+
+<ArticleImage
+  src="/images/insights/school-group-arrival.webp"
+  width={1600}
+  height={900}
+  alt="In a theatre foyer, a group organiser talks with a staff member holding a sheet of paper while pupils line up beside a coach outside the window."
+/>
+
+The theatre can settle this with a short working agreement.
+
+> On performance days, front of house takes the first action on late arrivals. The person who accepts the message also creates a follow-up for accounts and tells the customer who will handle the invoice.
+
+Now the team has an answer it can use to check the software. More importantly, the customer can send one email without having to coordinate three departments.
+
+### Give unanswered messages a home
+
+“Needs review” only works if somebody checks it. Name the person who watches that queue during each shift. Decide who takes over when they go on a break.
+
+At the theatre, a duty manager might check uncertain messages more frequently in the hour before curtain up. A business that closes at five needs a different arrangement. If nobody monitors email in the evening, make that clear wherever customers look for urgent help.
+
+Try the handover with one real question. At the end of a shift, can the incoming colleague see which customer is waiting, what has already been done and who is due to act next?
+
+## Build a fair test from everyday email
+
+Start with a run of consecutive messages from ordinary working days. Include busy periods, quieter mornings and at least one shift change. Decide whether you’re counting new conversations or individual replies.
+
+The theatre counts each incoming message that needs a fresh decision. A reply saying “I’m outside now” can change the urgency of a conversation that started last week.
+
+For a first exercise, create a small set of fictional examples based on patterns your colleagues recognise. Keep real customer details out of the exercise. If you later use actual correspondence, work within your organisation’s approved process for handling it.
+
+Keep two separate collections.
+
+- **An everyday sample** shows how often each kind of request appears and how much work the team could save.
+- **A difficult sample** contains uncommon messages you particularly want the system to handle well.
+
+Mixing the two can distort your estimate. If you deliberately include 30 lost-ticket emergencies in a set of 50 messages, you’ll learn something useful about emergencies. You’ll learn very little about an ordinary Tuesday.
+
+Use some examples to refine the routing instructions. Set others aside until the instructions are ready. That second group gives you a chance to see how well the approach works on unfamiliar wording.
+
+### Six emails to put in the difficult sample
+
+| Incoming message | What a reviewer should notice |
+| --- | --- |
+| “Thanks, I found the tickets. Please ignore my earlier email.” | The earlier problem may be resolved |
+| “Please don’t cancel my booking. Can you cancel the dinner package?” | Only one part of the booking is affected |
+| “Can we sit together tomorrow?” | The date depends on when the message was sent and which show was booked |
+| “I’ve attached the list. Two people dropped out.” | The message alone may lack the details needed to act |
+| “My train is delayed. Can you send an invoice too?” | One request may need immediate attention and another can wait |
+| “The Friday show was wonderful. I think I left my glasses there.” | The compliment comes before the request |
+
+Add one example in each language your customers regularly use. Ask a fluent colleague to check the intended action. A message can sound polite and unhurried while describing a problem that needs attention in the next ten minutes.
+
+## Measure the mistakes that matter
+
+Suppose the theatre compares its improved email rules with an AI assistant on the same 200 messages. Staff have already agreed on the correct first destination for each message and identified 20 that needed immediate attention.
+
+These are invented results to show how to read a trial.
+
+| Result | Email rules | AI suggestions |
+| --- | ---: | ---: |
+| Correct first destination | 160 | 180 |
+| Wrong first destination | 10 | 12 |
+| Left for a person to decide | 30 | 8 |
+| Urgent messages flagged in time, out of 20 | 18 | 15 |
+
+The first three rows add up to 200 in each column. The last row looks again at the urgent messages within those same 200. It measures a different decision.
+
+The AI chose the right destination for 90% of all messages. The rules managed 80%. On a busy morning, staff would have 22 fewer undecided emails to sort with the AI assistant.
+
+There’s a catch. The rules missed two urgent messages. The assistant missed five.
+
+One of those five could have gone to exactly the right team. A customer waiting at the entrance is still stuck if the message sits behind 40 requests for next month’s programme.
+
+### Read the five missed messages
+
+<ArticleImage
+  src="/images/insights/box-office-shift-review.webp"
+  width={1600}
+  height={900}
+  alt="Two box office colleagues lean in to study a computer screen together at the ticket window."
+/>
+
+Imagine three of the five were replies to old conversations. The newest line said something like “We’re here now”, while the rest of the thread discussed a future visit. A fourth referred to a performance by its nickname. The fifth said only “Still outside”.
+
+Each case suggests a different change. Make the latest reply easy to distinguish from quoted text. Give the team a way to recognise common show names. Keep short, ambiguous follow-ups visible to the person covering live events.
+
+Then repeat the test with fresh examples. You can keep the original five as a separate check to see whether an old problem returns.
+
+For this theatre, the results support trying AI suggestions on routine correspondence while staff retain control of the live performance queue. They also give the team a reason to improve the existing rules. Two missed urgent messages still deserve attention.
+
+## Work out how much time the team would get back
+
+Ask someone to time the whole task. Start when they open a message and finish when the next person can act. Include the time spent correcting assignments and checking suggestions.
+
+Here’s a second illustrative example. After the theatre improves its forms and reply addresses, 600 routine messages a month still need a person to choose a destination.
+
+| Monthly work | Calculation | Time |
+| --- | --- | ---: |
+| Sort everything manually | 600 × 45 seconds | 450 minutes |
+| Review 600 AI suggestions | 600 × 15 seconds | 150 minutes |
+| Correct 40 suggestions | 40 × 90 extra seconds | 60 minutes |
+| Review mistakes and update instructions | Two 30-minute sessions | 60 minutes |
+
+The assisted process takes 270 minutes. The team gets 180 minutes back each month, or three hours.
+
+At an illustrative staff cost of $24 an hour, those three hours represent $72 of staff time. Suppose the software costs an extra $50 a month. That leaves $22 of monthly value before setup costs, assuming the team can put all three hours to useful work.
+
+Would you pay for it?
+
+The answer may depend on when those minutes come back. If the assistant saves a few seconds between quiet tasks, the effect may be hard to notice. If it frees the duty manager to open a second collection desk during a rush, the benefit may be obvious to everyone in the queue.
+
+<ArticleImage
+  src="/images/insights/evening-ticket-collection.webp"
+  width={1600}
+  height={900}
+  alt="Theatre staff serve queuing customers at two brass-framed ticket windows in a foyer."
+/>
+
+Check the estimate again if the number of corrections changes. An extra 40 corrections at 90 seconds each would use another hour. At the same hourly rate, the remaining two hours would be worth $48, less than the subscription.
+
+Our guide to [AI and rule-based automation](/insights/ai-vs-rule-based-automation) covers how to divide work between the two when a single process involves both predictable steps and free-form requests.
+
+## Run the first week without moving anyone’s email
+
+For the first few shifts, let the assistant record what it would have done while the team handles messages as usual. Compare the suggestions with the decisions staff actually made. Ask a supervisor to review disagreements. Staff can make mistakes too.
+
+During one busy shift, have a colleague observe what happens after assignment. Does the venue manager see the message straight away? Can the new owner tell what the previous person promised? Does a second colleague start writing a reply at the same time?
+
+You may discover that sorting takes seconds and waiting for someone to accept responsibility takes hours. In that case, a visible owner and an overdue reminder might do more for customers than a better classifier.
+
+### A short brief to give your software provider
+
+Ask the provider to demonstrate the process with your examples. You can use the following brief.
+
+> Show us the latest customer message alongside the suggested team and the words that influenced the decision. Keep uncertain messages in a queue our duty manager can see.
+>
+> Demonstrate how someone corrects a suggestion, how the next shift sees unfinished work and what happens if the assistant stops responding.
+>
+> During the trial, leave all messages in their original inbox. Our staff will decide what to move and what to send.
+
+Ask them to use the late coach email in the demonstration. Watch what happens to the invoice request once the arrival problem has been handled. It’s an easy way to find out whether the tool can keep track of unfinished work.
+
+If your team needs to coordinate several departments, [planning the business system](/insights/how-to-plan-a-business-system) around one complete customer request can help you decide what the inbox should handle and what belongs in your booking software.
+
+## Decide what to automate
+
+At the end of the trial, write down one decision for each type of message. Here’s how the theatre might divide the work.
+
+| Message type | Next step |
+| --- | --- |
+| Enquiries from the schools form | Route directly to group sales |
+| Routine messages sent to the general inbox | Show a suggested owner for staff approval |
+| Questions about a performance starting soon | Keep visible to the duty team |
+| Requests involving several departments | Assign one owner to coordinate follow-up |
+| Unclear replies or missing information | Leave with the named reviewer |
+
+Set a date to check the results again after a busy period. A quiet week in rehearsal won’t tell you how the inbox behaves when three shows go on sale at once.
+
+And keep the original receipt email in the test.
+
+The next time someone asks to swap two tickets, the box office should see the request before the show. The staff member who opens it should also know that the parents are still coming.
+
+That last detail is the difference between helping a family change its plans and accidentally cancelling four seats.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="How many emails do we need before AI triage makes sense?">
+    Start with time spent sorting. A team receiving 100 messages a day through clearly labelled forms may have very little sorting to do. A smaller team reading long, mixed requests may spend much more time deciding where each one belongs.
+  </FAQItem>
+  <FAQItem question="Can AI sort emails without replying to customers?">
+    Yes. Ask for a setup that only suggests a category, owner or priority. During the demonstration, check that the team can use those suggestions while outgoing replies remain under staff control.
+  </FAQItem>
+  <FAQItem question="What accuracy should we expect?">
+    Compare results with your own team and existing rules on the same messages. Record wrong assignments, uncertain cases and missed deadlines separately. A single percentage can hide the errors that cause the most disruption.
+  </FAQItem>
+  <FAQItem question="What if two teams need to act on the same email?">
+    Give one person responsibility for the customer’s reply. Create a separate follow-up for the other team and agree on how the first person will know that work is complete.
+  </FAQItem>
+  <FAQItem question="How do we handle replies to an old email thread?">
+    Start with the latest reply. Use the older messages to clarify references such as “the second booking”. If the customer has changed their request, make sure the current instruction is visible to the next person.
+  </FAQItem>
+  <FAQItem question="What should happen if the AI tool goes offline?">
+    New mail should stay visible in the ordinary inbox. Give the shift lead a way to spot messages that haven’t been reviewed. Practise switching back to manual sorting before relying on the tool during a busy period.
+  </FAQItem>
+</FAQ>
