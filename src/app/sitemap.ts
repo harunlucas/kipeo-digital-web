@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site-config";
 import { getPublicArchivePageCount, getPublicInsights } from "@/lib/insights";
 import { insightsPageHref } from "@/lib/insight-paths";
 import { impactBuildConfig } from "@/content/impact-build";
-import { caseStudies } from "@/content/case-studies";
+import { publishedCaseStudies } from "@/lib/work-visibility";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Public articles only: drafts and future-dated articles never appear,
@@ -66,7 +66,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    ...caseStudies.map((study) => ({
+    // Published case studies only: drafts awaiting client approval never appear, even under work preview.
+    ...publishedCaseStudies().map((study) => ({
       url: `${siteConfig.url}/work/${study.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

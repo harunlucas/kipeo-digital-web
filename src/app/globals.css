@@ -577,6 +577,28 @@ select option {
   grid-area: body;
 }
 
+/*
+  From lg the three entries sit side by side. Each list item and its
+  article span three rows of the list's grid and share them through
+  subgrid, so the category lines, the image tops and the project names
+  line up across the row whatever shape each visual is (an image pair with
+  an overhanging companion, or a single growth panel). Gaps inside an entry
+  come from its own margins, not the list's row gap.
+*/
+@media (min-width: 1024px) {
+  .sw-list > li,
+  .sw-list .sw-entry {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .sw-list .sw-entry > .sw-entry-media {
+    align-self: start;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .sw-entry {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);

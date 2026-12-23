@@ -3,6 +3,7 @@ import { Container } from "@/components/layout/container";
 import { AnimatedLink } from "@/components/sections/home/animated-link";
 import type { ServiceFamily } from "@/content/services-page";
 import { ServiceSampleBlock } from "./service-samples";
+import { ServiceRelated, type RelatedReading } from "./service-related";
 
 /**
  * One service family on /services, laid out by `.svc-family` (globals.css):
@@ -24,7 +25,7 @@ import { ServiceSampleBlock } from "./service-samples";
  * and Insights articles link to. `scroll-padding-top` on `html` keeps the
  * sticky header clear of the section's top rule when it is the target.
  */
-export function ServiceFamilySection({ family }: { family: ServiceFamily }) {
+export function ServiceFamilySection({ family, reading }: { family: ServiceFamily; reading?: RelatedReading[] }) {
   const headingId = `${family.id}-heading`;
 
   return (
@@ -71,6 +72,8 @@ export function ServiceFamilySection({ family }: { family: ServiceFamily }) {
                   <ServiceSampleBlock sample={family.sample} />
                 </div>
               )}
+
+              <ServiceRelated familyId={family.id} workSlugs={family.relatedWork} reading={reading} />
 
               <details className="group mt-10 border-y border-neutral-300">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-medium text-paper-foreground transition-colors hover:text-teal-strong [&::-webkit-details-marker]:hidden">

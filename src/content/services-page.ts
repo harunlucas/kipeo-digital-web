@@ -112,6 +112,14 @@ export type ServiceFamily = {
   scope: string[];
   scopeNote?: string;
   scopeLinks?: { label: string; href: string; host: string }[];
+  /**
+   * Case-study slugs (`case-studies.ts`) shown as a compact "Related work"
+   * list. Only entries visible on this deployment render, so drafts stay
+   * hidden until published; the block disappears when none are visible.
+   */
+  relatedWork?: string[];
+  /** Insights article slugs; only published articles render. */
+  relatedReading?: string[];
   cta: { label: string; service: EnquiryServiceId };
 };
 
@@ -422,6 +430,12 @@ export const serviceFamilies: ServiceFamily[] = [
     ],
     scopeNote:
       "Kipeo does not promise rankings, traffic, leads, sales or advertising performance. Recommendations are based on your website, audience, competition, available content and the agreed scope.",
+    relatedWork: ["lorex-enterprises", "safetec-solutions"],
+    relatedReading: [
+      "website-traffic-but-no-enquiries",
+      "local-seo-for-service-businesses",
+      "website-redesign-seo-checklist",
+    ],
     cta: { label: "Discuss SEO and measurement", service: "seo-and-digital-growth" },
   },
   {

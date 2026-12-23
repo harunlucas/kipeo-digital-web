@@ -8,6 +8,7 @@ import { serviceFamilies, scopeTerms } from "@/content/services-page";
 import { siteConfig } from "@/content/site-config";
 import { organizationSchema, professionalServiceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/metadata";
+import { getPublicInsights } from "@/lib/insights";
 
 const title = "Software Development Services | Kipeo Digital";
 const description =
@@ -46,7 +47,15 @@ export const metadata: Metadata = buildMetadata({
  * scoping section and one closing action. Content lives in
  * `src/content/services-page.ts`.
  */
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  // Further reading per family: published articles only, in the order listed.
+  const insights = await getPublicInsights();
+  const readingFor = (slugs: string[] = []) =>
+    slugs.flatMap((slug) => {
+      const insight = insights.find((item) => item.slug === slug);
+      return insight ? [{ slug, title: insight.title, url: insight.url }] : [];
+    });
+
   return (
     <div className="bg-ivory">
       <script
@@ -89,7 +98,7 @@ export default function ServicesPage() {
       </section>
 
       {serviceFamilies.map((family) => (
-        <ServiceFamilySection key={family.id} family={family} />
+        <ServiceFamilySection key={family.id} family={family} reading={readingFor(family.relatedReading)} />
       ))}
 
       <section aria-labelledby="how-we-scope" className="border-t border-neutral-300">
