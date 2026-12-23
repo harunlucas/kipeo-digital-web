@@ -466,6 +466,35 @@ shows legible text.
 | `bouquet-order-margin.webp` | 1600×900 | 226,816 B | Article image, after the per-delivery cost table in "More orders the team can actually fulfil" |
 | `flower-studio-delivery-capacity.webp` | 1600×900 | 225,472 B | Article image, after the break-even scenarios table in "How many extra orders make the project worthwhile?" |
 
+## Which marketing channels bring in paying clients? (draft, 2026-12-23)
+
+Supplied by the Kipeo team through the image inbox for the Blog 21 brief.
+All five images arrived as WebP, named as in the brief, and were moved
+unchanged (no second compression) from `public/images/draft images/` to
+`public/images/insights/`. They are simple-format WebPs with no embedded
+EXIF, XMP or ICC metadata, so this entry is their only provenance record.
+The brief's suggested alt texts were checked against the pictures; the
+conference image's text was kept and four were revised to describe only what
+is visible (the cover shows no photographer or pencil, only a red circle
+around one frame of a speaker; in the booking review neither person is
+identifiable as a photographer and the open book shows blank pages rather
+than diary entries, while the prints show a conference speaker; the venue
+scene names no role for the woman with the tablet and shows an auditorium
+with a stage; the product set shows a terracotta jug, a white reflector board
+and a camera on a tripod). All five are generated illustrations of a
+fictional photography studio from the article's worked example, not Kipeo
+staff, clients, premises or work, and are not evidence of client work. The
+speaker pictured is not a real person known to Kipeo, and nothing shows
+legible text.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `marketing-channels-contact-sheet.webp` | 1680×1200 (7:5) | 157,828 B | Cover of `which-marketing-channels-bring-paying-clients` (cards, article header); `focalPoint` 50% 50%; the circled frame sits within x 400–1210, y 360–870, so it stays whole in the 3:2 card crop and the wide social crop |
+| `photographer-booking-review.webp` | 1600×900 | 138,086 B | Article image, after the three-column source table in "Start with the last ten clients who paid you" |
+| `venue-photography-referral.webp` | 1600×900 | 92,184 B | Article image, after the shortlist question and hotel example in "Ask a question that gives you a useful answer" |
+| `conference-photography-brief.webp` | 1600×900 | 117,368 B | Article image, after the paragraph about 31 portrait enquiries in "Read the enquiries that didn't turn into work" |
+| `studio-product-photography-day.webp` | 1600×900 | 135,124 B | Article image, before the photographer-day comparison in "Which clients leave enough to cover the work?" (placed ahead of its lead-in question so the question and answer stay together) |
+
 ## SafetyOS dashboard previews (2026-12-20)
 
 Illustrative product previews supplied by the Kipeo team through the image
