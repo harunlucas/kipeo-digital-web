@@ -17,11 +17,18 @@ export function GrowthPanel({
   sizes,
   className,
   priority = false,
+  variant = "full",
 }: {
   study: GrowthCaseStudy;
   sizes: string;
   className?: string;
   priority?: boolean;
+  /**
+   * `compact` is for the homepage Selected Work row, beside screenshots: the
+   * same 12px corners and soft shadow as `.work-pair-main`, quieter type and
+   * the services as one line, so it reads as a sibling of the image pairs.
+   */
+  variant?: "full" | "compact";
 }) {
   const cover = study.growth.gallery?.[0];
 
@@ -41,6 +48,42 @@ export function GrowthPanel({
   }
 
   const { client, engagement } = study;
+
+  if (variant === "compact") {
+    return (
+      <div
+        aria-hidden
+        className={cn(
+          "@container relative aspect-[3/2] w-full overflow-hidden rounded-[12px] bg-paper-elevated shadow-[0_0_0_1px_rgb(13_17_23/0.06),0_22px_44px_-30px_rgb(13_17_23/0.45)]",
+          className,
+        )}
+      >
+        <div className="bg-grid-paper absolute inset-0 opacity-40" />
+        {/* Sized in container units (cqi), so the panel reads the same in a
+            290px desktop column as in a full-width phone card. */}
+        <div className="relative flex h-full flex-col justify-between p-[6cqi]">
+          <div className="flex items-center justify-between gap-3 text-[clamp(0.6875rem,3.6cqi,0.75rem)] text-slate">
+            <span>{portfolioGroupLabels.growth}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-teal" />
+              {engagementStatusLabels[engagement.status]}
+            </span>
+          </div>
+          <div>
+            <p className="font-serif-display text-[clamp(1.375rem,10cqi,2.25rem)] italic leading-[1.05] text-teal-strong [overflow-wrap:anywhere]">
+              {client.website?.host ?? client.name}
+            </p>
+            {client.industry ? (
+              <p className="mt-[1.5cqi] text-[clamp(0.75rem,4.4cqi,0.875rem)] leading-snug text-slate">{client.industry}</p>
+            ) : null}
+          </div>
+          <p className="border-t border-neutral-300 pt-[3cqi] text-[clamp(0.6875rem,3.6cqi,0.75rem)] leading-snug text-slate-muted">
+            {engagement.services.join(" · ")}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

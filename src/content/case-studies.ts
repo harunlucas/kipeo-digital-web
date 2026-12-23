@@ -194,6 +194,8 @@ export type SeoOverrides = {
  * so unconfirmed sections simply do not appear.
  */
 export type GrowthStory = {
+  /** One line for the homepage Selected Work card, like a software project's `listing.teaser`. */
+  teaser?: string;
   /** Who the client is, from their own public website. */
   overview: string;
   /** Source of the overview, so the claim can be checked. */
@@ -631,6 +633,7 @@ export const caseStudies: CaseStudy[] = [
         "How Kipeo Digital supports Lorex Enterprises Limited, a Nairobi engineering, construction and HSE consultancy, with ongoing digital marketing and SEO.",
     },
     growth: {
+      teaser: "Ongoing SEO and digital marketing for a Nairobi engineering and HSE consultancy.",
       overview:
         "Lorex Enterprises Limited is a Kenyan company headquartered in Nairobi. Its work is primarily consultancy, complemented by construction: health, safety and environment services such as occupational health and safety training, risk assessments and compliance audits, alongside road works, civil and structural engineering, general construction and the supply of construction materials.",
       overviewSource: {
@@ -680,6 +683,7 @@ export const caseStudies: CaseStudy[] = [
         "How Kipeo Digital supports Safetec Solutions Limited, a Kenyan safety, health and environmental consultancy, with ongoing digital marketing and SEO.",
     },
     growth: {
+      teaser: "Ongoing SEO and digital marketing for a Kenyan safety, health and environmental consultancy.",
       overview:
         "Safetec Solutions Limited, incorporated in Kenya in 2008, is an environment, health and safety consultancy. Its services include occupational safety and health audits and risk assessments, fire safety audits and training, environmental audits and assessments, air-quality, noise and stack-emission measurement, statutory training and the examination of plant and equipment, for sectors ranging from manufacturing and construction to healthcare, education and government.",
       overviewSource: {

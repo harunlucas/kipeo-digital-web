@@ -71,7 +71,7 @@ export function SelectedWork() {
           </AnimatedLink>
         </div>
 
-        <ul className="mt-8 grid gap-y-10 lg:mt-10 lg:grid-cols-3 lg:gap-x-8">
+        <ul className="sw-list mt-8 grid gap-y-10 lg:mt-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-0">
           {featuredWork.map((study) => {
             const headingId = `selected-work-${study.slug}`;
             const growth = isGrowthStudy(study) ? study : undefined;
@@ -83,9 +83,9 @@ export function SelectedWork() {
                   <p className="sw-entry-category text-sm text-slate">{study.category}</p>
 
                   {growth ? (
-                    <div className="sw-entry-media">
+                    <div className="sw-entry-media pb-5">
                       <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                        <GrowthPanel study={growth} sizes={MAIN_SIZES} />
+                        <GrowthPanel study={growth} sizes={MAIN_SIZES} variant="compact" />
                       </div>
                     </div>
                   ) : listing ? (
@@ -141,7 +141,7 @@ export function SelectedWork() {
                       </Link>
                     </h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-slate sm:text-base">
-                      {growth ? growth.title : listing?.teaser}
+                      {growth ? (growth.growth.teaser ?? growth.title) : listing?.teaser}
                     </p>
                     <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate">
                       <span className="font-medium text-paper-foreground">{statusLabelFor(study)}</span>
