@@ -1,0 +1,298 @@
+export const meta = {
+  "id": "INS-2026-026",
+  "title": "How to migrate customer data to a new CRM without losing history",
+  "seoTitle": "CRM migration checklist for customer data and history",
+  "description": "Move customer records into a new CRM, spot duplicates, check booking history and account balances, and plan for changes that arrive during the switch.",
+  "excerpt": "All 960 music lessons made it into the new CRM. Twelve ended up under the wrong student. Here’s how to catch that mistake before launch.",
+  "intro": "Follow a music school through a trial migration and learn how to check the customer records your team relies on every day.",
+  "image": {
+    "src": "/images/insights/crm-migration-piano-drumsticks.webp",
+    "width": 1680,
+    "height": 1200,
+    "alt": "Two wooden drumsticks lie diagonally across the keys of an upright piano.",
+    "focalPoint": "50% 55%"
+  },
+  "category": "integrations-infrastructure",
+  "primaryService": "integration-deployment-and-support",
+  "secondaryServices": [
+    "software-and-business-systems"
+  ],
+  "tags": [
+    "CRM migration",
+    "customer records",
+    "data migration",
+    "booking systems"
+  ],
+  "publishedAt": "2026-12-24",
+  "status": "published",
+  "featured": false,
+  "author": "kipeo-digital",
+  "cta": {
+    "heading": "What needs to survive your CRM migration?",
+    "body": "Tell Kipeo Digital which tools you use and what your team needs to look up every day. We can help you plan the transfer and test it before you switch."
+  }
+};
+
+“Why is my daughter getting reminders for a drum lesson?”
+
+The receptionist looks up the family email address. There’s one student on file, Ella. Her piano lessons are there. So are twelve drum lessons, a cancelled Saturday session and a credit for a broken drumstick.
+
+“Those belong to her brother,” says her father. “Can you check if he’s still booked for tomorrow?”
+
+The school moved to a new customer relationship management system over the weekend. Every lesson made it across. Somewhere along the way, the school lost a student.
+
+If you’re planning a CRM migration, **pick a customer with a complicated history and ask your team to reconstruct it in the new system before you switch over.** A successful import tells you the software accepted your records. A receptionist who can find the right booking, explain a credit and contact the right person tells you much more.
+
+We’ll follow a fictional music school through a trial migration. Its two students share a contact address, a parent and a family account. What they don’t share is a timetable.
+
+## Decide what the new CRM needs to remember
+
+Ask three colleagues what they’d miss if the old system disappeared tomorrow. Let them show you the last time they used it to answer a question.
+
+At the music school, the receptionist opens next week’s timetable. A teacher pulls up the attendance record for a student who has missed two lessons. The accounts assistant finds a credit from last term and checks whether anyone has used it.
+
+All three call this information “customer history”. Each means something different.
+
+| Question staff need to answer | Records they use | What must stay connected |
+| --- | --- | --- |
+| Is Noah booked for tomorrow? | Student and lesson | Noah, the teacher and the correct time |
+| Who gets a cancellation notice? | Contact instructions | The student and the designated recipient |
+| Can we use this credit? | Account and credit history | The original adjustment and any use since |
+| Who promised a replacement lesson? | Conversation and follow-up | The student, the staff member and the open task |
+
+<ArticleImage
+  src="/images/insights/music-school-reception.webp"
+  width={1600}
+  height={900}
+  alt="Two colleagues review a printed timetable at a music school reception desk, with an upright piano behind them."
+/>
+
+A CRM may only need to show a few of these details. If the school plans to keep its scheduling software, that system can continue to manage lesson times. The CRM might show the next booking and a link to the full timetable.
+
+Agree on where staff will make changes. A receptionist who moves a lesson in the booking system shouldn’t have to remember to change it again in a separate contact record.
+
+If your team is still deciding what belongs where, our guide to [planning a business system](/insights/how-to-plan-a-business-system) shows how to start with the work people do each day.
+
+## Find out what one row in your export represents
+
+Open a small export and read it as if you’d never seen the old software. What does each line describe?
+
+Here are three rows from the school’s sample file.
+
+| Student ID | Name | Family account | Contact email | Lesson ID |
+| --- | --- | --- | --- | --- |
+| S104 | Ella | F28 | family@example.com | L801 |
+| S105 | Noah | F28 | family@example.com | L802 |
+| S104 | Ella | F28 | family@example.com | L803 |
+
+There are three lessons, two students, one family account and one contact address. All four counts are correct.
+
+The problem begins when someone chooses the email address as the value that identifies a student. In the school’s first trial, the import routine attached every lesson with that address to the first student it found. Ella acquired a second instrument. Noah disappeared from the timetable.
+
+<ArticleImage
+  src="/images/insights/music-school-student-folders.webp"
+  width={1600}
+  height={900}
+  alt="An open family file holds two separate folders, one with a photo of piano keys and one with a photo of a snare drum."
+/>
+
+Deleting repeated email addresses from the spreadsheet would make things worse. It could remove two genuine lessons before the import even began.
+
+### Decide what makes each record distinct
+
+The school uses the existing student ID to identify a student, the lesson ID to identify a booking and the family account number to group the bills. The parent’s email stays with the contact who receives messages.
+
+If the new software assigns its own numbers, keep a lookup table that pairs the old reference with the new one. When someone phones with a booking number from an old confirmation email, staff can still find it.
+
+If you’re combining records from several branches, check whether they’ve issued the same numbers. Student 104 at the north branch and student 104 at the south branch could be different people. Keep the branch alongside the original number until you’ve checked.
+
+### What if the new CRM insists on a unique email address?
+
+Ask the supplier to demonstrate how one paying contact can be linked to two students with separate schedules. Try changing one lesson and sending a preview of the reminder.
+
+One workable setup is a parent contact linked to separate student records. Another is to keep students in the school’s booking platform and link the family account to the CRM.
+
+Avoid inventing email addresses for students just to get past the import screen. Someone will eventually try to send a message to one of them.
+
+If neither setup works, you’ve found an important limitation while there’s still time to reconsider the product. Our [comparison of custom and off-the-shelf software](/insights/custom-software-vs-off-the-shelf) can help you weigh the options.
+
+## Write down how the old fields become new ones
+
+A field map is a simple list showing where each piece of information will go. The most valuable column is often the one that explains what to do when the old value is blank, unusual or open to interpretation.
+
+Take “inactive”. At the music school, a student can pause lessons for a term while their brother or sister carries on. If the new system applies “inactive” to the whole family, the school could stop contacting everyone on the account.
+
+| Old field | Destination | Rule to agree before import |
+| --- | --- | --- |
+| Pupil number | Student reference | Preserve leading zeros and branch code |
+| Family number | Billing account reference | Link siblings to the same account where confirmed |
+| Inactive | Student enrolment status | Check whether it means paused or permanently withdrawn |
+| Next lesson | Booking date and time | Confirm the date format and teaching location |
+| Credit remaining | Account credit | Check which account owns it and whether it has been used |
+| Newsletter choice | Marketing preference | Preserve opt-outs and keep unknown choices separate |
+
+Ask a member of staff to explain any field called “other”, “notes” or “special”. These are the places where teams record important exceptions when a system has nowhere else to put them.
+
+A note reading “Dad pays, send changes to Jo” contains two separate instructions. Copying the words into a new notes box preserves the sentence. The person configuring reminders still needs to know who Jo is and which messages Jo should receive.
+
+Give ambiguous records to someone who can resolve them. Keep a short list of open questions with a named owner. A blank cell is easier to investigate than a confident guess that nobody remembers making.
+
+## Clean up duplicates without losing real customers
+
+The school finds two records for a parent called Alex Morgan. One uses a work email and one uses a personal address. Both have the same mobile number.
+
+The team suspects a duplicate. Before merging, the receptionist checks the linked students, invoices and recent correspondence. One record has a pending request to change Tuesday’s lesson. The other holds the family’s billing history.
+
+If those really are two records for the same person, the combined record needs both pieces of history. It also needs a decision about which address should receive future invoices.
+
+Use three groups when reviewing possible duplicates.
+
+- **Confirmed duplicates.** You have enough information to establish that the records refer to the same person. Decide which details and related records to keep.
+- **People who share contact details.** Keep the people separate and record the connection between them.
+- **Unresolved matches.** Hold these for review. Record why the match is uncertain and who can check it.
+
+Before approving a bulk merge, try a small set in a test environment. Look up the original references afterwards. Can you still find both customers’ past conversations, open tasks and booking links where they belong?
+
+There’s another kind of duplication to watch for. A customer may have sent one enquiry that appears twice because a form retried after a timeout. That calls for a check on the [connection between your website and CRM](/insights/website-crm-integration). Merging the two entries will only tidy up yesterday’s problem.
+
+## Decide how much history to bring across
+
+A school with twelve years of records may have thousands of completed lessons. Moving all of them can take time. Moving only the current timetable could leave staff unable to answer questions about last term.
+
+Start with the decisions that depend on the past.
+
+A parent asks for the replacement lesson promised six months ago. The receptionist needs the original cancellation, the agreement and a way to check whether a replacement has already taken place. A list of future bookings won’t help.
+
+The school chooses three destinations for its records.
+
+| Destination | Examples | Test before switching |
+| --- | --- | --- |
+| New working system | Active students, future lessons, unused credits and open requests | Staff can complete everyday tasks |
+| Searchable archive | Older completed terms still needed for reference | An authorised colleague can find a past lesson by its old number |
+| Review before transfer | Unidentified attachments, obsolete exports and unexplained notes | An owner decides what to keep under the school’s retention rules |
+
+The archive needs a practical test of its own. Ask someone who wasn’t involved in the migration to locate a cancellation from a previous term. Give them only what a customer might have, such as an old reference and an approximate date.
+
+If they need to call the developer who created the export, the archive still needs work.
+
+## Run a trial migration and check the totals
+
+Use fictional records for the first walkthrough. Recreate difficult cases your team recognises without copying real customer messages into a demonstration. For later trials with actual records, use an approved environment and limit access to the people doing the work.
+
+Keep outgoing emails, texts, payment requests and live calendar updates switched off or directed to controlled test destinations. Confirm that with a single test record before importing a full term.
+
+The school then runs a rehearsal. These are its illustrative counts.
+
+| Check | Expected | First trial |
+| --- | ---: | ---: |
+| Family accounts | 180 | 180 |
+| Students | 240 | 239 |
+| Future lessons | 960 | 960 |
+| Open follow-ups | 31 | 31 |
+| Unused credit across all accounts | $1,260 | $1,260 |
+
+<ArticleImage
+  src="/images/insights/crm-rehearsal-record-check.webp"
+  width={1600}
+  height={900}
+  alt="One staff member marks a printed table with a pencil while a colleague checks records on a laptop."
+/>
+
+The missing student is easy to spot here. Finding out where Noah’s lessons went takes another check.
+
+The team compares each student’s future bookings against the original export. Before the move, Ella had four and Noah had twelve. Afterwards Ella has sixteen. The grand total of 960 never changed.
+
+The same problem can hide inside a financial total. Suppose one family should have a $40 credit and another should have $10. Swapping their balances still gives you $50. You’ll only catch the mistake by checking each account against its original reference.
+
+### What should you compare after each trial?
+
+Check totals first. Then check the relationships that matter to customers.
+
+- Compare the list of original student references with the ones that arrived. Look for missing and repeated references.
+- Match each future lesson to its original student, teacher, date and time.
+- Compare outstanding amounts by account and currency.
+- Check that open tasks still have an owner and due date.
+- Find any lessons with no student, or students whose billing account can’t be found.
+- Preview reminders for a shared family address and for a student with different billing and scheduling contacts.
+
+Where the lists are long, ask the developer to produce a report showing only differences. Give each difference a reason. Some changes will be intentional, such as combining two confirmed duplicate contacts. Others need fixing and another rehearsal.
+
+### Run the same import twice
+
+In the rehearsal environment, repeat the import with the same file. See whether the software recognises records it has already processed, rejects the repeat or creates another copy of everything.
+
+If the only reliable way to retry is to clear the test destination and start again, practise that process before launch. Write down exactly which records can be cleared. A live CRM may already contain enquiries that never existed in the old system.
+
+## Plan for bookings that arrive during the move
+
+At 5 pm on Friday, the school exports its records. At 5.12, a parent moves a lesson from Monday to Wednesday. At 5.20, a new student books a trial through the website.
+
+Neither change is in the file the developer is importing.
+
+This is the part of a CRM migration that needs a conversation with the people working the late shift. Where will they record a change? Which system is still taking online bookings? Who checks what arrived after the export?
+
+The school decides to keep the existing booking system open during the main transfer. Its supplier has demonstrated that it can retrieve new bookings, edits and cancellations made since the export. The school schedules a short pause for final checks before handing over.
+
+| Time | Action | Owner |
+| --- | --- | --- |
+| Friday, 5 pm | Record the export time and start the main transfer | Migration lead |
+| During the transfer | Keep using the old booking system and log any exceptions | Reception |
+| Before switching | Pause changes briefly and collect everything since the export | Booking manager |
+| Final check | Verify the moved lesson, new trial and any cancellations | Reception |
+| Reopening | Confirm the website now writes to the intended system | Website lead |
+
+If your existing software can’t reliably identify changes, arrange a planned pause or use a single controlled change log for a short window. Include cancellations. A list of new bookings alone won’t tell you that someone gave up a place.
+
+Check reminders already scheduled in the old system too. Two systems can share the same correct timetable and still send every family two messages.
+
+## Agree on when to postpone the switch
+
+The school decides in advance that it won’t reopen on the new system if any future lesson is attached to the wrong student, any account balance is unexplained or a reminder preview goes to an unintended recipient.
+
+A missing profile photograph can wait. A missing booking can’t.
+
+Agree on who makes that call and how the team will continue working if the transfer needs another day. Keep a recoverable copy of the original records and rehearse how you’ll restore service.
+
+If customers have already made changes in the new CRM, capture those changes before switching back. A return to Friday’s records could undo the very bookings you spent Saturday taking.
+
+## Let reception make the final check
+
+<ArticleImage
+  src="/images/insights/music-school-opening.webp"
+  width={1600}
+  height={900}
+  alt="A receptionist takes a call at a desk beside the entrance to a music school, with a drum kit visible in the next room."
+/>
+
+On the first morning, the school asks a receptionist to handle a call using the new system. The caller gives the shared family address.
+
+Can the receptionist see both students? Can they move Noah’s drum lesson without changing Ella’s piano lesson? Can they explain the credit, preview the message and find the original booking number?
+
+Then the receptionist tries something the project team forgot. She looks up the family using the last four digits of a phone number because that’s what she usually has when someone calls from a busy station.
+
+The new system can’t do that search. The team agrees on a different lookup method and adds it to the desk guide before the evening rush.
+
+That’s the value of handing the system to the person who will use it on Monday. They know what customers actually say when they call.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Can we migrate to a CRM from spreadsheets?">
+    Yes. First work out what each tab contains and how the rows relate. Give customers, bookings and invoices stable references. Test a few customers with several transactions before importing the full workbook.
+  </FAQItem>
+  <FAQItem question="How long should a CRM migration take?">
+    Time a rehearsal that includes exporting, cleaning, importing, checking and correcting records. Use that to estimate the work. Ask separately how long staff and customers will be unable to make changes. The interruption may be much shorter than the project.
+  </FAQItem>
+  <FAQItem question="Should we remove duplicates before or after the move?">
+    Resolve clear duplicates before transfer when you can preserve their history. Test uncertain cases in the new system first. Keep the original records available for comparison while you confirm the result.
+  </FAQItem>
+  <FAQItem question="Will our old email conversations and attachments move too?">
+    Check each type of history separately. Ask to open an old attachment from a migrated record and try again without relying on a session in the old software. A copied link may still depend on the old account.
+  </FAQItem>
+  <FAQItem question="What should a CRM migration quote include?">
+    Ask for the records covered, field mapping, duplicate review, trial imports, checks, staff training and support after launch. Find out who will fix rejected records and whether a repeat transfer is included in the price.
+  </FAQItem>
+  <FAQItem question="When can we cancel the old CRM subscription?">
+    Check that staff can retrieve the history they need, that live forms and reminders use the intended system and that you have completed the agreed recovery checks. Confirm what happens to archived files and links when access ends before cancelling.
+  </FAQItem>
+</FAQ>

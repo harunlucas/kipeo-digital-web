@@ -553,6 +553,34 @@ and nothing shows legible text.
 | `box-office-shift-review.webp` | 1600×900 | 163,982 B | Article image, directly before "Imagine three of the five" in "Read the five missed messages" |
 | `evening-ticket-collection.webp` | 1600×900 | 241,264 B | Article image, directly before "Check the estimate again" in "Work out how much time the team would get back" |
 
+## How to migrate customer data to a new CRM without losing history (2026-12-24)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 26 brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format WebPs with no embedded EXIF, XMP or ICC metadata, so this entry
+is their only provenance record. They appear to be generated illustrations: a
+still-life cover, a still life of the family file and three scenes of a
+fictional music school from the article's worked example, not Kipeo staff,
+clients, premises or a real business. The same receptionist recurs in images
+2, 4 and 5. Nothing shows legible text; the timetable and printout are
+unreadable grids, and the framed sheet music in image 4 is decorative. The
+image 5 suggested alt was kept and extended (the drum kit through the
+doorway). Four were revised to describe only what is visible: the cover says
+"wooden" rather than "maple" (the species can't be seen); image 2 drops the
+"piano teacher" role (two colleagues at the reception desk, an upright piano
+behind them); image 3 names the piano-keys and snare-drum photos that make the
+two folders distinct; image 4 describes one person marking a printed table
+while the other uses a laptop. Published 2026-12-24.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `crm-migration-piano-drumsticks.webp` | 1680×1200 (7:5) | 173,716 B | Cover of `crm-migration-checklist-customer-data` (cards, article header); `focalPoint` 50% 55%; the drumsticks run x 60–1520, y 265–1070, so they stay whole in the 3:2 card crop |
+| `music-school-reception.webp` | 1600×900 | 136,112 B | Article image, directly before "A CRM may only need" in "Decide what the new CRM needs to remember" |
+| `music-school-student-folders.webp` | 1600×900 | 306,848 B | Article image, directly before "Deleting repeated email addresses" in "Find out what one row in your export represents" |
+| `crm-rehearsal-record-check.webp` | 1600×900 | 96,844 B | Article image, directly before "The missing student is easy to spot" in "Run a trial migration and check the totals" |
+| `music-school-opening.webp` | 1600×900 | 148,084 B | Article image, directly before "On the first morning" (first paragraph of "Let reception make the final check") |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
