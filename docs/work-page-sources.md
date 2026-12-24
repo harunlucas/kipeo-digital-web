@@ -88,7 +88,7 @@ unless `WORK_PREVIEW_DRAFTS=true` on a non-production build
 (`src/lib/work-visibility.ts`). Previewed drafts carry `noindex` and an
 "Unpublished preview" notice. The homepage keeps its existing line-up
 (BushLite, SafetyOS, CNC) until every slug in the new line-up (SafetyOS,
-Lorex, BushLite) is published (`src/content/home-work.ts`).
+Safetec, BushLite) is published (`src/content/home-work.ts`).
 
 ### Lorex Enterprises Limited (`/work/lorex-enterprises`)
 

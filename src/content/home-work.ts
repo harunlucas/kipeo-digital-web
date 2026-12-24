@@ -16,7 +16,7 @@ import { isVisible } from "@/lib/work-visibility";
  */
 export const FEATURED_WORK_LIMIT = 3;
 
-const featuredSlugs = ["hse-management-system", "lorex-enterprises", "bushlite-wifi"] as const;
+const featuredSlugs = ["hse-management-system", "safetec-solutions", "bushlite-wifi"] as const;
 const fallbackSlugs = ["bushlite-wifi", "hse-management-system", "cnc-learning-system"] as const;
 
 function resolve(slug: string) {

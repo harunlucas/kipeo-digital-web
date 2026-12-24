@@ -603,7 +603,6 @@ export const caseStudies: CaseStudy[] = [
     category: "Digital marketing & SEO",
     group: "growth",
     publication: "published",
-    featured: true,
     outcomeHeadline:
       "Ongoing digital marketing and search engine optimisation for a Nairobi engineering, construction and HSE consultancy.",
     summary:
@@ -654,6 +653,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Digital marketing & SEO",
     group: "growth",
     publication: "published",
+    featured: true,
     outcomeHeadline:
       "Ongoing digital marketing and search engine optimisation for a Kenyan safety, health and environmental consultancy.",
     summary:

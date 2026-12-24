@@ -66,7 +66,7 @@ test("every existing project keeps its public page", () => {
 
 test("the homepage shows the intended line-up once every featured study is published", () => {
   setEnv({});
-  assert.deepEqual(slugs(getFeaturedWork()), ["hse-management-system", "lorex-enterprises", "bushlite-wifi"]);
+  assert.deepEqual(slugs(getFeaturedWork()), ["hse-management-system", "safetec-solutions", "bushlite-wifi"]);
 });
 
 test("client case studies are well formed and claim only marketing and SEO", () => {
