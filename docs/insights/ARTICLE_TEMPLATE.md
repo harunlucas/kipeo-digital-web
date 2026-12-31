@@ -118,11 +118,16 @@ missing or a rule is broken. Length advice (long titles, descriptions outside
 | `seo-digital-growth` | SEO & Digital Growth | Search visibility, measurement, performance, conversion |
 | `integrations-infrastructure` | Integrations & Infrastructure | APIs, payments, email delivery, hosting, deployment, support |
 | `ai-emerging-technology` | AI & Emerging Technology | Practical, grounded AI and new technology |
-| `studio-insights` | Studio Insights | First-hand Kipeo project stories, team life, lessons and milestones |
+| `studio-insights` | Studio Insights | Stories where Kipeo itself is the subject: company and founder stories, team culture, project journeys, milestones, client engagements (with permission), community initiatives, behind the scenes |
 
 Categories are editorial (what the article is about). Services are commercial
 (what Kipeo offers). They are chosen separately. A category's filter only
 appears on /insights once it has a published article.
+
+A guide or troubleshooting article goes in its topic category even when it is
+built around Kipeo's own experience. Studio Insights is only for articles
+where Kipeo is the subject, not the example. See "Choosing a category" in
+EDITORIAL_STANDARDS.md.
 
 ## 4. Service ids (`primaryService`, `secondaryServices`)
 

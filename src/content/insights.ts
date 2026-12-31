@@ -28,6 +28,12 @@ import type { ServiceGroupId } from "@/content/service-groups";
  *
  * One category per article, chosen by the question the reader brings. The
  * archive shows a filter only for categories with published articles.
+ *
+ * `studio-insights` is reserved for articles where Kipeo itself is the
+ * subject (company, founder and team stories, project journeys, milestones,
+ * client engagements, community initiatives, behind the scenes). A guide
+ * built around Kipeo's own experience still goes in its topic category. See
+ * "Choosing a category" in docs/insights/EDITORIAL_STANDARDS.md.
  */
 /** Filter order on /insights ("All" always comes first). */
 export const insightCategoryIds = [

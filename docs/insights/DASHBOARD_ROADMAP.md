@@ -50,6 +50,15 @@ later, and what that dashboard should do. Nothing here is built yet.
 Plus `authors`, `categories`, `tags` (or a text array), `article_revisions`
 (full body/meta snapshots), and `slug_history` (old slug → article id).
 
+`categories` should carry, besides `id`, `label`, `description` and sort
+order, an `editorial_guidance` text field holding the "use for" rule from
+EDITORIAL_STANDARDS.md ("Choosing a category"). The editor shows it next to
+the category picker. For `studio-insights` in particular, the picker should
+ask "Is Kipeo the subject of this article, or an example inside it?" and warn
+when a Studio Insights draft has a reader-problem title ("How to…", "Why
+your…") or ends in a checklist. That is a prompt for the editor, not a block.
+Changing an article's category never touches its slug or `slug_history`.
+
 ## Migration path
 
 1. Import each `.mdx` file: `meta` → columns, body → `body`.
