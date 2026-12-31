@@ -645,6 +645,41 @@ Published 2026-12-31.
 | `jacket-product-photoshoot.webp` | 1600×900 | 71,330 B | Article image, directly before "When you review the photographs" in "Give each product photograph a job" |
 | `jacket-packing-check.webp` | 1600×900 | 159,278 B | Article image, directly before "That narrows the investigation" in "Follow one return back to the packing bench" |
 
+## How to prevent double bookings in your service business (2026-12-31)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 29 brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the fictional salon from the article's worked example, not
+Kipeo staff, clients, premises or a real business. The same receptionist
+recurs in images 2 and 5, and the customer in image 5 is the left-hand
+customer on the cover. Nothing shows legible text; the two phone screens in
+image 4 show a blurred calendar grid with one highlighted slot. The image 3
+suggested alt was kept and made specific (yellow chairs, the backwash basin at
+the end of the room). Four were revised to describe only what is visible: the
+cover's customers rest a hand on the chair back and exchange a wary rather
+than surprised glance; in image 2 the tablet screen can't be seen, so it is "a
+tablet", not "the booking diary"; image 4 shows only hands, each pointing to a
+phone with the same highlighted slot; image 5 is a conversation across the
+reception counter, with nothing that shows it is private or at the side of
+the salon.
+
+The brief names the cover as the social preview, so, as for the clothing
+returns article, `double-booking-salon-chair-social.jpg` was derived from the
+cover with sharp: the full width from y 60 to y 942 (1680×882, 1.91:1),
+resized to 1200×630, mozjpeg quality 85. Published 2026-12-31.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `double-booking-salon-chair.webp` | 1680×1200 (7:5) | 239,662 B | Cover of `how-to-prevent-double-bookings` (cards, article header); `focalPoint` 50% 40%; both faces and both hands on the chair back sit within y 90–720, so they stay whole in the 3:2 card crop |
+| `double-booking-salon-chair-social.jpg` | 1200×630 | 119,676 B | `ogImage` (Open Graph and Twitter share image), cropped from the cover as above |
+| `salon-reception-booking.webp` | 1600×900 | 133,792 B | Article image, directly before "The owner asks a useful question" in "Let customers book in different ways without keeping separate diaries" |
+| `salon-shared-wash-station.webp` | 1600×900 | 209,790 B | Article image, directly before "Suppose the first appointment" in "Can two customers share part of an appointment?" |
+| `booking-test-two-phones.webp` | 1600×900 | 202,824 B | Article image, directly before "If the first selection" in "Try to book the last slot from two phones" |
+| `salon-appointment-handover.webp` | 1600×900 | 214,556 B | Article image, directly before "Afterwards, record the cause" in "What to say when two customers have already arrived" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
