@@ -581,6 +581,35 @@ while the other uses a laptop. Published 2026-12-24.
 | `crm-rehearsal-record-check.webp` | 1600×900 | 96,844 B | Article image, directly before "The missing student is easy to spot" in "Run a trial migration and check the totals" |
 | `music-school-opening.webp` | 1600×900 | 148,084 B | Article image, directly before "On the first morning" (first paragraph of "Let reception make the final check") |
 
+## How to reply to WhatsApp enquiries from Facebook and Instagram ads (2026-12-31)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 27 brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations: a still-life cover and four scenes of the fictional print
+studio and its customer's conference from the article's worked example, not
+Kipeo staff, clients, premises or a real business. Nothing shows legible text;
+the order sheet in image 4 is an unreadable layout. The cover is 481,238 B,
+roughly three times the size of recent covers; it was kept as supplied rather
+than recompressed. The cover's and image 4's suggested alt text was kept and
+made specific (the squeegee and blue worktable; the blue ink swatch and plain
+bag). Three were revised to describe only what is visible: image 2 shows a
+printmaker smoothing one of two bags, a small circle print beside a wide wave,
+rather than "comparing" them; image 3 drops "conference organisers" and
+"programmes" (two people with lanyards, slipping blank papers into bags);
+image 5 drops the "studio owner" role and "packed orders" (a printmaker checks
+a stack of finished bags beside two sealed boxes). Published 2026-12-31.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `whatsapp-enquiries-canvas-bags.webp` | 1680×1200 (7:5) | 481,238 B | Cover of `how-to-reply-whatsapp-enquiries-meta-ads` (cards, article header); `focalPoint` 50% 60%; the speech bubbles sit within x 380–1290, y 475–975, so they stay whole in the 3:2 card crop and the wide social crop |
+| `canvas-print-options.webp` | 1600×900 | 202,246 B | Article image, directly before "That extra side costs" in "When the answer depends on the specification" |
+| `conference-bag-packing.webp` | 1600×900 | 144,806 B | Article image, directly before "Friday has just become Thursday morning" in "Ask about the detail that could stop the job" |
+| `print-studio-quote-handover.webp` | 1600×900 | 170,546 B | Article image, directly before "The colleague can now see" in "Turn the conversation into a brief a colleague can use" |
+| `screen-print-order-review.webp` | 1600×900 | 161,910 B | Article image, directly before "Ad A started twice as many" in "Measure whether your ads bring in useful conversations" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
