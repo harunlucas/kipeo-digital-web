@@ -610,6 +610,41 @@ a stack of finished bags beside two sealed boxes). Published 2026-12-31.
 | `print-studio-quote-handover.webp` | 1600×900 | 170,546 B | Article image, directly before "The colleague can now see" in "Turn the conversation into a brief a colleague can use" |
 | `screen-print-order-review.webp` | 1600×900 | 161,910 B | Article image, directly before "Ad A started twice as many" in "Measure whether your ads bring in useful conversations" |
 
+## How to reduce clothing returns in your online store (2026-12-31)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+Blog 28 brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the fictional clothing shop, its red jacket and a shopper
+from the article's worked example, not Kipeo staff, clients, premises or a
+real business. Nothing shows legible text; the sewn-in label and paper tag in
+image 5 are blank, and the tape measure markings are unreadable. The suggested
+alt text was kept for images 3, 4 and 5 and made specific (the navy jacket and
+shoulder-seam-to-cuff path; relaxed arms; the collar label and open parcel
+box). Two were revised to describe only what is visible: on the cover the
+shopper looks along her outstretched arm, not down, and her hand is entirely
+inside the sleeve, with an opened parcel behind her; image 2 is two stacked
+jackets on a work table with one sleeve visibly longer, which is the point of
+the scene.
+
+The brief names the cover as the social preview. The share-image route uses
+only a 1200×630 PNG/JPG `ogImage` (otherwise a generated text card), so
+`red-jacket-online-returns-social.jpg` was derived from the cover with sharp:
+the full width from y 150 to y 1032 (1680×882, 1.91:1), resized to 1200×630,
+mozjpeg quality 85. It is the first Insights article to set `ogImage`.
+Published 2026-12-31.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `red-jacket-online-returns.webp` | 1680×1200 (7:5) | 219,006 B | Cover of `how-to-reduce-online-clothing-returns` (cards, article header); `focalPoint` 50% 45%; her face, the cuff and the keys sit within x 0–1560, y 195–820, so they stay whole in the 3:2 card crop |
+| `red-jacket-online-returns-social.jpg` | 1200×630 | 114,169 B | `ogImage` (Open Graph and Twitter share image), cropped from the cover as above |
+| `jacket-return-inspection.webp` | 1600×900 | 293,804 B | Article image, directly before "The first thing the shop discovers" in "Check the garment before correcting the website" |
+| `measure-jacket-sleeve.webp` | 1600×900 | 223,652 B | Article image, directly before "For an international shop" in "Make the size guide usable with a jacket the customer owns" |
+| `jacket-product-photoshoot.webp` | 1600×900 | 71,330 B | Article image, directly before "When you review the photographs" in "Give each product photograph a job" |
+| `jacket-packing-check.webp` | 1600×900 | 159,278 B | Article image, directly before "That narrows the investigation" in "Follow one return back to the packing bench" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
