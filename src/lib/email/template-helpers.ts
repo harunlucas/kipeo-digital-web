@@ -1,5 +1,6 @@
 import { escapeHtml } from "@/lib/escape-html";
 import { siteConfig } from "@/content/site-config";
+import { brandColors } from "@/lib/brand";
 
 /**
  * The shared Kipeo email layout, used by every transactional template
@@ -7,7 +8,8 @@ import { siteConfig } from "@/content/site-config";
  * inline styles, because that is what email clients reliably render; one
  * small `<style>` block tightens spacing on phones where it's supported.
  *
- * Colours are the site's light-theme tokens (src/app/globals.css).
+ * Colours are the site's light-theme tokens (src/app/globals.css); the
+ * logo and wordmark use the approved brand colours from src/lib/brand.ts.
  */
 export const emailColors = {
   ivory: "#f8f3ea",
@@ -22,8 +24,12 @@ export const emailColors = {
 
 export type EmailContent = { subject: string; html: string; text: string };
 
-/** Served by src/app/email/logo.png/route.tsx: the Kipeo peak on an ivory tile (PNG, as most clients block SVG). */
-export const EMAIL_LOGO_URL = `${siteConfig.url}/email/logo.png`;
+/**
+ * Served by src/app/email/logo.png/route.tsx: the Kipeo peak on an ivory tile
+ * (PNG, as most clients block SVG). Mail image proxies (Gmail, Outlook) cache
+ * by URL, so bump `v` whenever the logo artwork or colours change.
+ */
+export const EMAIL_LOGO_URL = `${siteConfig.url}/email/logo.png?v=2`;
 
 const FONT = "Helvetica,Arial,sans-serif";
 const websiteLabel = siteConfig.url.replace(/^https?:\/\//, "");
@@ -106,7 +112,7 @@ export function emailLayout({ title, preheader, bodyHtml }: { title: string; pre
           <td style="padding:0 4px 20px;">
             <a href="${escapeHtml(siteConfig.url)}" style="text-decoration:none;">
               <img src="${escapeHtml(EMAIL_LOGO_URL)}" width="36" height="36" alt="" style="display:inline-block;vertical-align:middle;border:0;">
-              <span style="display:inline-block;vertical-align:middle;margin-left:10px;font-family:${FONT};font-size:18px;font-weight:700;letter-spacing:-0.01em;color:${c.charcoal};">Kipeo <span style="color:${c.teal};">Digital</span></span>
+              <span style="display:inline-block;vertical-align:middle;margin-left:10px;font-family:${FONT};font-size:18px;font-weight:700;letter-spacing:-0.01em;color:${brandColors.light.name};">Kipeo <span style="color:${brandColors.light.mark};">Digital</span></span>
             </a>
           </td>
         </tr>

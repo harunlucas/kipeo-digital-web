@@ -74,6 +74,19 @@
   --kd-neutral-700: #4b5157;
   --kd-neutral-500: #767c82;
 
+  /*
+    Logo identity (BrandMark, Wordmark, BrandLockup in
+    `src/components/layout/brand-mark.tsx`). Used by the logo only, so the
+    site palette above is untouched. `brand-mark` colours the whole peak and
+    "Digital"; `brand-name` colours "Kipeo". The same hexes live in
+    `src/lib/brand.ts` for the raster routes (favicon, apple icon, email,
+    share images); `tests/brand.test.mjs` keeps the two in step.
+    Light: deep teal ~4.4-4.5:1 and charcoal ~16:1 on the ivory page and
+    header (logotypes are exempt from WCAG 1.4.3; the peak clears 3:1).
+  */
+  --kd-brand-mark: #087f73;
+  --kd-brand-name: #171a1d;
+
   --kd-shadow-card: 0 1px 2px rgba(13, 17, 23, 0.04), 0 12px 32px -16px rgba(13, 17, 23, 0.18);
   --kd-shadow-panel: 0 24px 60px -24px rgba(13, 17, 23, 0.45);
 
@@ -105,6 +118,13 @@
   --color-ink-elevated: #161b22;
   --color-ink-foreground: #f5f2ea;
   --color-ink-muted: #b6b0a2;
+
+  /* Logo. `brand-*` follows the theme; `brand-*-reversed` is the Dark-mode
+     logo, fixed, for Ink surfaces (the footer) in both themes. */
+  --color-brand-mark: var(--kd-brand-mark);
+  --color-brand-name: var(--kd-brand-name);
+  --color-brand-mark-reversed: #2dd4bf;
+  --color-brand-name-reversed: #f7f5ec;
 
   --color-paper: var(--kd-page);
   --color-paper-elevated: var(--kd-surface);
@@ -182,6 +202,10 @@
   --kd-neutral-700: #c9c3b7;
   --kd-neutral-500: #9ca3ab;
 
+  /* Logo, Dark: bright teal ~9.6:1 and warm ivory ~16:1 on the graphite page. */
+  --kd-brand-mark: #2dd4bf;
+  --kd-brand-name: #f7f5ec;
+
   --kd-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --kd-shadow-panel: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
 
@@ -211,6 +235,11 @@
   --color-ink-elevated: var(--color-ink-elevated);
   --color-ink-foreground: var(--color-ink-foreground);
   --color-ink-muted: var(--color-ink-muted);
+
+  --color-brand-mark: var(--color-brand-mark);
+  --color-brand-name: var(--color-brand-name);
+  --color-brand-mark-reversed: var(--color-brand-mark-reversed);
+  --color-brand-name-reversed: var(--color-brand-name-reversed);
 
   --color-paper: var(--color-paper);
   --color-paper-elevated: var(--color-paper-elevated);
