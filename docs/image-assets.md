@@ -851,13 +851,52 @@ the row image is 14 KB at 384w (desktop).
 
 | Web asset (`public/images/insights/`) | Source (`public/images/`) | Original | Max PNG | Lossless WebP (kept) | Used |
 |---|---|---|---|---|---|
-| `insights-sketchbook-hero.webp` (1672×941) | `Sketching Ideas in Warm Light.png` | 2,454,294 B | 2,221,771 B | 1,599,644 B | /insights hero, `alt=""` (decorative behind the live heading), preloaded |
+| `insights-sketchbook-hero.webp` (1672×941) | `Sketching Ideas in Warm Light.png` | 2,454,294 B | 2,221,771 B | 1,599,644 B | Replaced as the /insights hero on 2026-12-31 (see below); moved to `public/images/draft images/unused-from-site/` |
 | `replacement-part-design-sketch.webp` (1672×941) | `Sketching the Right Replacement Part.png` | 2,514,546 B | 2,281,684 B | 1,628,216 B | `listingImage` of `website-vs-web-application` (index row, lazy-loaded): a product page leading to a confirmed request, matching the article's store → portal → internal system spectrum |
 | `fieldwork-verification-sketch.webp` (1672×941) | `From fieldwork to working software.png` | 2,663,368 B | 2,387,328 B | 1,698,552 B | Not used yet. No published article is about inspections, corrective actions or verification. Reserve it for the first Engineering & safety systems article. |
 
 The SafetyOS field-inspection photo briefly used as the featured article's
 image in an uncommitted pass was removed: the featured article mentions
 inspection steps only in passing, so it is now text-led.
+
+### /insights hero replacement (2026-12-31)
+
+Source: `kipeo-insights-hero.webp` from the image inbox (user-supplied, a
+wide 1920×620 lossy WebP of the same sketchbook-and-pencil scene with plain
+paper on the left for the heading). The original stays in the inbox.
+
+Why the old hero was slow: its source was a 1,599,644 B lossless WebP at
+1672×941 (16:9), squeezed into a ~3.2:1 desktop panel, so about a third of
+every download was cropped away. High-density desktops and tablets requested
+the 2048w/3840w candidates and received the full 1672px re-encode at quality
+90 (216,430 B). Each new width also cost 0.14–0.44 s of server-side
+optimisation from the heavy lossless source on its first request.
+
+The replacement is art-directed through `<picture>` + `getImageProps`
+(`src/components/sections/insights/insights-hero.tsx`), with one file cut to
+the exact shape of each frame so `object-cover` crops nothing:
+
+| Web asset (`public/images/insights/`) | Size | Bytes | Made from | Used |
+|---|---|---|---|---|
+| `insights-hero-desktop.webp` | 1920×620 | 73,074 B | Copied unchanged (no second compression) | ≥1024px, quality 90 |
+| `insights-hero-tablet.webp` | 1550×620 (5:2) | 84,040 B | sharp crop x 370–1920, WebP q90 effort 6 | 640–1023px, quality 75 |
+| `insights-hero-mobile.webp` | 1102×620 (16:9) | 81,234 B | sharp crop x 790–1892, WebP q90 effort 6 | <640px, quality 75 |
+
+Delivered (production build, `/_next/image`, WebP):
+
+| Device | Before | After |
+|---|---|---|
+| Phone 360px @2x | 27,616 B (640w) | 15,254 B (640w) |
+| Phone 390px @3x | 78,008 B (1080w) | 31,582 B (1080w) |
+| Tablet 768px @2x | 216,430 B (1920w) | 37,766 B (1920w, served at 1550) |
+| Laptop 1024px @1x | 46,846 B (828w) | 35,296 B (1080w) |
+| Desktop 1280px @1x | 78,008 B (1080w) | 42,970 B (1200w) |
+| Desktop 1440px @2x | 216,430 B (3840w, served at 1672) | 82,302 B (3840w, served at 1920) |
+
+Loading: `loading="eager"` + `fetchPriority="high"` instead of `preload`
+(a single head preload would fetch the desktop file on phones too). Fixed
+frame sizes keep CLS at 0. While loading, the frame shows `#f2ddc8`, the
+new illustration's paper colour (sampled from its plain left side).
 
 ### /insights editorial redesign (2026-12-14)
 
