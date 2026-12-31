@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { PEAK_PATH } from "@/components/layout/brand-mark";
+import { brandColors, brandTile } from "@/lib/brand";
 
 // Built once at build time and served as a static PNG.
 export const dynamic = "force-static";
@@ -20,12 +21,12 @@ export function GET() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f8f3ea",
+          background: brandTile,
           borderRadius: "20px",
         }}
       >
         <svg width="80" height="80" viewBox="0 0 32 32">
-          <path d={PEAK_PATH} fillRule="evenodd" fill="#14171a" />
+          <path d={PEAK_PATH} fillRule="evenodd" fill={brandColors.light.mark} />
         </svg>
       </div>
     ),

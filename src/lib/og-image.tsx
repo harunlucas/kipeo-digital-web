@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { PEAK_PATH } from "@/components/layout/brand-mark";
+import { brandColors } from "@/lib/brand";
 
 export const ogImageSize = { width: 1200, height: 630 };
 export const ogImageContentType = "image/png";
@@ -8,7 +10,8 @@ export const ogImageContentType = "image/png";
  * (`opengraph-image.tsx` / `twitter-image.tsx` route files). Generated at
  * request time via Satori/`next/og` — no binary asset, so nothing to
  * license or store. Each page passes its own eyebrow/heading so no two
- * pages share the same share image.
+ * pages share the same share image. The logo is the Kipeo peak and
+ * wordmark in the dark-surface brand colours (`src/lib/brand.ts`).
  */
 export function renderOgImage({ eyebrow, heading }: { eyebrow: string; heading: string }) {
   return new ImageResponse(
@@ -38,20 +41,13 @@ export function renderOgImage({ eyebrow, heading }: { eyebrow: string; heading: 
               justifyContent: "center",
             }}
           >
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-              <path
-                d="M8.5 22.5 16 15.5 23.5 8.5"
-                stroke="#14b8a6"
-                strokeWidth="3.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="8.5" cy="22.5" r="3.2" fill="#14b8a6" />
-              <circle cx="16" cy="15.5" r="3.2" fill="#14b8a6" />
-              <circle cx="23.5" cy="8.5" r="3.2" fill="#14b8a6" />
+            <svg width="36" height="36" viewBox="0 0 32 32">
+              <path d={PEAK_PATH} fillRule="evenodd" fill={brandColors.dark.mark} />
             </svg>
           </div>
-          <div style={{ display: "flex", fontSize: "28px", fontWeight: 700, color: "#f5f2ea" }}>Kipeo Digital</div>
+          <div style={{ display: "flex", fontSize: "28px", fontWeight: 700, color: brandColors.dark.name }}>
+            Kipeo&nbsp;<span style={{ color: brandColors.dark.mark }}>Digital</span>
+          </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "22px", maxWidth: "980px" }}>

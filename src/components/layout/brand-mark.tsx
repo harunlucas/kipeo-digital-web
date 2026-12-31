@@ -25,8 +25,14 @@ export const PEAK_SILHOUETTE = "M1.5 28.5 L11 14 L14.5 18 L19.5 3.5 L30.5 28.5 Z
 export const PEAK_OPENING = "M19.5 14 L24.3 23.5 L14.7 23.5 Z";
 export const PEAK_PATH = `${PEAK_SILHOUETTE} ${PEAK_OPENING}`;
 
-/** `on-light`: charcoal, for ivory/paper surfaces. `on-dark`: the reversed,
- *  warm-ivory version, for the Ink footer. */
+/**
+ * Colours come from the brand tokens in `src/app/globals.css`, one solid
+ * colour for the whole peak.
+ * `on-light` (default): follows the theme — deep teal on the light
+ *   ivory/paper surfaces, bright teal on the dark-theme graphite.
+ * `on-dark`: the dark-surface logo in both themes, for Ink surfaces such as
+ *   the footer.
+ */
 export function BrandMark({ className, tone = "on-light" }: BrandMarkProps) {
   const isDark = tone === "on-dark";
 
@@ -35,12 +41,13 @@ export function BrandMark({ className, tone = "on-light" }: BrandMarkProps) {
       <path
         d={PEAK_PATH}
         fillRule="evenodd"
-        className={isDark ? "fill-ink-foreground" : "fill-paper-foreground"}
+        className={isDark ? "fill-brand-mark-reversed" : "fill-brand-mark"}
       />
     </svg>
   );
 }
 
+/** "Kipeo" in the brand name colour, "Digital" in the peak's teal. */
 type WordmarkProps = {
   className?: string;
   tone?: BrandTone;
@@ -53,11 +60,11 @@ export function Wordmark({ className, tone = "on-light" }: WordmarkProps) {
     <span
       className={cn(
         "font-display text-lg font-semibold tracking-tight whitespace-nowrap",
-        isDark ? "text-ink-foreground" : "text-paper-foreground",
+        isDark ? "text-brand-name-reversed" : "text-brand-name",
         className,
       )}
     >
-      Kipeo <span className={isDark ? "text-teal" : "text-teal-strong"}>Digital</span>
+      Kipeo <span className={isDark ? "text-brand-mark-reversed" : "text-brand-mark"}>Digital</span>
     </span>
   );
 }
