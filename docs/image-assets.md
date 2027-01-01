@@ -744,6 +744,42 @@ access point counts. Published 2027-01-01.
 | `projects/bushlite-wifi-portal-voucher.webp` (reused) | 552×590 | 19,390 B | Article image, directly after the access point counts in "Why we showed four access points on the sign-in page" |
 | `insights/bushlite-courtyard-wifi-check.webp` | 1600×900 | 197,936 B | Article image, directly before the proposed on-site checks table in "Where the demonstration ends" |
 
+## Should you put prices on your service website? (2027-01-01)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the article's fictional photography business and furniture
+workshop, not Kipeo staff, clients, premises or a real business. No people
+appear in images 1–4 and nothing shows legible text. The cover has exactly 14
+chairs (two rows of six ivory chairs, each ending in a teal chair), matching
+the article's team of 14, with a light umbrella at top right and a blurred
+camera at bottom left. The cover's and image 3's suggested alt text was kept.
+Two were revised to describe only what is visible: image 2's backdrop is a
+deep burnt orange, not apricot; image 4 shows a deep scratch across the
+corner of a worn tabletop, but no joint can be seen to be loose.
+
+Image 5 (a photographer at a wall planner) is **pending**: it was not in the
+image inbox. A matching file, `public/images/photographer-booking-review (1).webp`
+(1600×900, 109,158 B, untracked), had been uploaded to `public/images/`
+instead and was left untouched. The name in the brief,
+`photographer-booking-review.webp`, already belongs to a different published
+image (two people reviewing prints, used in
+`which-marketing-channels-bring-paying-clients`), so image 5 needs a new name,
+e.g. `photographer-wall-planner.webp`. The article holds a commented-out
+`<ArticleImage>` at its placement. Published 2027-01-01 with images 1–4;
+image 5 still pending.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `service-website-pricing-team-portraits.webp` | 1680×1200 (7:5) | 115,046 B | Cover of `should-you-put-prices-on-your-service-website` (cards, article header); `focalPoint` 50% 50%; the chairs sit within y 205–975, so both rows stay whole in the 3:2 card crop |
+| `studio-portrait-package.webp` | 1600×900 | 48,404 B | Article image, directly after the "Individual studio portrait · $180" sample copy in "Fixed fees work best with a clear boundary" |
+| `office-headshot-setup.webp` | 1600×900 | 157,538 B | Article image, directly after the team size pricing table in "Build a price example from work you’ve already quoted" |
+| `table-restoration-estimate.webp` | 1600×900 | 159,728 B | Article image, directly after the table restoration sample answer in "What if you really do need to see the job first?" |
+| *(pending)* image 5 | 1600×900 | — | Article image, directly after the booking rate comparison in "Will showing prices cost you enquiries?" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
