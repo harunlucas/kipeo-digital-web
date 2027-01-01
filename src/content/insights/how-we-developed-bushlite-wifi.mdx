@@ -1,0 +1,208 @@
+export const meta = {
+  "id": "INS-2027-032",
+  "title": "Behind the Build: How We Developed BushLite WiFi",
+  "seoTitle": "How We Built BushLite WiFi",
+  "description": "Inside BushLite WiFi, Kipeo Digital’s hotspot management project. See how voucher codes, internet packages and active sessions fit together.",
+  "excerpt": "A guest asks whether their Wi-Fi time has started. Behind that simple question are three decisions we had to make while building BushLite.",
+  "intro": "A look inside the Wi-Fi hotspot management system we built for the people on both sides of the counter.",
+  "image": {
+    "src": "/images/insights/bushlite-wifi-paper-courtyard.webp",
+    "width": 1680,
+    "height": 1200,
+    "alt": "A paper voucher unfolds into a miniature courtyard with a reception counter and three rooms.",
+    "focalPoint": "50% 45%"
+  },
+  "category": "studio-insights",
+  "primaryService": "operational-and-technical-software",
+  "secondaryServices": [
+    "integration-deployment-and-support"
+  ],
+  "relatedProjects": [
+    "bushlite-wifi"
+  ],
+  "tags": [
+    "BushLite WiFi",
+    "hotspot management",
+    "studio projects"
+  ],
+  "publishedAt": "2027-01-01",
+  "status": "published",
+  "featured": false,
+  "author": "kipeo-digital",
+  "cta": {
+    "heading": "How do you manage guest Wi-Fi today?",
+    "body": "Tell us about your venue, the equipment you use and the question your team hears most often. We can help you scope the next step."
+  }
+};
+
+There are two buttons on the BushLite WiFi sign-in page. One says **Voucher Login**. The other says **Buy Package**.
+
+If you’re looking at that page on your phone with a voucher in your hand, you’ll probably spend a few seconds on it. Enter the code, tap **Connect Now** and get on with whatever you picked up your phone to do.
+
+We’d like to borrow a little more of your time. There’s a second person in this story, and a lot of the work we did on BushLite was for them.
+
+They’re the person you go back to when you’ve entered the code and still can’t get online.
+
+We built [BushLite WiFi](/work/bushlite-wifi) as an in-house project at Kipeo Digital. It gave us a chance to work through a problem that comes up wherever people share internet access. How do you keep getting online simple for a guest while giving the person running the hotspot enough information to help?
+
+## A small counter and a surprisingly difficult question
+
+Picture a guesthouse with Wi-Fi in the reception area, the courtyard and a row of rooms. A guest picks up a day pass, walks outside and comes back a few minutes later.
+
+“Has my time already started?”
+
+This guesthouse is an example. We’re using it to walk through the design of BushLite without suggesting we installed it at a particular property.
+
+Think about what the person at reception might have in front of them. A book of voucher numbers could tell them which code they handed out. A receipt could tell them when the guest paid. The guest’s phone might show a full set of Wi-Fi bars.
+
+Which of those tells them when the day pass began?
+
+The answer depends on a decision someone made when they set up the package. A pass might run from the moment it’s issued, from the first successful connection or until a fixed closing time.
+
+A guest who buys a pass at eight in the evening has a good reason to care about the difference.
+
+That little question gets to the heart of BushLite. The package, the voucher and the time someone spends online are closely related. Each one has a different job.
+
+## What’s behind a voucher code?
+
+Open the voucher management screen in our project gallery. On one side, the operator can issue a voucher against a package. Alongside it is a list of codes with labels including **Active**, **Redeemed** and **Expired**.
+
+It’s worth pausing over the word *redeemed*. It sounds final. For the guest, it could be the beginning of their day online.
+
+Here’s how we think about the three parts of that exchange.
+
+| Part | What it tells the operator | A question it helps answer |
+| --- | --- | --- |
+| Package | The terms of the access on offer | What does a day pass include? |
+| Voucher | The code issued against a package and its status | Has someone used this code? |
+| Session | A record of a connection | Who is connected now? |
+
+<ArticleImage
+  src="/images/projects/bushlite-wifi/bushlite-voucher-management.webp"
+  width={1536}
+  height={1024}
+  alt="BushLite voucher management showing Active, Redeemed and Expired codes and a Day pass option."
+/>
+
+Imagine the guest uses the voucher, checks their messages and switches off their phone. The code has been redeemed. The phone is now offline. Whether the guest can reconnect later depends on the rules of the pass.
+
+That’s why we built both voucher management and active-session monitoring. If the guest returns to the counter, the operator has somewhere to start looking before handing out another code.
+
+## The part guests see on their phones
+
+The sign-in screen is called a captive portal. It’s the page you might recognise from a hotel or airport when you join the Wi-Fi and a browser window opens.
+
+<ArticleImage
+  src="/images/projects/bushlite-wifi/bushlite-customer-portal.webp"
+  width={1536}
+  height={1024}
+  alt="Phone showing a voucher entered on the BushLite connection screen."
+/>
+
+For someone who already has a BushLite voucher, the main task fits into one field and a button. Someone arriving without a voucher can open **Buy Package** to see the available options.
+
+We like doing a small exercise with screens like this. Cover the headings and look at what the page asks you to do. Can you tell whether you’re about to use something you’ve already paid for or start a new purchase?
+
+That distinction matters on a phone. Imagine trying to get online while holding a bag, keeping an eye on a child or standing in a queue. If the first thing you see is a price, you might wonder whether you’re being asked to pay twice.
+
+Putting the voucher route up front gives the person holding a code a familiar starting point. The package route stays within reach for everyone else.
+
+The M-Pesa payment flow in the demonstration was simulated. A visitor could explore the purchase experience without money changing hands.
+
+## Why we showed four access points on the sign-in page
+
+Below the sign-in controls, the BushLite demonstration shows four access points. At the moment captured in the screenshot, their user counts read **8, 5, 3 and 6**.
+
+<ArticleImage
+  src="/images/projects/bushlite-wifi-portal-voucher.webp"
+  width={552}
+  height={590}
+  alt="BushLite portal with the Voucher Login tab open, a Connect Now button and four access points showing 8, 5, 3 and 6 users."
+  variant="diagram"
+/>
+
+It’s an unusual detail to put in front of a guest. Most people joining Wi-Fi have very little reason to think about the equipment behind it.
+
+So here’s a question we’d put to anyone looking at that screen. If you wanted to make a video call, which access point would you choose?
+
+Three users sounds promising. Now imagine those three people are uploading video files, while the eight on the other access point are reading messages. Or imagine the quieter access point is on the other side of two thick walls.
+
+Suddenly the answer feels less obvious.
+
+The figures show how connections are distributed. We’d be careful about using them to recommend where someone should sit. A guest wants to know whether a call will hold up. The operator may be trying to work out why one part of the building gets busy every afternoon.
+
+Looking back at that screen, we’d like to test a simpler guest view alongside the current one. Give people the same task on both versions and watch what they do with the numbers. If they hesitate or assume the lowest number guarantees the fastest connection, we’d have a reason to move that detail to the operator’s dashboard.
+
+## What we built behind the screens
+
+We used JavaScript with Node.js and Express to build the backend. It handles authentication, package rules and session data. We also built a responsive dashboard where an operator can review activity across access points.
+
+One way to understand the job of the backend is to follow a single tap on **Connect Now**.
+
+The guest has supplied a code. The system needs to recognise it, check whether it can be used and identify the package attached to it. Once a session is active, the operator needs a way to see it alongside the other connections.
+
+Now put two people at the counter. One guest is signing in while another is already online. A third is choosing a package. The person at reception has opened the dashboard to check the first guest’s connection.
+
+All four people are looking at different parts of the same system. If the operator’s screen gives an outdated answer, a perfectly good voucher could end up in the bin.
+
+Version 1.0 testing covered voucher redemption, simultaneous sessions and bandwidth sharing across multiple access points. You can read more in [Harun Lucas’s BushLite project write-up](https://harunlucas.com/projects/bushlite-wifi).
+
+## Where the demonstration ends
+
+The BushLite portal we show in our portfolio carries a simulation label. It also marks MikroTik router integration as upcoming. Those details matter if you’re considering software like this for a real venue.
+
+A dashboard can show that a session has ended. There’s a separate question to answer on the guest’s phone. Can it still reach the internet?
+
+We’d want to check both sides on the equipment a venue actually uses. For the guesthouse in our example, these are four checks we’d put on the list before opening the service to paying guests.
+
+<ArticleImage
+  src="/images/insights/bushlite-courtyard-wifi-check.webp"
+  width={1600}
+  height={900}
+  alt="Two phones rest on a wooden reception counter facing a sunlit courtyard."
+/>
+
+| Situation | What we’d check on site |
+| --- | --- |
+| A guest walks from reception into the courtyard | Can they continue using the same pass as their phone changes access points? |
+| Two people try the same voucher | Does the result match the device limit explained at purchase? |
+| A pass reaches its end time | Do the dashboard and the guest’s actual access agree? |
+| A payment takes longer than expected | Can staff check its status before asking the guest to pay again? |
+
+These are proposed checks for a live installation. The published Version 1.0 work covers a narrower set of tests.
+
+If we could spend an afternoon at that guesthouse, we’d take two phones, sit down with the person on reception and walk the route to the courtyard together. We’d want to hear what they’d tell a guest at each step. Any point where they have to guess deserves another look.
+
+## What we’d carry into the next build
+
+The most useful question we took from BushLite is one we can ask about almost any piece of [software we build](/services#operational-and-technical-software).
+
+*When someone asks for help, what does the person helping them need to see?*
+
+For a booking website, it might be the difference between a place held temporarily and a confirmed reservation. For an online shop, it could be the gap between a parcel getting a shipping label and the courier collecting it.
+
+For BushLite, it comes back to that guest at reception. They’ve handed over a small piece of paper and asked whether their time has started.
+
+We’d like the person behind the counter to be able to look up the code, see what happened and give a clear answer while the guest is still standing there.
+
+That’s a useful standard to design a screen around.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Was BushLite WiFi built for a client?">
+    BushLite is an in-house Kipeo Digital project. We use the guesthouse example in this story to explain the design. The project gallery shows the system we built.
+  </FAQItem>
+  <FAQItem question="Can guests use BushLite without buying a package on their phone?">
+    Yes. The portal includes a voucher login for guests who already have a code. The operator can issue vouchers against a package.
+  </FAQItem>
+  <FAQItem question="Does the demonstration take real M-Pesa payments?">
+    The demonstration uses a simulated payment flow. Live payments would require a separate integration and testing, including what happens when confirmation is delayed.
+  </FAQItem>
+  <FAQItem question="Is BushLite ready to connect to my MikroTik router?">
+    The build shown in our portfolio marks that integration as upcoming. We’d need to review your equipment and verify how it handles access, time limits and reconnections before recommending a rollout.
+  </FAQItem>
+  <FAQItem question="What information would help you assess a shared Wi-Fi project?">
+    Start with the number of locations, the equipment already in place and roughly how many people connect at busy times. Tell us how you issue access today and describe one question staff often struggle to answer.
+  </FAQItem>
+</FAQ>
