@@ -680,6 +680,34 @@ resized to 1200×630, mozjpeg quality 85. Published 2026-12-31.
 | `booking-test-two-phones.webp` | 1600×900 | 202,824 B | Article image, directly before "If the first selection" in "Try to book the last slot from two phones" |
 | `salon-appointment-handover.webp` | 1600×900 | 214,556 B | Article image, directly before "Afterwards, record the cause" in "What to say when two customers have already arrived" |
 
+## A day in the life of a growing digital agency (2027-01-01)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations in the Kipeo palette (teal table, ivory phone and paper), not
+photographs of Kipeo's founders, clients or premises; the same ivory phone
+and teal tabletop recur in the cover and images 3 and 5. Only hands appear,
+no faces. Nothing shows legible text: the paper sketches in image 2 are
+wireframes (a calendar grid with a button; three figures above three form
+fields), the laptop inbox in image 3 is blurred placeholder rows, and the
+printed pages in image 4 are blurred lines. The suggested alt text was kept
+for the cover and images 2, 3 and 5. Image 4 was revised to describe only what
+is visible: the pencil draws a line beneath the text rather than marking the
+page edge, and the clipped sheet behind can't be shown to be a second copy.
+No `ogImage` was requested, so sharing uses the generated Kipeo card.
+Published 2027-01-01.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `kipeo-studio-phone-handoff.webp` | 1680×1200 (7:5) | 95,142 B | Cover of `a-day-in-the-life-of-a-growing-digital-agency` (cards, article header); `focalPoint` 50% 45%; both hands and the phone sit within y 190–700, so they stay whole in the 3:2 card crop |
+| `kipeo-course-page-review.webp` | 1600×900 | 178,966 B | Article image, directly before the "Training a team?" blockquote in "Mid-morning, one of us has to be the customer" |
+| `kipeo-enquiry-inbox-check.webp` | 1600×900 | 56,788 B | Article image, directly after the contact form article link in "Before lunch, we follow the enquiry into the office" |
+| `kipeo-proposal-review.webp` | 1600×900 | 86,892 B | Article image, directly after the proposal quotation in "In the afternoon, we switch seats" |
+| `kipeo-studio-end-of-day.webp` | 1600×900 | 117,378 B | Article image, directly after the opening paragraph of "Before we close the laptops" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
