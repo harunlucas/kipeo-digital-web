@@ -708,6 +708,42 @@ Published 2027-01-01.
 | `kipeo-proposal-review.webp` | 1600×900 | 86,892 B | Article image, directly after the proposal quotation in "In the afternoon, we switch seats" |
 | `kipeo-studio-end-of-day.webp` | 1600×900 | 117,378 B | Article image, directly after the opening paragraph of "Before we close the laptops" |
 
+## Behind the build: how we developed BushLite WiFi (2027-01-01)
+
+Two new images were supplied by the Kipeo team through the image inbox as
+WebP, named as in the brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the article's fictional guesthouse, not a real property or a
+BushLite installation: the cover is a paper model (a perforated voucher strip
+curling up into a courtyard with a curved reception counter, a potted plant
+and three arched doorways, joined by a thin cord), and image 5 shows two
+phones with dark screens and a blank perforated voucher slip on a wooden
+counter, with a key rack and an archway onto a sunlit courtyard. Nothing
+shows legible text. Both suggested alt texts were kept.
+
+The other three images are reused in place from the BushLite project
+(`public/images/projects/`), neither moved nor duplicated; their provenance is
+recorded with that project. Their real sizes differ from the brief, which
+listed all three as 1600×900: the voucher management and customer portal
+images are 1536×1024 (3:2) and the portal screenshot is 552×590. The article
+uses the real sizes. The screenshot is shown with the `diagram` variant
+(whole image on a light panel); at 552px wide it is enlarged somewhat in the
+736px article column on large screens. Their alt text was kept, except the
+screenshot's: the brief called it a "simulation", but no simulation label is
+visible in this crop (the case study notes the label is on the build), so the
+alt describes only the Voucher Login tab, the Connect Now button and the four
+access point counts. Published 2027-01-01.
+
+| Asset | Pixels | Size | Used as |
+|---|---|---|---|
+| `insights/bushlite-wifi-paper-courtyard.webp` | 1680×1200 (7:5) | 166,002 B | Cover of `how-we-developed-bushlite-wifi` (cards, article header); `focalPoint` 50% 45%; the model sits within y 90–870, so it stays whole in the 3:2 card crop |
+| `projects/bushlite-wifi/bushlite-voucher-management.webp` (reused) | 1536×1024 | 1,290,912 B | Article image, directly after the Package / Voucher / Session table in "What’s behind a voucher code?" |
+| `projects/bushlite-wifi/bushlite-customer-portal.webp` (reused) | 1536×1024 | 1,401,714 B | Article image, directly after the first paragraph of "The part guests see on their phones" |
+| `projects/bushlite-wifi-portal-voucher.webp` (reused) | 552×590 | 19,390 B | Article image, directly after the access point counts in "Why we showed four access points on the sign-in page" |
+| `insights/bushlite-courtyard-wifi-check.webp` | 1600×900 | 197,936 B | Article image, directly before the proposed on-site checks table in "Where the demonstration ends" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
