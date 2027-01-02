@@ -7,8 +7,9 @@ import "./support/alias-hooks.mjs";
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import sharp from "sharp";
 
-const { brandColors } = await import("../src/lib/brand.ts");
+const { brandColors, brandTile } = await import("../src/lib/brand.ts");
 const { emailLayout } = await import("../src/lib/email/template-helpers.ts");
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
@@ -24,10 +25,23 @@ function cssVar(selector, name) {
   return match[1].trim().toLowerCase();
 }
 
+/** WCAG contrast ratio between two `#rrggbb` colours. */
+function contrast(a, b) {
+  const luminance = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 describe("brand colours", () => {
   test("match the approved palette", () => {
     assert.deepEqual(brandColors, {
-      light: { mark: "#087f73", name: "#171a1d" },
+      light: { mark: "#015a53", name: "#171a1d" },
       dark: { mark: "#2dd4bf", name: "#f7f5ec" },
     });
   });
@@ -39,6 +53,14 @@ describe("brand colours", () => {
     assert.equal(cssVar(':root[data-theme="dark"]', "--kd-brand-name"), brandColors.dark.name);
     assert.equal(cssVar(":root", "--color-brand-mark-reversed"), brandColors.dark.mark);
     assert.equal(cssVar(":root", "--color-brand-name-reversed"), brandColors.dark.name);
+  });
+
+  test("read at AA text contrast on the surfaces they sit on", () => {
+    for (const color of Object.values(brandColors.light)) assert.ok(contrast(color, brandTile) >= 4.5, color);
+    // The dark-theme page and the Ink footer.
+    for (const color of Object.values(brandColors.dark)) {
+      for (const surface of ["#171a1e", "#0d1117"]) assert.ok(contrast(color, surface) >= 4.5, `${color} on ${surface}`);
+    }
   });
 });
 
@@ -62,6 +84,24 @@ describe("brand components and assets", () => {
       const source = read(file);
       assert.match(source, /from "@\/lib\/brand"/, `${file} should import brand colours`);
       assert.match(source, /d=\{PEAK_PATH\}/, `${file} should draw the shared peak`);
+    }
+  });
+
+  test("favicon.ico is built from the current mark colour (run `npm run favicon`)", async () => {
+    const ico = fs.readFileSync(new URL("../src/app/favicon.ico", import.meta.url));
+    assert.equal(ico.readUInt16LE(4), 3);
+    for (let i = 0; i < 3; i++) {
+      const entry = 6 + 16 * i;
+      const start = ico.readUInt32LE(entry + 12);
+      const png = ico.subarray(start, start + ico.readUInt32LE(entry + 8));
+      const pixels = await sharp(png).ensureAlpha().raw().toBuffer();
+      const counts = new Map();
+      for (let p = 0; p < pixels.length; p += 4) {
+        const hex = `#${pixels.subarray(p, p + 3).toString("hex")}`;
+        if (pixels[p + 3] === 255 && hex !== brandTile) counts.set(hex, (counts.get(hex) ?? 0) + 1);
+      }
+      const [main] = [...counts].sort((a, b) => b[1] - a[1])[0];
+      assert.equal(main, brandColors.light.mark, `${ico[entry]}px frame`);
     }
   });
 

@@ -5,13 +5,14 @@
  *
  * On the site itself the logo uses the `--kd-brand-*` tokens in
  * `src/app/globals.css`, which hold the same values. `tests/brand.test.mjs`
- * fails if the two drift apart, so a brand update means changing both.
+ * fails if the two drift apart, so a brand update means changing both, then
+ * running `npm run favicon` and bumping `v` in `EMAIL_LOGO_URL`.
  *
  * `light` is for light surfaces, `dark` for dark ones: in each, `mark`
  * colours the whole peak and "Digital", `name` colours "Kipeo".
  */
 export const brandColors = {
-  light: { mark: "#087f73", name: "#171a1d" },
+  light: { mark: "#015a53", name: "#171a1d" },
   dark: { mark: "#2dd4bf", name: "#f7f5ec" },
 } as const;
 

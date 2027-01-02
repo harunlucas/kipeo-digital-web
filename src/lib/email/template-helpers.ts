@@ -29,7 +29,7 @@ export type EmailContent = { subject: string; html: string; text: string };
  * (PNG, as most clients block SVG). Mail image proxies (Gmail, Outlook) cache
  * by URL, so bump `v` whenever the logo artwork or colours change.
  */
-export const EMAIL_LOGO_URL = `${siteConfig.url}/email/logo.png?v=2`;
+export const EMAIL_LOGO_URL = `${siteConfig.url}/email/logo.png?v=3`;
 
 const FONT = "Helvetica,Arial,sans-serif";
 const websiteLabel = siteConfig.url.replace(/^https?:\/\//, "");

@@ -5,6 +5,7 @@
   "scripts": {
     "images": "node scripts/optimise-images.mjs",
     "images:import": "node scripts/import-image.mjs",
+    "favicon": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-favicon.mjs",
     "predev": "npm run images",
     "dev": "next dev",
     "prebuild": "npm run images",

@@ -7,7 +7,8 @@ export const contentType = "image/png";
 
 /** The deep-teal Kipeo peak on a warm-ivory tile, so it reads on both light
  *  and dark browser tab strips. The static `favicon.ico` next to this file
- *  is the same artwork at 16, 32 and 48px; regenerate it when this changes. */
+ *  is the same artwork at 16, 32 and 48px; run `npm run favicon` to rebuild
+ *  it when this changes. */
 export default function Icon() {
   return new ImageResponse(
     (
