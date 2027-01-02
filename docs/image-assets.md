@@ -744,6 +744,28 @@ access point counts. Published 2027-01-01.
 | `projects/bushlite-wifi-portal-voucher.webp` (reused) | 552×590 | 19,390 B | Article image, directly after the access point counts in "Why we showed four access points on the sign-in page" |
 | `insights/bushlite-courtyard-wifi-check.webp` | 1600×900 | 197,936 B | Article image, directly before the proposed on-site checks table in "Where the demonstration ends" |
 
+## How much does a small business website cost in 2027? (2027-01-02)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the article's fictional pottery studio, not Kipeo staff,
+clients, premises or a real business. No faces or legible text appear. The
+suggested alt text was kept for images 1, 2, 4 and 5. Image 3 was revised to
+describe only what is visible: a person in an apron, who can't be identified
+as the owner, and a register with nothing written on it. All five images are
+in place. Published 2027-01-02.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `small-business-website-cost-pottery.webp` | 1680×1200 (7:5) | 255,812 B | Cover of `small-business-website-cost` (cards, article header); `focalPoint` 50% 50%; the ceramic window sits within about y 110–1050, inside the 3:2 card crop |
+| `pottery-class-website-budget.webp` | 1600×900 | 282,634 B | Article image, directly after the first budget table in "How much should you budget for your website?" |
+| `pottery-booking-test.webp` | 1600×900 | 144,074 B | Article image, directly after the 60-hour build table in "Where the $4,400 booking website budget goes" |
+| `ceramic-shop-product-variations.webp` | 1600×900 | 235,332 B | Article image, directly after the paragraph about four glazes in "What if you want to sell products online?" |
+| `pottery-class-empty-seat.webp` | 1600×900 | 130,824 B | Article image, directly after the five-seat calculation in "When is the more expensive website worth it?" |
+
 ## Should you put prices on your service website? (2027-01-01)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
