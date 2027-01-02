@@ -1,0 +1,298 @@
+export const meta = {
+  "id": "INS-2027-036",
+  "title": "How to turn meeting notes into action items with AI",
+  "seoTitle": "AI Meeting Notes to Action Items | Prompt and Example",
+  "description": "Turn meeting notes into action items with a reusable AI prompt. Check owners, dates and decisions, then write a follow-up your team can use.",
+  "excerpt": "Daniel agreed to measure a doorway. The meeting summary put him in charge of piano delivery. Here’s how to catch mistakes like that.",
+  "intro": "Try a copyable prompt on a concert planning meeting, check the draft against the original notes and turn it into a short team email.",
+  "image": {
+    "src": "/images/insights/ai-meeting-notes-piano-doorway.webp",
+    "width": 1680,
+    "height": 1200,
+    "alt": "A glossy black grand piano stands beyond open teal double doors, in front of red curtains.",
+    "focalPoint": "50% 50%"
+  },
+  "category": "ai-emerging-technology",
+  "primaryService": "software-and-business-systems",
+  "secondaryServices": [
+    "integration-deployment-and-support"
+  ],
+  "tags": [
+    "AI meeting notes",
+    "action items",
+    "workflow automation"
+  ],
+  "publishedAt": "2027-01-02",
+  "status": "published",
+  "featured": false,
+  "author": "kipeo-digital",
+  "cta": {
+    "heading": "Do meeting decisions get lost between tools?",
+    "body": "Tell Kipeo Digital where you take notes and how your team assigns work. We can help you plan a review step before tasks and reminders go live."
+  }
+};
+
+“Can you find out whether the piano will fit through the side entrance?”
+
+“I’ll measure the doorway on Thursday.”
+
+By the time the meeting notes reach the team, the action reads **Daniel will arrange piano delivery for Thursday.**
+
+That’s quite a promotion for someone with a tape measure.
+
+An AI assistant can turn a page of rough notes into a tidy list of tasks in seconds. The difficult part is spotting the small change that gives somebody a job they never agreed to do.
+
+To get useful action items from AI, ask it to separate commitments from suggestions, show the words behind each task and leave missing details open. Put the first draft in front of someone who attended the meeting before anything goes into the team calendar.
+
+Here’s how to do that with a short example, a prompt you can copy and a review process you can try at your next meeting.
+
+## What counts as an action item?
+
+Imagine a small arts organisation preparing for a concert. The venue is booked. The musicians have confirmed. The organisers still need to settle a few details about the room.
+
+Three comments come up in the same conversation.
+
+- “We could put the piano beside the windows.”
+- “Let’s keep the centre aisle clear for the audience.”
+- “I’ll send the revised seating plan to the venue this afternoon.”
+
+The first is an idea. The second could be a decision if the group agreed to it. The third is a commitment from whoever spoke.
+
+Only one person has volunteered to send something. If the notes don’t identify the speaker, you still have an action worth following up. You just don’t know who owns it yet.
+
+That’s the first choice to make when designing your meeting summary. Give ideas, decisions and unanswered questions somewhere to go. Otherwise, a request for a list of tasks can leave you with a very busy team and a surprising number of volunteers.
+
+## A worked example with rough meeting notes
+
+The following notes are fictional. They’re deliberately short enough for you to check every line yourself. You can also use them to try the prompt below before bringing any of your own work into the exercise.
+
+> **Concert planning meeting · Tuesday 12 January 2027**
+>
+> 1. Maya asked whether the hired piano would fit through the side entrance.
+> 2. Daniel — I’ll measure the doorway on Thursday and send the dimensions to Maya.
+> 3. Rosa suggested asking the supplier about a smaller piano if this one won’t fit.
+> 4. Everyone agreed to keep the first two rows unreserved.
+> 5. Maya — I’ll send the seating plan to the venue by Friday.
+> 6. Venue needs final guest numbers by Monday. Who has the latest list?
+> 7. Maya — Correction, I’ll send the plan on Wednesday. Friday is when I need their comments.
+> 8. Daniel — I sent the lighting requirements yesterday.
+> 9. Rosa — Once the venue approves the plan, I’ll update the ticket page.
+
+<ArticleImage
+  src="/images/insights/concert-planning-meeting.webp"
+  width={1600}
+  height={900}
+  alt="A concert team reviews a seating plan at a rehearsal table."
+/>
+
+Take a moment to count the open commitments. There are three with named owners. One depends on approval. A separate requirement has a deadline and no owner.
+
+A useful draft should make those differences easy to see.
+
+### Confirmed actions
+
+| Owner | Agreed action | Timing | Evidence |
+| --- | --- | --- | --- |
+| Daniel | Measure the side doorway and send the dimensions to Maya | Thursday 14 January for the measurement. Confirm when Maya will receive it. | Line 2 |
+| Maya | Send the seating plan to the venue | Wednesday 13 January | Lines 5 and 7 |
+| Rosa | Update the ticket page | After the venue approves the plan. No date agreed. | Line 9 |
+
+The dates above use the weekdays immediately following the meeting. They’re shown in full so the organiser can check that interpretation before sharing the summary.
+
+### Decisions and open questions
+
+The group agreed to keep the first two rows unreserved. Daniel also reported that he’d sent the lighting requirements. Reopening that job would give him a good reason to stop reading these emails.
+
+The final guest count needs attention. The venue wants it by Monday 18 January, but the notes leave two questions open. Who has the latest list? Who will send the final number?
+
+Rosa’s smaller piano is still a suggestion. Maya wants comments by Friday. Nobody from the venue has promised to provide them by then.
+
+It took a few sentences to explain those distinctions. In a working summary, you could capture the most important one in a single line.
+
+> **Owner needed · Final guest count due Monday 18 January. Who has the latest list and can send the total to the venue?**
+
+That’s the line the organiser should probably put at the top of the email.
+
+## A prompt to extract action items from meeting notes
+
+Use this with handwritten notes you’ve typed up, a shared meeting document or an approved transcript. If the notes are long, keep speaker labels, timestamps or line numbers so you can find the evidence quickly.
+
+```text
+Prepare a draft follow-up for the people who attended this meeting.
+Use only the notes supplied below.
+
+Meeting date and time zone, if known:
+[Insert details]
+
+Return these five sections.
+
+1. Decisions the group agreed on.
+2. Open commitments. For each one, give the action, named
+   owner, timing, dependencies and a short supporting quote
+   with a line number or timestamp where available.
+3. Requirements or requests that still need an owner.
+4. Suggestions and questions that need a decision.
+5. Work reported as complete.
+
+Keep the original scope of each commitment. Distinguish
+checking, requesting, approving and doing the work.
+
+Write “unassigned” if the notes do not identify an owner.
+Write “no date agreed” if there is no deadline.
+Keep conditions attached to the task.
+Preserve the original wording of relative dates. Show any
+calendar date you infer separately for review.
+
+If someone corrected an earlier commitment, use the correction
+and cite both lines. Flag unresolved contradictions.
+Separate deadlines requested from other people from deadlines
+those people accepted.
+
+Finish with up to three questions the organiser should resolve.
+Do not send messages, create tasks or update a calendar.
+
+Meeting notes:
+[Paste approved notes here]
+```
+
+Try the concert notes first. Look for the line about the piano. If the result says Daniel will book transport, you’ve found a problem before it reaches a real project.
+
+For a short meeting, the full output might be longer than the notes. Use the five sections to check the draft. Send colleagues only what they need.
+
+## Five mistakes to catch before you share the summary
+
+### 1. The verb changed
+
+“Ask for a revised price” and “approve the revised price” involve the same supplier and the same document. The difference sits in one word.
+
+Read the first verb of each task against its supporting line. Pay particular attention to everyday phrases such as “look into”, “see whether” and “check with”. Those phrases often define where someone’s responsibility ends.
+
+<ArticleImage
+  src="/images/insights/checking-doorway-measurement.webp"
+  width={1600}
+  height={900}
+  alt="A tape measure spans the inside edges of a teal door frame."
+/>
+
+### 2. The wrong person got the job
+
+A name next to a task might belong to the person asking for it. In the concert notes, Maya needs the doorway dimensions. Daniel is doing the measuring.
+
+If a transcript uses labels such as Speaker 1 and Speaker 2, keep those labels until someone can identify them. Guessing from a job title can turn the person who raised a concern into the person responsible for fixing it.
+
+### 3. A date moved to a different task
+
+Friday appears twice in Maya’s comments. The first mention is about sending a plan. The second is about getting feedback. A summary that takes the latest date mentioned and attaches it to the first task will get both events wrong.
+
+When several teams work across time zones, also check what “end of day” means. If the notes give no location or time zone, ask before scheduling a reminder.
+
+### 4. A condition disappeared
+
+Rosa will update the ticket page once the venue approves the plan. A task list that simply says “Update ticket page” makes it look ready to start.
+
+Keep the condition visible wherever the task goes. A colleague covering for Rosa should be able to open the task and see what they’re waiting for.
+
+### 5. An important request disappeared because nobody volunteered
+
+A summary can be accurate about every task it includes and still leave the team in trouble.
+
+Read the questions in the original notes one more time. Look for anything an outside party needs, especially where a deadline is attached. The venue will still expect the guest count on Monday, even if everyone assumed someone else was sending it.
+
+## What the team should actually receive
+
+Here’s a shorter version of the concert follow-up. The organiser has checked the dates and put the unresolved item first.
+
+> **Subject — Concert plans · Who can confirm the guest count?**
+>
+> Hi everyone,
+>
+> The venue needs our final guest count by Monday 18 January. Who has the current list and can send the total? Please reply here so we know it’s covered.
+>
+> Maya will send the seating plan on Wednesday 13 January. She needs comments by Friday. We agreed to keep the first two rows unreserved.
+>
+> Daniel will measure the side entrance on Thursday 14 January and send the dimensions to Maya. Daniel, when can Maya expect the measurements?
+>
+> Rosa will update the ticket page once the venue approves the plan.
+>
+> Thanks, everyone.
+
+<ArticleImage
+  src="/images/insights/concert-seating-plan-review.webp"
+  width={1600}
+  height={900}
+  alt="A hand holds a seating sketch in front of rows of empty auditorium seats."
+/>
+
+Notice the wording about Friday. Maya needs comments by then. We don’t know whether she has asked for them yet or whether the venue has agreed to that date.
+
+The version you send can be brief because somebody has already done the careful reading.
+
+## How much of this should you automate?
+
+Start with a shared document. Have one person review the proposed actions and send the follow-up through the channel your team already uses. That gives you a chance to see where the draft needs the most attention.
+
+Once the team trusts the format, decide which information belongs in your project software.
+
+| Meeting outcome | Where it goes | What happens next |
+| --- | --- | --- |
+| Confirmed task with a named owner | Task list | Owner checks the wording and date |
+| Commitment waiting on approval | Waiting list | Record the approval needed before work starts |
+| Request without an owner | Organiser’s review list | Ask who can take it |
+| Agreed decision | Project notes | Link it to the work it affects |
+| Completed work | Existing task record | Check the match before updating anything |
+
+A recurring meeting brings one extra problem. Daniel might mention the same doorway three weeks in a row. If every summary creates a fresh task, the project board will soon show three measurements for one door.
+
+Give the existing task a reference and carry it into the next agenda. When a new summary mentions that reference, show the previous task beside the proposed change. Let the reviewer decide whether to update it or create a separate piece of work.
+
+The same principle helps with [sorting a shared inbox using AI](/insights/ai-email-triage-shared-inbox). A message can be part of an existing conversation, and somebody needs to know what has happened already.
+
+## Run a small trial before paying for another tool
+
+Choose a handful of past meetings with a mix of clear tasks, corrections and unanswered questions. Use material your organisation permits you to process in the chosen tool. For an initial test, you can replace names with roles and remove confidential details or use entirely fictional notes.
+
+Ask someone who attended each meeting to write down the commitments independently. Compare their list with the AI draft. Where the two disagree, return to the original notes.
+
+Keep a simple scorecard.
+
+- How many agreed actions did the draft miss?
+- How many tasks did it invent?
+- How many owners, deadlines or conditions needed correcting?
+- How long did it take to get from rough notes to a follow-up you would send?
+
+Suppose five summaries normally take 15 minutes each. That’s 75 minutes. Preparing the notes, generating the drafts and checking them takes 10 minutes each. You spend another 15 minutes resolving a duplicate assignment. The total comes to 65 minutes, a saving of ten minutes across five meetings.
+
+Those are illustrative figures. Include the time spent fixing mistakes when you [calculate what the automation is worth](/insights/how-to-calculate-business-automation-roi).
+
+If the main problem turns out to be missing names, try one change at the end of your next meeting. Read the actions aloud while everyone is still there.
+
+<ArticleImage
+  src="/images/insights/rehearsal-team-review.webp"
+  width={1600}
+  height={900}
+  alt="Two colleagues look over a sketch in a notebook beside a stage curtain."
+/>
+
+*Daniel, you’re measuring the doorway on Thursday. When will Maya have the dimensions? And who’s sending the guest count?*
+
+Those two questions could save more time than a better prompt.
+
+## Frequently asked questions
+
+<FAQ>
+  <FAQItem question="Do I need to record meetings to use AI for action items?">
+    No. Written notes can work well when they identify speakers and preserve the wording of commitments. You can start with a few lines agreed at the end of the meeting.
+  </FAQItem>
+  <FAQItem question="What should I do when two people disagree about an action?">
+    Mark the item as disputed and ask the people involved to confirm the wording. Keep it out of automatic reminders until the owner and scope are clear.
+  </FAQItem>
+  <FAQItem question="Can AI prepare a client-facing meeting summary?">
+    It can prepare a draft. Have the person responsible for the client relationship check promises, prices, dates and internal comments before sharing it. Give the client a clear way to correct misunderstandings.
+  </FAQItem>
+  <FAQItem question="What if a task has an owner but no deadline?">
+    Keep the task and mark the date as open. Ask the owner when they can complete it. If you need a reminder to ask again, label that as your own follow-up date.
+  </FAQItem>
+  <FAQItem question="Can we use this for meetings held in more than one language?">
+    Keep the original wording beside the translated action. Ask someone comfortable in both languages to check the phrasing, especially where a speaker offered to try something or made a conditional commitment.
+  </FAQItem>
+</FAQ>
