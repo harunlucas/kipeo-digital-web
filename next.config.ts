@@ -4,6 +4,12 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   images: {
+    // Serve the files in public/ directly. Vercel's image optimiser answers
+    // 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED) once the plan's allowance
+    // is used up, which left new images blank on the live site (2027-01-02).
+    // Images are therefore sent at the size they are saved: keep them
+    // compressed WebP. Remove this line only with enough allowance on the plan.
+    unoptimized: true,
     // 75 is the Next.js default. 90 is used by the detailed interface images
     // on /services and /work (`service-figure.tsx`, `project-image-pair.tsx`),
     // where fine lettering must stay sharp.
