@@ -54,10 +54,20 @@ That folder is gitignored: nothing in it is committed or deployed, so drafts
 never become public URLs. For each approved image:
 
 1. Take it from `public/images/draft images/`.
-2. Convert to WebP and name it per ARTICLE_TEMPLATE.md §5.
-3. Save it to its real folder (`public/images/insights/` for articles; the
-   matching `services/`, `projects/…` folder for other pages).
-4. Note the real pixel width/height and write specific alt text.
+2. Import it with a name per ARTICLE_TEMPLATE.md §5:
+
+   ```bash
+   npm run images:import -- "public/images/draft images/My upload.png" --name workshop-counter
+   ```
+
+   This saves a WebP in `public/images/insights/` (use `--to services` or
+   `--to projects/<name>` for other pages), leaves the upload alone, never
+   overwrites an image, and prints the real dimensions and the MDX to paste.
+3. Write specific alt text.
+4. Nothing else is needed for performance. The build makes phone, tablet and
+   desktop copies of every image (`scripts/optimise-images.mjs`), and
+   `next/image` and `<ArticleImage>` pick the right one. The copies are
+   gitignored; `npm run images` makes them on demand.
 5. Add a line to `docs/image-assets.md` recording the source file.
 
 The original stays in the inbox (or is deleted once you confirm it is no
