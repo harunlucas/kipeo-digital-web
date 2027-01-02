@@ -39,7 +39,7 @@ article structured data, pagination), reviewed December 2026.
 | robots.txt | Allows everything except `/api/`; points to the sitemap |
 | Drafts | Excluded from pages (404), archive, search data, related articles, sitemap, feed and share images; preview pages are `noindex` |
 | Rendering | Article content, headings, links and archive cards are in the server HTML |
-| Performance | Static generation; `next/image` with accurate `sizes`; hero image preloaded; article images reserved; minimal client JavaScript |
+| Performance | Static generation; `next/image` with accurate `sizes` and responsive copies made by our own build (`scripts/optimise-images.mjs`, no paid optimiser); hero image preloaded; article images reserved; minimal client JavaScript |
 
 ## Periodic (monthly)
 

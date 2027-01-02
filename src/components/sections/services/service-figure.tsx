@@ -8,8 +8,8 @@ import { cn } from "@/lib/cn";
  * caption.
  *
  * The source file is lossless WebP at full resolution. `next/image` serves a
- * resized variant for the slot (`sizes`) at quality 90, so fine lettering
- * stays crisp without shipping the full file inline. Intrinsic width and
+ * resized copy for the slot (`sizes`), made at quality 90 by
+ * scripts/optimise-images.mjs, so fine lettering stays crisp without shipping the full file inline. Intrinsic width and
  * height reserve the space, so nothing shifts as it loads.
  *
  * These are detailed interfaces, so every figure offers the full-resolution
