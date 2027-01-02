@@ -81,10 +81,10 @@
     "Digital"; `brand-name` colours "Kipeo". The same hexes live in
     `src/lib/brand.ts` for the raster routes (favicon, apple icon, email,
     share images); `tests/brand.test.mjs` keeps the two in step.
-    Light: deep teal ~4.4-4.5:1 and charcoal ~16:1 on the ivory page and
+    Light: deep teal ~7:1 and charcoal ~16:1 on the ivory page and
     header (logotypes are exempt from WCAG 1.4.3; the peak clears 3:1).
   */
-  --kd-brand-mark: #087f73;
+  --kd-brand-mark: #015a53;
   --kd-brand-name: #171a1d;
 
   --kd-shadow-card: 0 1px 2px rgba(13, 17, 23, 0.04), 0 12px 32px -16px rgba(13, 17, 23, 0.18);
