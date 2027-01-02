@@ -780,6 +780,30 @@ image 5 still pending.
 | `table-restoration-estimate.webp` | 1600×900 | 159,728 B | Article image, directly after the table restoration sample answer in "What if you really do need to see the job first?" |
 | *(pending)* image 5 | 1600×900 | — | Article image, directly after the booking rate comparison in "Will showing prices cost you enquiries?" |
 
+## How to follow up on a quote (2027-01-02)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the article's fictional print shop and its restaurant
+customer, not Kipeo staff, clients, premises or a real business. No faces
+appear, and nothing shows legible text. The suggested alt text was kept for
+images 3, 4 and 5. Two were revised to describe only what is visible: the
+cover shows a metal tray, with nothing to identify it as a print shop's
+dispatch tray; image 2 shows only a pair of hands, so the person cannot be
+identified as a restaurant owner, and the two samples differ in finish (one
+matt, one glossy). All five images are in place. Published 2027-01-02.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `quote-follow-up-envelope.webp` | 1680×1200 (7:5) | 138,512 B | Cover of `how-to-follow-up-on-a-quote` (cards, article header); `focalPoint` 50% 50%; the envelope and clip sit within about y 70–1085, inside the 3:2 card crop (y 40–1160) |
+| `menu-print-samples.webp` | 1600×900 | 85,330 B | Article image, directly after the timing table in "When should you follow up on a quote?" |
+| `print-job-record.webp` | 1600×900 | 99,458 B | Article image, directly after the job record table in "Keep one record for each job" |
+| `revised-menu-quantities.webp` | 1600×900 | 140,688 B | Article image, directly after the second email template in "Four follow-up emails you can adapt" |
+| `quote-review-before-dispatch.webp` | 1600×900 | 130,346 B | Article image, directly after the test list in "Test the awkward cases before going live" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
