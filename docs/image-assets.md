@@ -826,6 +826,29 @@ swatch is a lining can't be seen. All five images are in place. Published
 | `linen-privacy-sample.webp` | 1600×900 | 148,724 B | Article image, directly after the sample-testing advice in "Can people see through linen curtains at night?" |
 | `curtain-sample-request.webp` | 1600×900 | 149,354 B | Article image, directly after the final review table in "How to tell whether the update helped" |
 
+## How to turn meeting notes into action items with AI (2027-01-02)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. They are
+simple-format (VP8) WebPs with no embedded EXIF, XMP or ICC metadata, so this
+entry is their only provenance record. They appear to be generated
+illustrations of the article's fictional concert, not Kipeo staff, clients,
+premises or a real event. No faces or legible text appear. The suggested alt
+text was kept for images 2 and 3. Three were revised to describe only what is
+visible: the cover shows wide double doors, not a narrow doorway; image 4
+shows only a hand, in front of the seats; image 5 shows a notebook sketch and
+a stage curtain, with nothing to show a rehearsal has just ended. All five
+images are in place. Published 2027-01-02.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `ai-meeting-notes-piano-doorway.webp` | 1680×1200 (7:5) | 131,362 B | Cover of `how-to-turn-meeting-notes-into-action-items-with-ai` (cards, article header); `focalPoint` 50% 50%; the piano sits within about y 335–940, inside the 3:2 card crop |
+| `concert-planning-meeting.webp` | 1600×900 | 137,686 B | Article image, directly after the nine lines of notes in "A worked example with rough meeting notes" |
+| `checking-doorway-measurement.webp` | 1600×900 | 124,868 B | Article image, at the end of "1. The verb changed" |
+| `concert-seating-plan-review.webp` | 1600×900 | 162,150 B | Article image, directly after the sample team email in "What the team should actually receive" |
+| `rehearsal-team-review.webp` | 1600×900 | 90,580 B | Article image, directly before the closing questions in "Run a small trial before paying for another tool" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
