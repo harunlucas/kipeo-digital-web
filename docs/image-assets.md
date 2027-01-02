@@ -804,6 +804,28 @@ matt, one glossy). All five images are in place. Published 2027-01-02.
 | `revised-menu-quantities.webp` | 1600×900 | 140,688 B | Article image, directly after the second email template in "Four follow-up emails you can adapt" |
 | `quote-review-before-dispatch.webp` | 1600×900 | 130,346 B | Article image, directly after the test list in "Test the awkward cases before going live" |
 
+## How to update an old blog post for SEO (2027-01-02)
+
+Supplied by the Kipeo team through the image inbox as WebP, named as in the
+brief, and moved unchanged (no second compression) from
+`public/images/draft images/` to `public/images/insights/`. Generated
+illustrations of the article's fictional curtain shop, not Kipeo staff,
+clients, premises or a real business, and **not evidence of a real fabric or
+search test**. Every image carries a visible caption saying it is an
+illustration. No faces or legible text appear. The suggested alt text was kept
+for images 1–4. Image 5 was revised to describe only what is visible: hands,
+two swatches (teal and cream) and an envelope; the person's job and which
+swatch is a lining can't be seen. All five images are in place. Published
+2027-01-02.
+
+| Web asset (`public/images/insights/`) | Pixels | Size | Used as |
+|---|---|---|---|
+| `refresh-old-blog-post-linen.webp` | 1680×1200 (7:5) | 341,690 B | Cover of `how-to-update-old-blog-posts-for-seo` (cards, article header); `focalPoint` 50% 45%; the lens sits within about y 110–975, inside the 3:2 card crop |
+| `seasonal-curtain-shop-window.webp` | 1600×900 | 275,906 B | Article image, directly after the seasonal and country comparison in "First, check how far the problem spreads" |
+| `grouping-search-questions.webp` | 1600×900 | 294,224 B | Article image, directly after the search topic table in "Find the question that lost the most clicks" |
+| `linen-privacy-sample.webp` | 1600×900 | 148,724 B | Article image, directly after the sample-testing advice in "Can people see through linen curtains at night?" |
+| `curtain-sample-request.webp` | 1600×900 | 149,354 B | Article image, directly after the final review table in "How to tell whether the update helped" |
+
 ## How to tell if SEO is bringing in qualified leads (2026-12-24)
 
 Supplied by the Kipeo team through the image inbox as WebP, named as in the
